@@ -29,3 +29,13 @@ Based on:
 - [php v0.1.0-alpha.3] .
 ### Releases
 - [Composer v0.1.0-alpha.3] https://packagist.org/packages/mollie/php#v0.1.0-alpha.3 - .
+
+## 2026-12-02 10:12:56
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.1 (2.969.4) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [php v0.1.0-alpha.4] .
+### Releases
+- [Composer v0.1.0-alpha.4] https://packagist.org/packages/mollie/php#v0.1.0-alpha.4 - .

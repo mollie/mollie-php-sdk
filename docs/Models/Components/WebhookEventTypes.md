@@ -58,4 +58,10 @@ that require explicit selection.
 | `UnmatchedCreditTransferReturnFailed`      | unmatched-credit-transfer.return.failed    |
 | `ReportCompleted`                          | report.completed                           |
 | `ReportFailed`                             | report.failed                              |
+| `DisputeCreated`                           | dispute.created                            |
+| `DisputeUpdated`                           | dispute.updated                            |
+| `DisputeResolved`                          | dispute.resolved                           |
+| `FileAccepted`                             | file.accepted                              |
+| `FileRejected`                             | file.rejected                              |
+| `FileFailed`                               | file.failed                                |
 | `Wildcard`                                 | *                                          |

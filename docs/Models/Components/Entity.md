@@ -93,3 +93,21 @@ Components\DraftTransferResponse $value = /* values here */
 Components\BusinessAccountResponse $value = /* values here */
 ```
 
+### `Components\EntityDispute`
+
+```php
+/**
+* @var \Mollie\Api\Models\Components\EntityDispute
+*/
+Components\EntityDispute $value = /* values here */
+```
+
+### `Components\EntityFile`
+
+```php
+/**
+* @var \Mollie\Api\Models\Components\EntityFile
+*/
+Components\EntityFile $value = /* values here */
+```
+

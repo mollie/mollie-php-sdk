@@ -14,18 +14,18 @@ class Embedded
 {
     /**
      *
-     * @var \Mollie\Api\Models\Components\PaymentResponse|\Mollie\Api\Models\Components\RefundResponse|\Mollie\Api\Models\Components\EntityChargeback|\Mollie\Api\Models\Components\CaptureResponse|\Mollie\Api\Models\Components\PaymentLinkResponse|\Mollie\Api\Models\Components\EntityPayoutResponse|\Mollie\Api\Models\Components\SalesInvoiceResponse|\Mollie\Api\Models\Components\TransferResponse|\Mollie\Api\Models\Components\DraftTransferResponse|\Mollie\Api\Models\Components\BusinessAccountResponse|null $entity
+     * @var \Mollie\Api\Models\Components\PaymentResponse|\Mollie\Api\Models\Components\RefundResponse|\Mollie\Api\Models\Components\EntityChargeback|\Mollie\Api\Models\Components\CaptureResponse|\Mollie\Api\Models\Components\PaymentLinkResponse|\Mollie\Api\Models\Components\EntityPayoutResponse|\Mollie\Api\Models\Components\SalesInvoiceResponse|\Mollie\Api\Models\Components\TransferResponse|\Mollie\Api\Models\Components\DraftTransferResponse|\Mollie\Api\Models\Components\BusinessAccountResponse|\Mollie\Api\Models\Components\EntityDispute|\Mollie\Api\Models\Components\EntityFile|null $entity
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('entity')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PaymentResponse|\Mollie\Api\Models\Components\RefundResponse|\Mollie\Api\Models\Components\EntityChargeback|\Mollie\Api\Models\Components\CaptureResponse|\Mollie\Api\Models\Components\PaymentLinkResponse|\Mollie\Api\Models\Components\EntityPayoutResponse|\Mollie\Api\Models\Components\SalesInvoiceResponse|\Mollie\Api\Models\Components\TransferResponse|\Mollie\Api\Models\Components\DraftTransferResponse|\Mollie\Api\Models\Components\BusinessAccountResponse|null')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PaymentResponse|\Mollie\Api\Models\Components\RefundResponse|\Mollie\Api\Models\Components\EntityChargeback|\Mollie\Api\Models\Components\CaptureResponse|\Mollie\Api\Models\Components\PaymentLinkResponse|\Mollie\Api\Models\Components\EntityPayoutResponse|\Mollie\Api\Models\Components\SalesInvoiceResponse|\Mollie\Api\Models\Components\TransferResponse|\Mollie\Api\Models\Components\DraftTransferResponse|\Mollie\Api\Models\Components\BusinessAccountResponse|\Mollie\Api\Models\Components\EntityDispute|\Mollie\Api\Models\Components\EntityFile|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public PaymentResponse|RefundResponse|EntityChargeback|CaptureResponse|PaymentLinkResponse|EntityPayoutResponse|SalesInvoiceResponse|TransferResponse|DraftTransferResponse|BusinessAccountResponse|null $entity = null;
+    public PaymentResponse|RefundResponse|EntityChargeback|CaptureResponse|PaymentLinkResponse|EntityPayoutResponse|SalesInvoiceResponse|TransferResponse|DraftTransferResponse|BusinessAccountResponse|EntityDispute|EntityFile|null $entity = null;
 
     /**
-     * @param  \Mollie\Api\Models\Components\PaymentResponse|\Mollie\Api\Models\Components\RefundResponse|\Mollie\Api\Models\Components\EntityChargeback|\Mollie\Api\Models\Components\CaptureResponse|\Mollie\Api\Models\Components\PaymentLinkResponse|\Mollie\Api\Models\Components\EntityPayoutResponse|\Mollie\Api\Models\Components\SalesInvoiceResponse|\Mollie\Api\Models\Components\TransferResponse|\Mollie\Api\Models\Components\DraftTransferResponse|\Mollie\Api\Models\Components\BusinessAccountResponse|null  $entity
+     * @param  \Mollie\Api\Models\Components\PaymentResponse|\Mollie\Api\Models\Components\RefundResponse|\Mollie\Api\Models\Components\EntityChargeback|\Mollie\Api\Models\Components\CaptureResponse|\Mollie\Api\Models\Components\PaymentLinkResponse|\Mollie\Api\Models\Components\EntityPayoutResponse|\Mollie\Api\Models\Components\SalesInvoiceResponse|\Mollie\Api\Models\Components\TransferResponse|\Mollie\Api\Models\Components\DraftTransferResponse|\Mollie\Api\Models\Components\BusinessAccountResponse|\Mollie\Api\Models\Components\EntityDispute|\Mollie\Api\Models\Components\EntityFile|null  $entity
      * @phpstan-pure
      */
-    public function __construct(PaymentResponse|RefundResponse|EntityChargeback|CaptureResponse|PaymentLinkResponse|EntityPayoutResponse|SalesInvoiceResponse|TransferResponse|DraftTransferResponse|BusinessAccountResponse|null $entity = null)
+    public function __construct(PaymentResponse|RefundResponse|EntityChargeback|CaptureResponse|PaymentLinkResponse|EntityPayoutResponse|SalesInvoiceResponse|TransferResponse|DraftTransferResponse|BusinessAccountResponse|EntityDispute|EntityFile|null $entity = null)
     {
         $this->entity = $entity;
     }

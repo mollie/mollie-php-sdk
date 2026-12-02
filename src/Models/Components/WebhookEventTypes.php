@@ -66,5 +66,11 @@ enum WebhookEventTypes: string
     case UnmatchedCreditTransferReturnFailed = 'unmatched-credit-transfer.return.failed';
     case ReportCompleted = 'report.completed';
     case ReportFailed = 'report.failed';
+    case DisputeCreated = 'dispute.created';
+    case DisputeUpdated = 'dispute.updated';
+    case DisputeResolved = 'dispute.resolved';
+    case FileAccepted = 'file.accepted';
+    case FileRejected = 'file.rejected';
+    case FileFailed = 'file.failed';
     case Wildcard = '*';
 }
