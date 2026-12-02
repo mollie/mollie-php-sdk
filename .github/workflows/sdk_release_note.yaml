@@ -52,7 +52,7 @@ jobs:
               --arg url "https://github.com/mollie/mollie-php-sdk/releases/tag/v$VERSION" '{
                 embeds: [{
                   color: 2326507,
-                  title: ("🐘 PHP `v" + $version + "` is out 🎉"),
+                  title: ("<:php:1577629108513542244> PHP `v" + $version + "` is out 🎉"),
                   description: ("A shiny new version just dropped! ✨\nWhat changed? **Great question, glad you asked!**\n\n" + $summary + "\n\nCheck it out [here](" + $url + ")"),
                   url: $url
                 }]
