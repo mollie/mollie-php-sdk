@@ -69,11 +69,11 @@ class EntityFile
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\Purpose $purpose
+     * @var \Mollie\Api\Models\Components\EntityFilePurpose $purpose
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('purpose')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Purpose')]
-    public Purpose $purpose;
+    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityFilePurpose')]
+    public EntityFilePurpose $purpose;
 
     /**
      *
@@ -123,14 +123,14 @@ class EntityFile
      * @param  string  $expiresAt
      * @param  string  $filename
      * @param  int  $sizeInBytes
-     * @param  \Mollie\Api\Models\Components\Purpose  $purpose
+     * @param  \Mollie\Api\Models\Components\EntityFilePurpose  $purpose
      * @param  \Mollie\Api\Models\Components\EntityFileStatus  $status
      * @param  \Mollie\Api\Models\Components\EntityFileLinks  $links
      * @param  ?string  $profileId
      * @param  ?string  $statusReason
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, string $createdAt, string $expiresAt, string $filename, int $sizeInBytes, Purpose $purpose, EntityFileStatus $status, EntityFileLinks $links, ?string $profileId = null, ?string $statusReason = null)
+    public function __construct(string $resource, string $id, Mode $mode, string $createdAt, string $expiresAt, string $filename, int $sizeInBytes, EntityFilePurpose $purpose, EntityFileStatus $status, EntityFileLinks $links, ?string $profileId = null, ?string $statusReason = null)
     {
         $this->resource = $resource;
         $this->id = $id;

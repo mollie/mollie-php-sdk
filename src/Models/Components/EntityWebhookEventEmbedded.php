@@ -9,8 +9,8 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-/** Embedded - Full payload of the event. */
-class Embedded
+/** EntityWebhookEventEmbedded - Full payload of the event. */
+class EntityWebhookEventEmbedded
 {
     /**
      *

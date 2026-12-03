@@ -9,8 +9,8 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-/** The purpose of the file. */
-enum Purpose: string
+/** Sort direction for disputes ordered by their latest update. */
+enum DisputeSortUpdatedAt: string
 {
-    case DisputeEvidence = 'dispute-evidence';
+    case Asc = 'asc';
 }

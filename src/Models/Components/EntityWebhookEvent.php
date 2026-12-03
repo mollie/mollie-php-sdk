@@ -63,12 +63,12 @@ class EntityWebhookEvent
     /**
      * Full payload of the event.
      *
-     * @var ?\Mollie\Api\Models\Components\Embedded $embedded
+     * @var ?\Mollie\Api\Models\Components\EntityWebhookEventEmbedded $embedded
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('_embedded')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Embedded|null')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityWebhookEventEmbedded|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?Embedded $embedded = null;
+    public ?EntityWebhookEventEmbedded $embedded = null;
 
     /**
      * @param  string  $resource
@@ -77,10 +77,10 @@ class EntityWebhookEvent
      * @param  string  $entityId
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\EntityWebhookEventLinks  $links
-     * @param  ?\Mollie\Api\Models\Components\Embedded  $embedded
+     * @param  ?\Mollie\Api\Models\Components\EntityWebhookEventEmbedded  $embedded
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, EntityWebhookEventType $type, string $entityId, string $createdAt, EntityWebhookEventLinks $links, ?Embedded $embedded = null)
+    public function __construct(string $resource, string $id, EntityWebhookEventType $type, string $entityId, string $createdAt, EntityWebhookEventLinks $links, ?EntityWebhookEventEmbedded $embedded = null)
     {
         $this->resource = $resource;
         $this->id = $id;

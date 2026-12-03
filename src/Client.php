@@ -67,6 +67,10 @@ class Client
 
     public Terminals $terminals;
 
+    public Disputes $disputes;
+
+    public Files $files;
+
     public DelayedRouting $delayedRouting;
 
     public Customers $customers;
@@ -128,6 +132,8 @@ class Client
         $this->wallets = new Wallets($this->sdkConfiguration);
         $this->paymentLinks = new PaymentLinks($this->sdkConfiguration);
         $this->terminals = new Terminals($this->sdkConfiguration);
+        $this->disputes = new Disputes($this->sdkConfiguration);
+        $this->files = new Files($this->sdkConfiguration);
         $this->delayedRouting = new DelayedRouting($this->sdkConfiguration);
         $this->customers = new Customers($this->sdkConfiguration);
         $this->mandates = new Mandates($this->sdkConfiguration);
