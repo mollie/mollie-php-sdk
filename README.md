@@ -234,6 +234,8 @@ if ($response->object !== null) {
 
 * [list](docs/sdks/clients/README.md#list) - List clients
 * [get](docs/sdks/clients/README.md#get) - Get client
+* [getBillingConfiguration](docs/sdks/clients/README.md#getbillingconfiguration) - Get billing configuration
+* [updateBillingConfiguration](docs/sdks/clients/README.md#updatebillingconfiguration) - Update billing configuration
 
 ### [Customers](docs/sdks/customers/README.md)
 
@@ -273,6 +275,14 @@ if ($response->object !== null) {
 * [list](docs/sdks/files/README.md#list) - List files
 * [upload](docs/sdks/files/README.md#upload) - Upload file
 * [get](docs/sdks/files/README.md#get) - Get file
+
+### [InvoiceTemplates](docs/sdks/invoicetemplates/README.md)
+
+* [create](docs/sdks/invoicetemplates/README.md#create) - Create invoice template
+* [list](docs/sdks/invoicetemplates/README.md#list) - List invoice templates
+* [get](docs/sdks/invoicetemplates/README.md#get) - Get invoice template
+* [update](docs/sdks/invoicetemplates/README.md#update) - Update invoice template
+* [delete](docs/sdks/invoicetemplates/README.md#delete) - Delete invoice template
 
 ### [Invoices](docs/sdks/invoices/README.md)
 
@@ -392,6 +402,14 @@ if ($response->object !== null) {
 * [cancel](docs/sdks/subscriptions/README.md#cancel) - Cancel subscription
 * [all](docs/sdks/subscriptions/README.md#all) - List all subscriptions
 * [listPayments](docs/sdks/subscriptions/README.md#listpayments) - List subscription payments
+
+### [TaxSchemes](docs/sdks/taxschemes/README.md)
+
+* [create](docs/sdks/taxschemes/README.md#create) - Create tax scheme
+* [list](docs/sdks/taxschemes/README.md#list) - List tax schemes
+* [get](docs/sdks/taxschemes/README.md#get) - Get tax scheme
+* [update](docs/sdks/taxschemes/README.md#update) - Update tax scheme
+* [delete](docs/sdks/taxschemes/README.md#delete) - Delete tax scheme
 
 ### [Terminals](docs/sdks/terminals/README.md)
 

@@ -49,3 +49,13 @@ Based on:
 - [php v0.1.0-alpha.5] .
 ### Releases
 - [Composer v0.1.0-alpha.5] https://packagist.org/packages/mollie/php#v0.1.0-alpha.5 - .
+
+## 2026-12-04 10:10:25
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.4 (2.969.7) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [php v0.1.0-alpha.6] .
+### Releases
+- [Composer v0.1.0-alpha.6] https://packagist.org/packages/mollie/php#v0.1.0-alpha.6 - .

@@ -47,6 +47,10 @@ class Client
 
     public BalanceTransfers $balanceTransfers;
 
+    public InvoiceTemplates $invoiceTemplates;
+
+    public TaxSchemes $taxSchemes;
+
     public Payments $payments;
 
     public UnmatchedCreditTransfers $unmatchedCreditTransfers;
@@ -122,6 +126,8 @@ class Client
         $this->webhooks = new Webhooks($this->sdkConfiguration);
         $this->webhookEvents = new WebhookEvents($this->sdkConfiguration);
         $this->balanceTransfers = new BalanceTransfers($this->sdkConfiguration);
+        $this->invoiceTemplates = new InvoiceTemplates($this->sdkConfiguration);
+        $this->taxSchemes = new TaxSchemes($this->sdkConfiguration);
         $this->payments = new Payments($this->sdkConfiguration);
         $this->unmatchedCreditTransfers = new UnmatchedCreditTransfers($this->sdkConfiguration);
         $this->checkoutSessions = new CheckoutSessions($this->sdkConfiguration);

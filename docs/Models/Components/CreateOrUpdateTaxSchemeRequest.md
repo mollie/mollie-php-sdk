@@ -1,0 +1,8 @@
+# CreateOrUpdateTaxSchemeRequest
+
+
+## Fields
+
+| Field                                                                                                                                | Type                                                                                                                                 | Required                                                                                                                             | Description                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `transactionFees`                                                                                                                    | [Components\CreateOrUpdateTaxSchemeRequestTransactionFees](../../Models/Components/CreateOrUpdateTaxSchemeRequestTransactionFees.md) | :heavy_check_mark:                                                                                                                   | The VAT configuration for billable transaction fees.                                                                                 |
