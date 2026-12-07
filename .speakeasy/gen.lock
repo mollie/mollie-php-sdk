@@ -5,15 +5,15 @@ management:
   docVersion: 1.0.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.1.0-alpha.6
-  configChecksum: c681c2fcfd4abb39b8d11e8097a3cf63
+  releaseVersion: 1.0.0
+  configChecksum: 95292339710ad4efef5fbff7204c8f8f
   repoURL: https://github.com/mollie/mollie-php-sdk.git
   installationURL: https://github.com/mollie/mollie-php-sdk.git
   published: true
 persistentEdits:
-  generation_id: 6c633b63-8bc2-4866-8dd3-faaab3db6cc6
-  pristine_commit_hash: 22f58b89f360efbe59cdbe24d8604c6a79660602
-  pristine_tree_hash: 39c089b55449aa635c49c60177e315234457e937
+  generation_id: 9fba12e1-26d3-4e56-8e90-21f60202991b
+  pristine_commit_hash: 3709f6b06547dde5b13e407b6d84e3aa8a809d24
+  pristine_tree_hash: 8d8542891282e3f6eda02cd177ea30d64c66d9b3
 features:
   php:
     core: 3.9.30
@@ -8863,8 +8863,8 @@ trackedFiles:
     pristine_git_object: d2467c96543d064c94ed32970acb54cf922784a6
   src/SDKConfiguration.php:
     id: 9d60ab0bec0b
-    last_write_checksum: sha1:5052b42b8ad1720b1d993b952d6c4e8de9dcca11
-    pristine_git_object: 692756e8627bcb51de5bd7a22b00deccc1d6e04e
+    last_write_checksum: sha1:a66d0f02075edc4f6a746499e40f568d806fc46d
+    pristine_git_object: d0aa5a7baa3d552c8533d845f709e89138be6b7e
   src/SalesInvoices.php:
     id: 93b8c09dc420
     last_write_checksum: sha1:b400d766f689225075b01c21aaeb0ff063f1ad55
@@ -14035,17 +14035,3 @@ examples:
         "403":
           application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Php SDK Changes:
-  * `client->clients->getBillingConfiguration()`: **Added**
-  * `client->clients->updateBillingConfiguration()`: **Added**
-  * `client->invoice-templates->create()`: **Added**
-  * `client->invoice-templates->list()`: **Added**
-  * `client->invoice-templates->get()`: **Added**
-  * `client->invoice-templates->update()`: **Added**
-  * `client->invoice-templates->delete()`: **Added**
-  * `client->tax-schemes->create()`: **Added**
-  * `client->tax-schemes->list()`: **Added**
-  * `client->tax-schemes->get()`: **Added**
-  * `client->tax-schemes->update()`: **Added**
-  * `client->tax-schemes->delete()`: **Added**
