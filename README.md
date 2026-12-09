@@ -27,7 +27,6 @@ Developer-friendly & type-safe Php SDK specifically catered to leverage *mollie/
   * [Server Selection](#server-selection)
 * [Development](#development)
   * [Contributions](#contributions)
-* [mollie-automatic-api-php](#mollie-automatic-api-php)
 
 <!-- End Table of Contents [toc] -->
 
@@ -774,4 +773,3 @@ While we value open-source contributions to this SDK, this library is generated 
 We look forward to hearing your feedback. Feel free to open a PR or an issue with a proof of concept and we'll do our best to include it in a future release. 
 
 ### SDK Created by [Speakeasy](https://www.speakeasy.com/?utm_source=mollie/php&utm_campaign=php)
-# mollie-automatic-api-php
