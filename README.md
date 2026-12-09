@@ -6,10 +6,6 @@ Developer-friendly & type-safe Php SDK specifically catered to leverage *mollie/
 [![License: AGPL-3.0-only](https://img.shields.io/badge/LICENSE_//_AGPL--3.0--only-3b5bdb?style=for-the-badge&labelColor=eff6ff)](https://www.gnu.org/licenses/agpl-3.0.html)
 
 
-<br /><br />
-> [!IMPORTANT]
-> This SDK is not yet ready for production use. To complete setup please follow the steps outlined in your [workspace](https://app.speakeasy.com/org/mollie-oom/mollie). Delete this section before > publishing to a package manager.
-
 <!-- Start Summary [summary] -->
 ## Summary
 
@@ -30,7 +26,6 @@ Developer-friendly & type-safe Php SDK specifically catered to leverage *mollie/
   * [Error Handling](#error-handling)
   * [Server Selection](#server-selection)
 * [Development](#development)
-  * [Maturity](#maturity)
   * [Contributions](#contributions)
 * [mollie-automatic-api-php](#mollie-automatic-api-php)
 
@@ -772,12 +767,6 @@ if ($response->object !== null) {
 <!-- Placeholder for Future Speakeasy SDK Sections -->
 
 # Development
-
-## Maturity
-
-This SDK is in alpha, and there may be breaking changes between versions without a major version update. Therefore, we recommend pinning usage
-to a specific package version. This way, you can install the same version each time without breaking changes unless you are intentionally
-looking for the latest version.
 
 ## Contributions
 
