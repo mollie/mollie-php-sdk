@@ -114,7 +114,7 @@ foreach ($responses as $response) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 400, 429             | application/hal+json |
+| Errors\ErrorResponse | 400, 401, 429        | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## get
@@ -172,7 +172,7 @@ if ($response->entityTerminal !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 404, 429             | application/hal+json |
+| Errors\ErrorResponse | 401, 404, 429        | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## terminalsRequestPairingCode
@@ -240,7 +240,7 @@ if ($response->entityPairingCode !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 403, 422, 429        | application/hal+json |
+| Errors\ErrorResponse | 401, 403, 422, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## terminalsListPairingCodes
@@ -306,7 +306,7 @@ if ($response->object !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 400, 429             | application/hal+json |
+| Errors\ErrorResponse | 400, 401, 429        | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## terminalsGetPairingCode
@@ -373,7 +373,7 @@ if ($response->entityPairingCode !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 404, 429             | application/hal+json |
+| Errors\ErrorResponse | 401, 404, 429        | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## terminalsRevokePairingCode
@@ -439,5 +439,5 @@ if ($response->entityPairingCode !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 404, 422, 429        | application/hal+json |
+| Errors\ErrorResponse | 401, 404, 422, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |

@@ -76,7 +76,7 @@ foreach ($responses as $response) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 400, 404, 429        | application/hal+json |
+| Errors\ErrorResponse | 400, 401, 404, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## get
@@ -145,7 +145,7 @@ if ($response->entitySettlement !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 404, 429             | application/hal+json |
+| Errors\ErrorResponse | 401, 404, 429        | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## getOpen
@@ -208,7 +208,7 @@ if ($response->object !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 429                  | application/hal+json |
+| Errors\ErrorResponse | 401, 429             | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## getNext
@@ -270,7 +270,7 @@ if ($response->object !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 429                  | application/hal+json |
+| Errors\ErrorResponse | 401, 429             | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## listPayments
@@ -339,7 +339,7 @@ foreach ($responses as $response) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 400, 429             | application/hal+json |
+| Errors\ErrorResponse | 400, 401, 429        | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## listCaptures
@@ -403,7 +403,7 @@ foreach ($responses as $response) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 400, 404, 429        | application/hal+json |
+| Errors\ErrorResponse | 400, 401, 404, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## listRefunds
@@ -467,7 +467,7 @@ foreach ($responses as $response) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 400, 404, 429        | application/hal+json |
+| Errors\ErrorResponse | 400, 401, 404, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## listChargebacks
@@ -614,5 +614,5 @@ foreach ($responses as $response) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 400, 404, 429        | application/hal+json |
+| Errors\ErrorResponse | 400, 401, 404, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |

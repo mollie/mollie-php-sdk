@@ -68,7 +68,7 @@ foreach ($responses as $response) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 400, 404, 429        | application/hal+json |
+| Errors\ErrorResponse | 400, 401, 404, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## get
@@ -230,7 +230,7 @@ if ($response->object !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 404, 429             | application/hal+json |
+| Errors\ErrorResponse | 401, 404, 429        | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## getBillingConfiguration
@@ -333,7 +333,7 @@ if ($response->entityBillingConfiguration !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 403, 404, 429        | application/hal+json |
+| Errors\ErrorResponse | 401, 403, 404, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## updateBillingConfiguration
@@ -397,7 +397,7 @@ if ($response->statusCode === 200) {
 
 ### Errors
 
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| Errors\ErrorResponse    | 400, 403, 404, 422, 429 | application/hal+json    |
-| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\ErrorResponse         | 400, 401, 403, 404, 422, 429 | application/hal+json         |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |

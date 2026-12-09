@@ -124,7 +124,7 @@ if ($response->profileResponse !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 403, 422, 429        | application/hal+json |
+| Errors\ErrorResponse | 401, 403, 422, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## list
@@ -186,7 +186,7 @@ foreach ($responses as $response) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 400, 429             | application/hal+json |
+| Errors\ErrorResponse | 400, 401, 429        | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## get
@@ -244,7 +244,7 @@ if ($response->profileResponse !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 404, 410, 429        | application/hal+json |
+| Errors\ErrorResponse | 401, 404, 410, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## update
@@ -361,10 +361,10 @@ if ($response->profileResponse !== null) {
 
 ### Errors
 
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| Errors\ErrorResponse    | 403, 404, 410, 422, 429 | application/hal+json    |
-| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\ErrorResponse         | 401, 403, 404, 410, 422, 429 | application/hal+json         |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
 ## delete
 
@@ -421,7 +421,7 @@ if ($response->statusCode === 200) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 404, 410, 429        | application/hal+json |
+| Errors\ErrorResponse | 401, 404, 410, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## getCurrent
@@ -481,5 +481,5 @@ if ($response->profileResponse !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 429                  | application/hal+json |
+| Errors\ErrorResponse | 401, 429             | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |

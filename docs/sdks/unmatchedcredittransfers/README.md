@@ -72,7 +72,7 @@ foreach ($responses as $response) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 400, 429             | application/hal+json |
+| Errors\ErrorResponse | 400, 401, 429        | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## get
@@ -134,7 +134,7 @@ if ($response->entityUnmatchedCreditTransfer !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 404, 429             | application/hal+json |
+| Errors\ErrorResponse | 401, 404, 429        | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## match
@@ -200,7 +200,7 @@ if ($response->unmatchedCreditTransferActionResponse !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 404, 422, 429        | application/hal+json |
+| Errors\ErrorResponse | 401, 404, 422, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## return
@@ -262,5 +262,5 @@ if ($response->unmatchedCreditTransferActionResponse !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 404, 429             | application/hal+json |
+| Errors\ErrorResponse | 401, 404, 429        | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |

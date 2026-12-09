@@ -5,6 +5,12 @@ Developer-friendly & type-safe Php SDK specifically catered to leverage *mollie/
 [![Built by Speakeasy](https://img.shields.io/badge/Built_by-SPEAKEASY-374151?style=for-the-badge&labelColor=f3f4f6)](https://www.speakeasy.com/?utm_source=mollie/php&utm_campaign=php)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/LICENSE_//_AGPL--3.0--only-3b5bdb?style=for-the-badge&labelColor=eff6ff)](https://www.gnu.org/licenses/agpl-3.0.html)
 
+<!-- Start Summary [summary] -->
+## Summary
+
+
+<!-- End Summary [summary] -->
+
 <!-- Start Table of Contents [toc] -->
 ## Table of Contents
 <!-- $toc-max-depth=2 -->
@@ -664,7 +670,7 @@ When custom error responses are specified for an operation, the SDK may also thr
 
 | Error Type           | Status Code | Content Type         |
 | -------------------- | ----------- | -------------------- |
-| Errors\ErrorResponse | 429         | application/hal+json |
+| Errors\ErrorResponse | 401, 429    | application/hal+json |
 | Errors\APIException  | 4XX, 5XX    | \*/\*                |
 
 ### Example

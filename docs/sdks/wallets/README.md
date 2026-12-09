@@ -84,5 +84,5 @@ if ($response->entitySession2 !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 422, 429             | application/hal+json |
+| Errors\ErrorResponse | 401, 422, 429        | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |

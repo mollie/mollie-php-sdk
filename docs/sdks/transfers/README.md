@@ -103,7 +103,7 @@ if ($response->transferResponse !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 422, 429             | application/hal+json |
+| Errors\ErrorResponse | 401, 422, 429        | application/hal+json |
 | Errors\ErrorResponse | 503                  | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
@@ -203,5 +203,5 @@ if ($response->transferResponse !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 404, 429             | application/hal+json |
+| Errors\ErrorResponse | 401, 404, 429        | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |

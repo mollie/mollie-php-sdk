@@ -67,7 +67,7 @@ if ($response->object !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 429                  | application/hal+json |
+| Errors\ErrorResponse | 401, 429             | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## revoke
@@ -129,5 +129,5 @@ if ($response->statusCode === 200) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 429                  | application/hal+json |
+| Errors\ErrorResponse | 401, 429             | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |

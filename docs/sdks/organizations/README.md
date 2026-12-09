@@ -68,7 +68,7 @@ if ($response->entityOrganization !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 404, 429             | application/hal+json |
+| Errors\ErrorResponse | 401, 404, 429        | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## getCurrent
@@ -128,7 +128,7 @@ if ($response->entityOrganization !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 429                  | application/hal+json |
+| Errors\ErrorResponse | 401, 429             | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## getPartner
@@ -185,5 +185,5 @@ if ($response->object !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 429                  | application/hal+json |
+| Errors\ErrorResponse | 401, 429             | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
