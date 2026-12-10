@@ -141,11 +141,14 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
             return false;
         }
 
+        // Mirrors mollie-api-py's can_have_global_fields(): global field
+        // injection (profileId/testmode) is only valid for organization-level
+        // access tokens (which all start with "access_"), regardless of which
+        // security field they're configured under, including OAuth.
         $security = $context->config->getSecurity();
+        $token = $security->apiKey ?? $security->advancedAccessToken ?? $security->oAuth;
 
-        // Global field injection into the body is only supported for Access Token
-        // based authentication (API keys / advanced access tokens), not for OAuth.
-        return $security->oAuth === null && ($security->apiKey !== null || $security->advancedAccessToken !== null);
+        return is_string($token) && str_starts_with($token, 'access_');
     }
 
     /**
