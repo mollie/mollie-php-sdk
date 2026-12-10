@@ -84,6 +84,16 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
             $config->client = $this->wrapClientWithMiddleware($config->client);
         }
 
+        // Fail fast, mirroring mollie-api-py's Sdk.__init__: configuring
+        // profileId/testmode globally only makes sense with an organization-level
+        // access token. Catching this at init time is clearer than silently
+        // never injecting the fields on every request.
+        if (! $this->hasAccessTokenSecurity($config) && $this->hasGlobalFields($config)) {
+            throw new \InvalidArgumentException(
+                'Global fields like testmode and profileId can only be set when using an Access or oAuth Key.'
+            );
+        }
+
         return $config;
     }
 
@@ -137,18 +147,40 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
 
     private function canInjectGlobalFields(BeforeRequestContext $context): bool
     {
-        if (empty($this->globalUsage) || ! $context->config->hasSecurity()) {
+        if (empty($this->globalUsage)) {
             return false;
         }
 
-        // Mirrors mollie-api-py's can_have_global_fields(): global field
-        // injection (profileId/testmode) is only valid for organization-level
-        // access tokens (which all start with "access_"), regardless of which
-        // security field they're configured under, including OAuth.
-        $security = $context->config->getSecurity();
+        return $this->hasAccessTokenSecurity($context->config);
+    }
+
+    /**
+     * Mirrors mollie-api-py's can_have_global_fields(): global field
+     * injection (profileId/testmode) is only valid for organization-level
+     * access tokens (which all start with "access_"), regardless of which
+     * security field they're configured under, including OAuth.
+     */
+    private function hasAccessTokenSecurity(SDKConfiguration $config): bool
+    {
+        if (! $config->hasSecurity()) {
+            return false;
+        }
+
+        $security = $config->getSecurity();
         $token = $security->apiKey ?? $security->advancedAccessToken ?? $security->oAuth;
 
         return is_string($token) && str_starts_with($token, 'access_');
+    }
+
+    /**
+     * Mirrors mollie-api-py's has_global_fields(): true if the caller
+     * configured profileId and/or testmode globally on the SDK builder.
+     */
+    private function hasGlobalFields(SDKConfiguration $config): bool
+    {
+        $globals = $this->flattenGlobals($config);
+
+        return array_key_exists('profileId', $globals) || array_key_exists('testmode', $globals);
     }
 
     /**
