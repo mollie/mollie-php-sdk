@@ -519,6 +519,52 @@ The following global parameters are available.
 | testmode        | bool   | Most API credentials are specifically created for either live mode or test mode. In those cases the `testmode` query<br/>parameter must not be sent. For organization-level credentials such as OAuth access tokens, you can enable test mode by<br/>setting the `testmode` query parameter to `true`.<br/><br/>Test entities cannot be retrieved when the endpoint is set to live mode, and vice versa. |
 | customUserAgent | string | Custom user agent string to be appended to the default Mollie SDK user agent.                                                                                                                                                                                                                                                                                                                            |
 
+### Endpoints Supporting `profileId` and `testmode`
+
+`profileId` and `testmode` are only accepted in the request body of specific operations. The SDK automatically injects them (when configured globally and using an organization-level access token) into these operations only:
+
+**Accepts `profileId`:**
+
+- `$sdk->payments->create()`
+- `$sdk->payments->releaseAuthorization()`
+- `$sdk->checkoutSessions->create()`
+- `$sdk->wallets->requestApplePaySession()`
+- `$sdk->paymentLinks->create()`
+- `$sdk->customers->createPayment()`
+- `$sdk->subscriptions->create()`
+- `$sdk->salesInvoices->create()`
+
+**Accepts `testmode`:**
+
+- `$sdk->webhooks->create()`
+- `$sdk->webhooks->update()`
+- `$sdk->webhooks->delete()`
+- `$sdk->webhooks->test()`
+- `$sdk->balanceTransfers->create()`
+- `$sdk->payments->create()`
+- `$sdk->payments->update()`
+- `$sdk->payments->cancel()`
+- `$sdk->payments->releaseAuthorization()`
+- `$sdk->checkoutSessions->create()`
+- `$sdk->refunds->create()`
+- `$sdk->paymentLinks->create()`
+- `$sdk->paymentLinks->update()`
+- `$sdk->paymentLinks->delete()`
+- `$sdk->customers->create()`
+- `$sdk->customers->update()`
+- `$sdk->customers->delete()`
+- `$sdk->customers->createPayment()`
+- `$sdk->mandates->create()`
+- `$sdk->mandates->revoke()`
+- `$sdk->subscriptions->create()`
+- `$sdk->subscriptions->update()`
+- `$sdk->subscriptions->cancel()`
+- `$sdk->salesInvoices->create()`
+- `$sdk->salesInvoices->update()`
+- `$sdk->salesInvoices->delete()`
+- `$sdk->transfers->create()`
+- `$sdk->verifyPayee->create()`
+
 ### Example
 
 ```php
