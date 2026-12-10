@@ -155,12 +155,12 @@ class TransferResponse
      *
      * you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB.
      *
-     * @var string|float|array<string, mixed>|array<string>|null $metadata
+     * @var string|float|array<string, mixed>|array<string>|\stdClass|null $metadata
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('metadata')]
     #[\Speakeasy\Serializer\Annotation\Type('string|float|array<string, mixed>|array<string>|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public string|float|array|null $metadata = null;
+    public string|float|array|\stdClass|null $metadata = null;
 
     /**
      * @param  string  $resource
@@ -177,10 +177,10 @@ class TransferResponse
      * @param  string  $createdAt
      * @param  ?string  $description
      * @param  ?\Mollie\Api\Models\Components\StatusReason2  $statusReason
-     * @param  string|float|array<string, mixed>|array<string>|null  $metadata
+     * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, TransferResponseDebtor $debtor, TransferParty $creditor, Amount $amount, string $businessAccountTransactionId, TransferSchemeResponse $transferScheme, CreditDebitIndicator $creditDebitIndicator, TransferStatus $status, array $statusHistory, string $createdAt, ?string $description = null, ?StatusReason2 $statusReason = null, string|float|array|null $metadata = null)
+    public function __construct(string $resource, string $id, Mode $mode, TransferResponseDebtor $debtor, TransferParty $creditor, Amount $amount, string $businessAccountTransactionId, TransferSchemeResponse $transferScheme, CreditDebitIndicator $creditDebitIndicator, TransferStatus $status, array $statusHistory, string $createdAt, ?string $description = null, ?StatusReason2 $statusReason = null, string|float|array|\stdClass|null $metadata = null)
     {
         $this->resource = $resource;
         $this->id = $id;

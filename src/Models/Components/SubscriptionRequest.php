@@ -118,12 +118,12 @@ class SubscriptionRequest
      *
      * you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB.
      *
-     * @var string|float|array<string, mixed>|array<string>|null $metadata
+     * @var string|float|array<string, mixed>|array<string>|\stdClass|null $metadata
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('metadata')]
     #[\Speakeasy\Serializer\Annotation\Type('string|float|array<string, mixed>|array<string>|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public string|float|array|null $metadata = null;
+    public string|float|array|\stdClass|null $metadata = null;
 
     /**
      * We will call this URL for any payment status changes of payments resulting from this subscription.
@@ -162,12 +162,12 @@ class SubscriptionRequest
      * @param  ?string  $profileId
      * @param  ?int  $times
      * @param  ?\Mollie\Api\Models\Components\SubscriptionMethod  $method
-     * @param  string|float|array<string, mixed>|array<string>|null  $metadata
+     * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @param  ?string  $webhookUrl
      * @param  ?bool  $testmode
      * @phpstan-pure
      */
-    public function __construct(?Amount $amount = null, ?string $interval = null, ?string $startDate = null, ?string $description = null, ?SubscriptionRequestApplicationFee $applicationFee = null, ?string $mandateId = null, ?string $profileId = null, ?int $times = null, ?SubscriptionMethod $method = null, string|float|array|null $metadata = null, ?string $webhookUrl = null, ?bool $testmode = null)
+    public function __construct(?Amount $amount = null, ?string $interval = null, ?string $startDate = null, ?string $description = null, ?SubscriptionRequestApplicationFee $applicationFee = null, ?string $mandateId = null, ?string $profileId = null, ?int $times = null, ?SubscriptionMethod $method = null, string|float|array|\stdClass|null $metadata = null, ?string $webhookUrl = null, ?bool $testmode = null)
     {
         $this->amount = $amount;
         $this->interval = $interval;

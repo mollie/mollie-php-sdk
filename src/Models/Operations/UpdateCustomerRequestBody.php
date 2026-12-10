@@ -61,22 +61,22 @@ class UpdateCustomerRequestBody
      *
      * you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB.
      *
-     * @var string|float|array<string, mixed>|array<string>|null $metadata
+     * @var string|float|array<string, mixed>|array<string>|\stdClass|null $metadata
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('metadata')]
     #[\Speakeasy\Serializer\Annotation\Type('string|float|array<string, mixed>|array<string>|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public string|float|array|null $metadata = null;
+    public string|float|array|\stdClass|null $metadata = null;
 
     /**
      * @param  ?bool  $testmode
      * @param  ?string  $name
      * @param  ?string  $email
      * @param  ?\Mollie\Api\Models\Components\LocaleResponse  $locale
-     * @param  string|float|array<string, mixed>|array<string>|null  $metadata
+     * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @phpstan-pure
      */
-    public function __construct(?bool $testmode = null, ?string $name = null, ?string $email = null, ?Components\LocaleResponse $locale = null, string|float|array|null $metadata = null)
+    public function __construct(?bool $testmode = null, ?string $name = null, ?string $email = null, ?Components\LocaleResponse $locale = null, string|float|array|\stdClass|null $metadata = null)
     {
         $this->testmode = $testmode;
         $this->name = $name;

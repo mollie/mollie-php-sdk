@@ -110,12 +110,12 @@ class UpdateSubscriptionRequestBody
      *
      * you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB.
      *
-     * @var string|float|array<string, mixed>|array<string>|null $metadata
+     * @var string|float|array<string, mixed>|array<string>|\stdClass|null $metadata
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('metadata')]
     #[\Speakeasy\Serializer\Annotation\Type('string|float|array<string, mixed>|array<string>|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public string|float|array|null $metadata = null;
+    public string|float|array|\stdClass|null $metadata = null;
 
     /**
      * @param  ?\Mollie\Api\Models\Components\Amount  $amount
@@ -126,10 +126,10 @@ class UpdateSubscriptionRequestBody
      * @param  ?string  $webhookUrl
      * @param  ?string  $mandateId
      * @param  ?bool  $testmode
-     * @param  string|float|array<string, mixed>|array<string>|null  $metadata
+     * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @phpstan-pure
      */
-    public function __construct(?Components\Amount $amount = null, ?string $description = null, ?string $interval = null, ?string $startDate = null, ?int $times = null, ?string $webhookUrl = null, ?string $mandateId = null, ?bool $testmode = null, string|float|array|null $metadata = null)
+    public function __construct(?Components\Amount $amount = null, ?string $description = null, ?string $interval = null, ?string $startDate = null, ?int $times = null, ?string $webhookUrl = null, ?string $mandateId = null, ?bool $testmode = null, string|float|array|\stdClass|null $metadata = null)
     {
         $this->amount = $amount;
         $this->description = $description;

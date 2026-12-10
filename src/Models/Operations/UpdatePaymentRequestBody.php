@@ -129,12 +129,12 @@ class UpdatePaymentRequestBody
      *
      * you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB.
      *
-     * @var string|float|array<string, mixed>|array<string>|null $metadata
+     * @var string|float|array<string, mixed>|array<string>|\stdClass|null $metadata
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('metadata')]
     #[\Speakeasy\Serializer\Annotation\Type('string|float|array<string, mixed>|array<string>|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public string|float|array|null $metadata = null;
+    public string|float|array|\stdClass|null $metadata = null;
 
     /**
      * Normally, a payment method screen is shown. However, when using this parameter, you can choose a specific payment
@@ -224,7 +224,7 @@ class UpdatePaymentRequestBody
      * @param  ?string  $redirectUrl
      * @param  ?string  $cancelUrl
      * @param  ?string  $webhookUrl
-     * @param  string|float|array<string, mixed>|array<string>|null  $metadata
+     * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @param  \Mollie\Api\Models\Components\MethodEnum|array<?\Mollie\Api\Models\Components\MethodEnum>|null  $method
      * @param  ?\Mollie\Api\Models\Components\Locale2  $locale
      * @param  ?string  $dueDate
@@ -232,7 +232,7 @@ class UpdatePaymentRequestBody
      * @param  ?string  $issuer
      * @phpstan-pure
      */
-    public function __construct(?string $description = null, ?bool $testmode = null, ?Components\BillingAddress $billingAddress = null, ?Components\ShippingAddress $shippingAddress = null, ?string $billingEmail = null, ?string $redirectUrl = null, ?string $cancelUrl = null, ?string $webhookUrl = null, string|float|array|null $metadata = null, Components\MethodEnum|array|null $method = null, ?Components\Locale2 $locale = null, ?string $dueDate = null, ?string $restrictPaymentMethodsToCountry = null, ?string $issuer = null)
+    public function __construct(?string $description = null, ?bool $testmode = null, ?Components\BillingAddress $billingAddress = null, ?Components\ShippingAddress $shippingAddress = null, ?string $billingEmail = null, ?string $redirectUrl = null, ?string $cancelUrl = null, ?string $webhookUrl = null, string|float|array|\stdClass|null $metadata = null, Components\MethodEnum|array|null $method = null, ?Components\Locale2 $locale = null, ?string $dueDate = null, ?string $restrictPaymentMethodsToCountry = null, ?string $issuer = null)
     {
         $this->description = $description;
         $this->testmode = $testmode;

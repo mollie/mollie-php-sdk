@@ -305,12 +305,12 @@ class ListSettlementPaymentResponse
      *
      * you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB.
      *
-     * @var string|float|array<string, mixed>|array<string>|null $metadata
+     * @var string|float|array<string, mixed>|array<string>|\stdClass|null $metadata
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('metadata')]
     #[\Speakeasy\Serializer\Annotation\Type('string|float|array<string, mixed>|array<string>|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public string|float|array|null $metadata = null;
+    public string|float|array|\stdClass|null $metadata = null;
 
     /**
      * Indicate if the funds should be captured immediately or if you want to [place a hold](https://docs.mollie.com/docs/place-a-hold-for-a-payment#/) 
@@ -577,7 +577,7 @@ class ListSettlementPaymentResponse
      * @param  ?string  $countryCode
      * @param  ?\Mollie\Api\Models\Components\MethodResponse  $method
      * @param  ?string  $restrictPaymentMethodsToCountry
-     * @param  string|float|array<string, mixed>|array<string>|null  $metadata
+     * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @param  ?\Mollie\Api\Models\Components\CaptureModeResponse  $captureMode
      * @param  ?string  $captureDelay
      * @param  ?string  $captureBefore
@@ -598,7 +598,7 @@ class ListSettlementPaymentResponse
      * @param  ?string  $failedAt
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, SettlementMode $mode, string $description, Amount $amount, SequenceTypeResponse $sequenceType, string $profileId, SettlementPaymentStatus $status, string $createdAt, ListSettlementPaymentResponseLinks $links, ?ListSettlementPaymentResponseAmountRefunded $amountRefunded = null, ?ListSettlementPaymentResponseAmountRemaining $amountRemaining = null, ?ListSettlementPaymentResponseAmountCaptured $amountCaptured = null, ?ListSettlementPaymentResponseAmountChargedBack $amountChargedBack = null, ?ListSettlementPaymentResponseBillingAddress $billingAddress = null, ?PaymentAddress $shippingAddress = null, ?string $customerId = null, ?ListSettlementPaymentResponseSettlementAmount $settlementAmount = null, ?string $redirectUrl = null, ?string $cancelUrl = null, ?string $webhookUrl = null, ?array $lines = null, ?LocaleResponse $locale = null, ?string $countryCode = null, ?MethodResponse $method = null, ?string $restrictPaymentMethodsToCountry = null, string|float|array|null $metadata = null, ?CaptureModeResponse $captureMode = null, ?string $captureDelay = null, ?string $captureBefore = null, ?ListSettlementPaymentResponseApplicationFee $applicationFee = null, ?array $routing = null, ?string $subscriptionId = null, ?string $mandateId = null, ?string $settlementId = null, ?string $orderId = null, ?StatusReason $statusReason = null, ?bool $isCancelable = null, ?PaymentDetails $details = null, ?string $authorizedAt = null, ?string $paidAt = null, ?string $canceledAt = null, ?string $expiresAt = null, ?string $expiredAt = null, ?string $failedAt = null)
+    public function __construct(string $resource, string $id, SettlementMode $mode, string $description, Amount $amount, SequenceTypeResponse $sequenceType, string $profileId, SettlementPaymentStatus $status, string $createdAt, ListSettlementPaymentResponseLinks $links, ?ListSettlementPaymentResponseAmountRefunded $amountRefunded = null, ?ListSettlementPaymentResponseAmountRemaining $amountRemaining = null, ?ListSettlementPaymentResponseAmountCaptured $amountCaptured = null, ?ListSettlementPaymentResponseAmountChargedBack $amountChargedBack = null, ?ListSettlementPaymentResponseBillingAddress $billingAddress = null, ?PaymentAddress $shippingAddress = null, ?string $customerId = null, ?ListSettlementPaymentResponseSettlementAmount $settlementAmount = null, ?string $redirectUrl = null, ?string $cancelUrl = null, ?string $webhookUrl = null, ?array $lines = null, ?LocaleResponse $locale = null, ?string $countryCode = null, ?MethodResponse $method = null, ?string $restrictPaymentMethodsToCountry = null, string|float|array|\stdClass|null $metadata = null, ?CaptureModeResponse $captureMode = null, ?string $captureDelay = null, ?string $captureBefore = null, ?ListSettlementPaymentResponseApplicationFee $applicationFee = null, ?array $routing = null, ?string $subscriptionId = null, ?string $mandateId = null, ?string $settlementId = null, ?string $orderId = null, ?StatusReason $statusReason = null, ?bool $isCancelable = null, ?PaymentDetails $details = null, ?string $authorizedAt = null, ?string $paidAt = null, ?string $canceledAt = null, ?string $expiresAt = null, ?string $expiredAt = null, ?string $failedAt = null)
     {
         $this->resource = $resource;
         $this->id = $id;

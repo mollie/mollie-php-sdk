@@ -95,12 +95,12 @@ class ListSettlementCaptureResponse
      *
      * you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB.
      *
-     * @var string|float|array<string, mixed>|array<string>|null $metadata
+     * @var string|float|array<string, mixed>|array<string>|\stdClass|null $metadata
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('metadata')]
     #[\Speakeasy\Serializer\Annotation\Type('string|float|array<string, mixed>|array<string>|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public string|float|array|null $metadata = null;
+    public string|float|array|\stdClass|null $metadata = null;
 
     /**
      * The unique identifier of the shipment that triggered the creation of this capture, if applicable. For example:
@@ -144,13 +144,13 @@ class ListSettlementCaptureResponse
      * @param  \Mollie\Api\Models\Components\ListSettlementCaptureResponseLinks  $links
      * @param  ?string  $description
      * @param  ?\Mollie\Api\Models\Components\AmountNullable  $amount
-     * @param  string|float|array<string, mixed>|array<string>|null  $metadata
+     * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @param  ?string  $shipmentId
      * @param  ?string  $settlementId
      * @param  ?\Mollie\Api\Models\Components\ListSettlementCaptureResponseSettlementAmount  $settlementAmount
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, SettlementMode $mode, SettlementCaptureStatus $status, string $paymentId, string $createdAt, ListSettlementCaptureResponseLinks $links, ?string $description = null, ?AmountNullable $amount = null, string|float|array|null $metadata = null, ?string $shipmentId = null, ?string $settlementId = null, ?ListSettlementCaptureResponseSettlementAmount $settlementAmount = null)
+    public function __construct(string $resource, string $id, SettlementMode $mode, SettlementCaptureStatus $status, string $paymentId, string $createdAt, ListSettlementCaptureResponseLinks $links, ?string $description = null, ?AmountNullable $amount = null, string|float|array|\stdClass|null $metadata = null, ?string $shipmentId = null, ?string $settlementId = null, ?ListSettlementCaptureResponseSettlementAmount $settlementAmount = null)
     {
         $this->resource = $resource;
         $this->id = $id;

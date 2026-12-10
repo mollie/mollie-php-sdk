@@ -86,11 +86,11 @@ class ListCustomerResponse
      *
      * you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB.
      *
-     * @var string|float|array<string, mixed>|array<string>|null $metadata
+     * @var string|float|array<string, mixed>|array<string>|\stdClass|null $metadata
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('metadata')]
     #[\Speakeasy\Serializer\Annotation\Type('string|float|array<string, mixed>|array<string>|null')]
-    public string|float|array|null $metadata;
+    public string|float|array|\stdClass|null $metadata;
 
     /**
      * @param  string  $resource
@@ -101,10 +101,10 @@ class ListCustomerResponse
      * @param  ?string  $name
      * @param  ?string  $email
      * @param  ?\Mollie\Api\Models\Components\LocaleResponse  $locale
-     * @param  string|float|array<string, mixed>|array<string>|null  $metadata
+     * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, string $createdAt, ListCustomerResponseLinks $links, ?string $name = null, ?string $email = null, ?LocaleResponse $locale = null, string|float|array|null $metadata = null)
+    public function __construct(string $resource, string $id, Mode $mode, string $createdAt, ListCustomerResponseLinks $links, ?string $name = null, ?string $email = null, ?LocaleResponse $locale = null, string|float|array|\stdClass|null $metadata = null)
     {
         $this->resource = $resource;
         $this->id = $id;

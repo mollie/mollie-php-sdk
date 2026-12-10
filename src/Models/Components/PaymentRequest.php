@@ -394,12 +394,12 @@ class PaymentRequest
      *
      * you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB.
      *
-     * @var string|float|array<string, mixed>|array<string>|null $metadata
+     * @var string|float|array<string, mixed>|array<string>|\stdClass|null $metadata
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('metadata')]
     #[\Speakeasy\Serializer\Annotation\Type('string|float|array<string, mixed>|array<string>|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public string|float|array|null $metadata = null;
+    public string|float|array|\stdClass|null $metadata = null;
 
     /**
      * Indicate if the funds should be captured immediately or if you want to [place a hold](https://docs.mollie.com/docs/place-a-hold-for-a-payment#/) 
@@ -559,7 +559,7 @@ class PaymentRequest
      * @param  \Mollie\Api\Models\Components\MethodEnum|array<?\Mollie\Api\Models\Components\MethodEnum>|null  $method
      * @param  ?string  $issuer
      * @param  ?string  $restrictPaymentMethodsToCountry
-     * @param  string|float|array<string, mixed>|array<string>|null  $metadata
+     * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @param  ?\Mollie\Api\Models\Components\CaptureMode  $captureMode
      * @param  ?string  $captureDelay
      * @param  ?\Mollie\Api\Models\Components\PaymentRequestApplicationFee  $applicationFee
@@ -569,7 +569,7 @@ class PaymentRequest
      * @param  ?bool  $testmode
      * @phpstan-pure
      */
-    public function __construct(string $description, Amount $amount, ?PaymentRequestBillingAddress $billingAddress = null, ?PaymentAddress $shippingAddress = null, ?SequenceType $sequenceType = null, ?string $customerId = null, ?string $profileId = null, ?bool $storeCredentials = null, ?string $applePayPaymentToken = null, ?Company $company = null, ?string $cardToken = null, ?string $googlePayPaymentToken = null, ?string $voucherNumber = null, ?string $voucherPin = null, ?LocalDate $consumerDateOfBirth = null, ?array $extraMerchantData = null, ?string $sessionId = null, ?bool $digitalGoods = null, ?string $customerReference = null, ?string $terminalId = null, ?string $redirectUrl = null, ?string $cancelUrl = null, ?string $webhookUrl = null, ?array $lines = null, ?Locale $locale = null, MethodEnum|array|null $method = null, ?string $issuer = null, ?string $restrictPaymentMethodsToCountry = null, string|float|array|null $metadata = null, ?CaptureMode $captureMode = null, ?string $captureDelay = null, ?PaymentRequestApplicationFee $applicationFee = null, ?array $routing = null, ?string $mandateId = null, ?string $dueDate = null, ?bool $testmode = null)
+    public function __construct(string $description, Amount $amount, ?PaymentRequestBillingAddress $billingAddress = null, ?PaymentAddress $shippingAddress = null, ?SequenceType $sequenceType = null, ?string $customerId = null, ?string $profileId = null, ?bool $storeCredentials = null, ?string $applePayPaymentToken = null, ?Company $company = null, ?string $cardToken = null, ?string $googlePayPaymentToken = null, ?string $voucherNumber = null, ?string $voucherPin = null, ?LocalDate $consumerDateOfBirth = null, ?array $extraMerchantData = null, ?string $sessionId = null, ?bool $digitalGoods = null, ?string $customerReference = null, ?string $terminalId = null, ?string $redirectUrl = null, ?string $cancelUrl = null, ?string $webhookUrl = null, ?array $lines = null, ?Locale $locale = null, MethodEnum|array|null $method = null, ?string $issuer = null, ?string $restrictPaymentMethodsToCountry = null, string|float|array|\stdClass|null $metadata = null, ?CaptureMode $captureMode = null, ?string $captureDelay = null, ?PaymentRequestApplicationFee $applicationFee = null, ?array $routing = null, ?string $mandateId = null, ?string $dueDate = null, ?bool $testmode = null)
     {
         $this->description = $description;
         $this->amount = $amount;

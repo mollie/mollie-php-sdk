@@ -95,11 +95,11 @@ class ListRefundResponse
      *
      * you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB.
      *
-     * @var string|float|array<string, mixed>|array<string>|null $metadata
+     * @var string|float|array<string, mixed>|array<string>|\stdClass|null $metadata
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('metadata')]
     #[\Speakeasy\Serializer\Annotation\Type('string|float|array<string, mixed>|array<string>|null')]
-    public string|float|array|null $metadata;
+    public string|float|array|\stdClass|null $metadata;
 
     /**
      *
@@ -147,13 +147,13 @@ class ListRefundResponse
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\ListRefundResponseLinks  $links
      * @param  ?string  $description
-     * @param  string|float|array<string, mixed>|array<string>|null  $metadata
+     * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @param  ?\Mollie\Api\Models\Components\ListRefundResponseExternalReference  $externalReference
      * @param  ?string  $settlementId
      * @param  ?array<\Mollie\Api\Models\Components\ListRefundResponseRoutingReversal>  $routingReversals
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, Amount $amount, string $paymentId, ListRefundResponseStatus $status, string $createdAt, ListRefundResponseLinks $links, ?string $description = null, string|float|array|null $metadata = null, ?ListRefundResponseExternalReference $externalReference = null, ?string $settlementId = null, ?array $routingReversals = null)
+    public function __construct(string $resource, string $id, Mode $mode, Amount $amount, string $paymentId, ListRefundResponseStatus $status, string $createdAt, ListRefundResponseLinks $links, ?string $description = null, string|float|array|\stdClass|null $metadata = null, ?ListRefundResponseExternalReference $externalReference = null, ?string $settlementId = null, ?array $routingReversals = null)
     {
         $this->resource = $resource;
         $this->id = $id;

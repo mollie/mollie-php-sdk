@@ -164,11 +164,11 @@ class SubscriptionResponse
      *
      * you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB.
      *
-     * @var string|float|array<string, mixed>|array<string>|null $metadata
+     * @var string|float|array<string, mixed>|array<string>|\stdClass|null $metadata
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('metadata')]
     #[\Speakeasy\Serializer\Annotation\Type('string|float|array<string, mixed>|array<string>|null')]
-    public string|float|array|null $metadata;
+    public string|float|array|\stdClass|null $metadata;
 
     /**
      * We will call this URL for any payment status changes of payments resulting from this subscription.
@@ -228,14 +228,14 @@ class SubscriptionResponse
      * @param  ?int  $timesRemaining
      * @param  ?\Mollie\Api\Models\Components\SubscriptionMethodResponse  $method
      * @param  ?\Mollie\Api\Models\Components\SubscriptionResponseApplicationFee  $applicationFee
-     * @param  string|float|array<string, mixed>|array<string>|null  $metadata
+     * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @param  ?string  $webhookUrl
      * @param  ?string  $mandateId
      * @param  ?string  $nextPaymentDate
      * @param  ?string  $canceledAt
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, SubscriptionResponseStatus $status, Amount $amount, string $interval, string $startDate, string $description, string $customerId, string $createdAt, SubscriptionResponseLinks $links, ?int $times = null, ?int $timesRemaining = null, ?SubscriptionMethodResponse $method = null, ?SubscriptionResponseApplicationFee $applicationFee = null, string|float|array|null $metadata = null, ?string $webhookUrl = null, ?string $mandateId = null, ?string $nextPaymentDate = null, ?string $canceledAt = null)
+    public function __construct(string $resource, string $id, Mode $mode, SubscriptionResponseStatus $status, Amount $amount, string $interval, string $startDate, string $description, string $customerId, string $createdAt, SubscriptionResponseLinks $links, ?int $times = null, ?int $timesRemaining = null, ?SubscriptionMethodResponse $method = null, ?SubscriptionResponseApplicationFee $applicationFee = null, string|float|array|\stdClass|null $metadata = null, ?string $webhookUrl = null, ?string $mandateId = null, ?string $nextPaymentDate = null, ?string $canceledAt = null)
     {
         $this->resource = $resource;
         $this->id = $id;

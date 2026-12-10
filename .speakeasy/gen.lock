@@ -3,17 +3,17 @@ id: 8085559b-db8e-44c9-a067-29cf9df16cc4
 management:
   docChecksum: 0cccf054b62183a3190aa2329c5e7687
   docVersion: 1.0.0
-  speakeasyVersion: 1.813.4
-  generationVersion: 2.969.7
-  releaseVersion: 1.1.0
-  configChecksum: 72a1d4313abd123671be2d080fd650d9
+  speakeasyVersion: 1.814.2
+  generationVersion: 2.970.2
+  releaseVersion: 1.1.1
+  configChecksum: b19a6f77e5774611d5caf67f47e780df
   repoURL: https://github.com/mollie/mollie-php-sdk.git
   installationURL: https://github.com/mollie/mollie-php-sdk.git
   published: true
 persistentEdits:
-  generation_id: c021400b-a29f-4a25-9c3d-18853b9d4de8
-  pristine_commit_hash: d308cabebc9795969ed7171e5024fa793b561ffb
-  pristine_tree_hash: 589c0e8bbf3a6983201edec699b62e6eeaccdf13
+  generation_id: a0fb3969-f60b-407f-9949-6cc44141f14e
+  pristine_commit_hash: 1bafee5c34f0d15d8ffb38e6f3dff933aca19253
+  pristine_tree_hash: 8c95b74483ba6f7f9dae9d77618c6984af443fe6
 features:
   php:
     core: 3.9.30
@@ -31,7 +31,7 @@ features:
     pagination: 0.1.5
     responseFormat: 0.1.0
     retries: 0.1.4
-    unions: 0.1.11
+    unions: 0.1.12
 trackedFiles:
   .gitattributes:
     id: 24139dae6567
@@ -191,8 +191,8 @@ trackedFiles:
     pristine_git_object: 88fed82062915ff2ce0e8773abc1b6a86219f9e3
   docs/Models/Components/CaptureResponse.md:
     id: 214c92183501
-    last_write_checksum: sha1:83337f3017d08544562c9719a16af30f24dc9169
-    pristine_git_object: a2ed6dba45e54f32cd5b4844eed30a266d8f7025
+    last_write_checksum: sha1:5bcefee4f8110109b2d01638426bf996380d6739
+    pristine_git_object: 8e350190322289984dd05bc81172ee63786c6cd0
   docs/Models/Components/CaptureResponseLinks.md:
     id: 4344a1fe4a38
     last_write_checksum: sha1:a5995dcbcd5e92b6896a957d4eba52a49caa70d8
@@ -311,8 +311,8 @@ trackedFiles:
     pristine_git_object: 11ef3efcb4c8c9fec27d6af928eb61d38fcb8ae3
   docs/Models/Components/CustomerResponse.md:
     id: d4894e615cdb
-    last_write_checksum: sha1:42f70c742ead89fcdf2e52b5351b7c9023addbea
-    pristine_git_object: 98b6aeb0e68abe592389ba858270200cfd367c1b
+    last_write_checksum: sha1:19d41d5173dd971432e8cf988984372ff38154e7
+    pristine_git_object: ea4839dc714eada0173fa4c11efaf23429642c38
   docs/Models/Components/CustomerResponseLinks.md:
     id: f7ab9c282669
     last_write_checksum: sha1:360832066a94f083a90a301a650f79787b0aca81
@@ -483,8 +483,8 @@ trackedFiles:
     pristine_git_object: 839d7772b632330f31a0fc814ab463a9ae92aeb5
   docs/Models/Components/EntityCapture.md:
     id: 0e55e5d79cf5
-    last_write_checksum: sha1:85475a59cd0bc333ddb1bb64d5c8789929e69823
-    pristine_git_object: b4c44fb8b7b9ab8b15875fc2e37262b927f5ee13
+    last_write_checksum: sha1:f7c7b407ace413aa1e5d01818f314bbe82174c24
+    pristine_git_object: 9dcf780c22aca52adea5cdf4812bbe8df30bc37e
   docs/Models/Components/EntityChargeback.md:
     id: f6a7efd5358b
     last_write_checksum: sha1:8caf7e798ab0ce10a5571b1b6bdd6fc3f271c4b7
@@ -499,8 +499,8 @@ trackedFiles:
     pristine_git_object: bfcd1fe8b545d3d77dd140f2846f113fea06ab4a
   docs/Models/Components/EntityCustomer.md:
     id: 4fbed546117f
-    last_write_checksum: sha1:a5e74c0a6d0c2649bc0f22c954249208c4980f00
-    pristine_git_object: 854abff56c41f135c3be8cf58c386d3d7b41e094
+    last_write_checksum: sha1:434bb51ede364f40c16e568b211f93dc61d9b86d
+    pristine_git_object: 6bc40c1403558124807e0503aade3a89a3eb5890
   docs/Models/Components/EntityDispute.md:
     id: 3915222785d3
     last_write_checksum: sha1:78cca9defb332a2c62de75648981bdda4af1efba
@@ -903,8 +903,8 @@ trackedFiles:
     pristine_git_object: 973c49afe2dd89d74a47bfc7479d7297e0e6189f
   docs/Models/Components/ListCaptureResponse.md:
     id: c06e71e11435
-    last_write_checksum: sha1:372c94ba66e66e27c6b1d2121f1afed8db9d0b7a
-    pristine_git_object: 43d83f47998c7cc67b7b04f930a2437435df8f2f
+    last_write_checksum: sha1:0eb03989a15d5d7f81a8ae3d5661218e4f78216e
+    pristine_git_object: dfb63558f1740bfbbe07754f9eee79c75a557e65
   docs/Models/Components/ListCaptureResponseLinks.md:
     id: 018e352d1331
     last_write_checksum: sha1:86bd96f4b589818e44e4538ec72ba65c365e1484
@@ -915,8 +915,8 @@ trackedFiles:
     pristine_git_object: 3fb6a028b33d9e7bf66eb458ee6db99c86d4ae93
   docs/Models/Components/ListCustomerResponse.md:
     id: 9696364e61c0
-    last_write_checksum: sha1:356cabdc9a62d87f3b9dd0cf111de75289ff62ef
-    pristine_git_object: 62c65db1fed941bb802e88c385c82604e8584e9a
+    last_write_checksum: sha1:ee39cac34e9181134b2ee3ddca07f6f4a9a95746
+    pristine_git_object: 0ce4ade4144f087659835b26f7be8f67a89dc791
   docs/Models/Components/ListCustomerResponseLinks.md:
     id: b925df37af8c
     last_write_checksum: sha1:8626f53f5ab6b72b301727156867fbf706a42acb
@@ -1223,8 +1223,8 @@ trackedFiles:
     pristine_git_object: 94b12b31f79ea0b71f5fd7738e27f33c6a88d0ff
   docs/Models/Components/ListPaymentResponse.md:
     id: cb627633f4cb
-    last_write_checksum: sha1:e40191b8b5ed243c3cf08b4a9c437864435ba20c
-    pristine_git_object: abcf2fdb47ffa98b17e08e653f8d325d31221249
+    last_write_checksum: sha1:0b5b207f49285bb57e69b13ea28dc2ce99d8d529
+    pristine_git_object: d3e22b53856e5f8306fb0ceb58100a1be0fe062b
   docs/Models/Components/ListPaymentResponseAmountCaptured.md:
     id: d98421f29d28
     last_write_checksum: sha1:723d5d20d0ef1b59ba03887f23b1fd639c67bf97
@@ -1279,8 +1279,8 @@ trackedFiles:
     pristine_git_object: d054a84f7e89ce90c99592ecf1590aaa4856862d
   docs/Models/Components/ListRefundResponse.md:
     id: 21f36a17e050
-    last_write_checksum: sha1:8c649efb6eceafa1b9e6b463aa18180fe246e7fb
-    pristine_git_object: 61265a750fdac7fc860f4cef7eb16974a17f1634
+    last_write_checksum: sha1:4ce32fa5a07eceb0e1570c6b8e79e6c7a3068172
+    pristine_git_object: 89bddbece77e32e792d7c3c8d7df1b96771493b8
   docs/Models/Components/ListRefundResponseExternalReference.md:
     id: b31663f951dd
     last_write_checksum: sha1:669bfc1960029f6fb244c3c13f8aaafaabf466be
@@ -1343,8 +1343,8 @@ trackedFiles:
     pristine_git_object: 4e4925c0b294045dd6ddcb88fd03694648914675
   docs/Models/Components/ListSettlementCaptureResponse.md:
     id: 2719167c8ec9
-    last_write_checksum: sha1:4a7a289d4fa077e5d24e648e8706f35ce52d30de
-    pristine_git_object: 1847034e13082c02b527d89cd0af936f342d968c
+    last_write_checksum: sha1:9960b608dd56cf3e063935296873b889f79687bf
+    pristine_git_object: 3c80e3ca4374cb36df6d205b512e50aa733f2fef
   docs/Models/Components/ListSettlementCaptureResponseLinks.md:
     id: 373712466ff8
     last_write_checksum: sha1:831c21cf8708e55676253b4c037f162331a6f933
@@ -1371,8 +1371,8 @@ trackedFiles:
     pristine_git_object: 93b3dc515272c04bd1601fddd9c89e184a779b0a
   docs/Models/Components/ListSettlementPaymentResponse.md:
     id: 2b7ddb08123e
-    last_write_checksum: sha1:da3050d5feb2f2a53136153932943c19169eadae
-    pristine_git_object: 081169c03509c1ef767248678d3d6c1c186cdac9
+    last_write_checksum: sha1:1b620c44f05e6aecff67470c99c10cb29e773a91
+    pristine_git_object: d30b17b9d9848a025ebc9f53abee68cc2aeb49d7
   docs/Models/Components/ListSettlementPaymentResponseAmountCaptured.md:
     id: ba7f9db133b0
     last_write_checksum: sha1:321a62ef6916adf46723b64de8ab1d0b0a1aa330
@@ -1411,8 +1411,8 @@ trackedFiles:
     pristine_git_object: 750c3f0cf75153925acb8b55ffc184c8ba207039
   docs/Models/Components/ListSettlementRefundResponse.md:
     id: d21e22624fee
-    last_write_checksum: sha1:7a15a0b302e7c974c32fad0ac38ecc44e3d1f75a
-    pristine_git_object: c98a62ddacd64244294cadc6099b28a4ca88acfc
+    last_write_checksum: sha1:45d2d42080b8385a949bd4620ffb0cbb618f3ae7
+    pristine_git_object: 7d69ecbd0365d3d726a0719b8b8b77f78f8f7fa5
   docs/Models/Components/ListSettlementRefundResponseExternalReference.md:
     id: 53fd4b94010d
     last_write_checksum: sha1:c74fdff410ce16280e5e2d5bbb3a15123a86ed17
@@ -1435,8 +1435,8 @@ trackedFiles:
     pristine_git_object: e95f40adcb0c7e409fb1bfb296e969dd7f3d27bc
   docs/Models/Components/ListSubscriptionResponse.md:
     id: 622365cb943d
-    last_write_checksum: sha1:714319679cd1e85ae7087c51e4f11041aeb00ca3
-    pristine_git_object: db5ff84475eea6ea4180d16e0813552ad7239bc4
+    last_write_checksum: sha1:9c0b4d3a3333b3cf1dca8ed97682c0d9ab5bc460
+    pristine_git_object: 7d0b5d542c870eaebafc49721a2da4d3ca24f79c
   docs/Models/Components/ListSubscriptionResponseApplicationFee.md:
     id: be486a664b5b
     last_write_checksum: sha1:a526bf11a547c2aab45c40f734b7afe7c9be1c41
@@ -1675,8 +1675,8 @@ trackedFiles:
     pristine_git_object: 3f3a1b93b607ff099b064515e4bc56403c7afa41
   docs/Models/Components/PaymentRequest.md:
     id: a175dcb2c335
-    last_write_checksum: sha1:e892f6012b9f5803e38c3497e265c8b567940e18
-    pristine_git_object: f69e99f83afb0153e998f56a485919371c4d63e1
+    last_write_checksum: sha1:39775769c0ae2968ec987e841072f9919d576c2b
+    pristine_git_object: 17d6c76a42ba25115cc8b3dbdd88c784818d76f8
   docs/Models/Components/PaymentRequestApplicationFee.md:
     id: 7672cf334072
     last_write_checksum: sha1:1053637aa493a7acdaae65d0263dc3e66ba0e156
@@ -1691,8 +1691,8 @@ trackedFiles:
     pristine_git_object: d11838fa21e89bcd7b5e4941ffbb5bca9951600d
   docs/Models/Components/PaymentResponse.md:
     id: a32cbbee8613
-    last_write_checksum: sha1:b8590ddd7bab66ce76e4ac6e3dc9a87bd69b875d
-    pristine_git_object: 117c4f184aa84e331507bd7803bbaa6d5ce441fd
+    last_write_checksum: sha1:8b5d4633ffbbb643c0b88c6b217c5c4e877315bd
+    pristine_git_object: bf6a62e8d8b2d0dcb0bb7aba3ad5a8252e26ca84
   docs/Models/Components/PaymentResponseAmountCaptured.md:
     id: 8ec1c628afb1
     last_write_checksum: sha1:87bc0859ab6be9d540ebb77cf9435dd9cc09fcf7
@@ -1803,8 +1803,8 @@ trackedFiles:
     pristine_git_object: 79d3a2db23321886a4fe8b02e74634015de34499
   docs/Models/Components/RefundRequest.md:
     id: eb042450b088
-    last_write_checksum: sha1:db3cd7043aff7e17ab096f6bb06ae5abb93157f2
-    pristine_git_object: 94af4afaf347d6408a66d69d0703cd6e8b262b08
+    last_write_checksum: sha1:77fa4557f216f9263777579af54e66c95bf428f9
+    pristine_git_object: 9b3126aa6b2c781f40f320945c6b65e8ec885491
   docs/Models/Components/RefundRequestRoutingReversal.md:
     id: 91e71c4e1b83
     last_write_checksum: sha1:877e5ae6d53c4670eb07caf996362a264d981fae
@@ -1819,8 +1819,8 @@ trackedFiles:
     pristine_git_object: b7aedcaa69a97608ff4733d5764eb476b3f12196
   docs/Models/Components/RefundResponse.md:
     id: 00fb1bb7988d
-    last_write_checksum: sha1:ecfd744da03b1e6c438fa9fe0c2bde686e63b4ee
-    pristine_git_object: ec93c5b6bbec901038efc360a4274fb826592721
+    last_write_checksum: sha1:7f39c8b12bc07256c7bc15601b9ee836dec85638
+    pristine_git_object: 82b3487a865c4ac09697a49ea2e966e0b5e64ecd
   docs/Models/Components/RefundResponseExternalReference.md:
     id: d0f1ccd95f2d
     last_write_checksum: sha1:293f34a5a62edbd759668962e43141d08c8316e4
@@ -2243,16 +2243,16 @@ trackedFiles:
     pristine_git_object: 1aff4aedc6588dd4dfd22b981a7060c571220e7c
   docs/Models/Components/SubscriptionRequest.md:
     id: 2c78a98f7369
-    last_write_checksum: sha1:0d97b285f857d1ac6c11d923ec23f27c0b58276e
-    pristine_git_object: 563f9328c5e4e4427d40715e778b2e845e549211
+    last_write_checksum: sha1:f8a3169c1f6111742a58cb3d48547e5add1911ff
+    pristine_git_object: 746f64ccdfb4d4e39778abfa9a81cc77ffd73a8e
   docs/Models/Components/SubscriptionRequestApplicationFee.md:
     id: a38c72805584
     last_write_checksum: sha1:5e793dc14dd0f89c316b181100976a51ffe75549
     pristine_git_object: 25d6343b6a764863ca82946f063ea5f3c8501cee
   docs/Models/Components/SubscriptionResponse.md:
     id: 346037e64c5c
-    last_write_checksum: sha1:f8c5a913e6752dfbfa39e8280373a908a404d11b
-    pristine_git_object: 7dc1a177aae2230a2741ce3621d79ce6dee8fb8e
+    last_write_checksum: sha1:e7d93c3f6e66792e64ee2fde283a4774ac6cecde
+    pristine_git_object: 25e5d45e47ca4dda9c334f839fc490d7b2cd82cc
   docs/Models/Components/SubscriptionResponseApplicationFee.md:
     id: 5b92070938f9
     last_write_checksum: sha1:63562c1852732022030b3dd283bd03404f0f295d
@@ -2307,12 +2307,12 @@ trackedFiles:
     pristine_git_object: 30baf1c351802fba134faa49626cc48b02fa0763
   docs/Models/Components/TransferRequest.md:
     id: fabb45471d7f
-    last_write_checksum: sha1:12861b3fa059e6c3cd66bccc0c28a116c1d364ce
-    pristine_git_object: 2d7852d91264f6dabddd14ce52ba4b3fbe6f810f
+    last_write_checksum: sha1:0230451149213798c37015a3adafb3d8000f5817
+    pristine_git_object: 0eb6880e6baa2e40f2a7755c3aa62d7286ee5a0c
   docs/Models/Components/TransferResponse.md:
     id: 6b273f6fe2f4
-    last_write_checksum: sha1:d108cda70743d7aaf6adb9e5c2347c0ed58b38cb
-    pristine_git_object: 751bb87d5805e778c480ed8a12ae4744c7787bdd
+    last_write_checksum: sha1:2270475adb47497648d8b62fbe2ea7abbee5330e
+    pristine_git_object: 2747a8fe8a365229414b23be21f820757476b868
   docs/Models/Components/TransferResponseAccount.md:
     id: 64d2fee6c0c1
     last_write_checksum: sha1:b610b18e066707a545a33e87ce378e6444cb56a1
@@ -4171,8 +4171,8 @@ trackedFiles:
     pristine_git_object: 38cf524effe28fe4ccbf17f56bfcfef011536b90
   docs/Models/Operations/UpdateCustomerRequestBody.md:
     id: 5c1e364aa585
-    last_write_checksum: sha1:35ccff1a61248b63f1688b732afbca21e3ab4247
-    pristine_git_object: f33b85459fc21b686f4a25d3b9201821252ccd6a
+    last_write_checksum: sha1:063c11a5bcd47f0961cba273587fa76615b7c332
+    pristine_git_object: 66364ae41a77aab6e194b5e8d853828dd12c00a6
   docs/Models/Operations/UpdateCustomerResponse.md:
     id: 640035487f7f
     last_write_checksum: sha1:4cf38bb1d1f5933fd6a6fe969e61be4602b500e8
@@ -4203,8 +4203,8 @@ trackedFiles:
     pristine_git_object: 99e79c6eb871e19de703e7593cec5adf9e87f4b6
   docs/Models/Operations/UpdatePaymentRequestBody.md:
     id: 674db1e48301
-    last_write_checksum: sha1:93482c54074eea93a7fb4779618f6d5ef8d4fe66
-    pristine_git_object: 613e32b40b2108f634c12a4567cc5332c8378cfa
+    last_write_checksum: sha1:eaedd80ebec52b66509650f529b973d8fe445a1d
+    pristine_git_object: 4440a987456a8330127288c9ed42ab6b818f05bd
   docs/Models/Operations/UpdatePaymentResponse.md:
     id: 2b90efb15782
     last_write_checksum: sha1:fcbb8311cd52027915504ae04b51101696cfdf55
@@ -4239,8 +4239,8 @@ trackedFiles:
     pristine_git_object: bef537e2264a219fbb203b0e500061922d275142
   docs/Models/Operations/UpdateSubscriptionRequestBody.md:
     id: bca5e3e43639
-    last_write_checksum: sha1:17b4f545a4011d76be216e1ddcfc296737b89bcd
-    pristine_git_object: 5f7743387bfd9bb7f8d5157403b75893cffb3ba4
+    last_write_checksum: sha1:2e852aa54d0a4cbf2f8d52218bcf46bb842d76ae
+    pristine_git_object: 9c9cbf9307ea42d9de5906666565cd6692b1e1d5
   docs/Models/Operations/UpdateSubscriptionResponse.md:
     id: 2460e9851f7e
     last_write_checksum: sha1:75644ff49ae28073d85ee9430692097e6d5a2ae5
@@ -4751,8 +4751,8 @@ trackedFiles:
     pristine_git_object: 6d3f9a2ccc9c969c8108488ab751f11ed8ce4f3a
   src/Models/Components/CaptureResponse.php:
     id: 7ace23cd05cf
-    last_write_checksum: sha1:ecad60b2036b7c75fcee404843302d74bf927e8d
-    pristine_git_object: be025d4dc45acb0a75cb4835fe9ab0bf4f23a79f
+    last_write_checksum: sha1:07d52f672d35e1fc94bb0a67dfd9068bfab1f6e3
+    pristine_git_object: 80a2634a724024dfc8a352d211e3db9448730cfe
   src/Models/Components/CaptureResponseLinks.php:
     id: fabc292fe53a
     last_write_checksum: sha1:d0ddf0483a37a38075c22c97a0e19d43204a5f11
@@ -4867,8 +4867,8 @@ trackedFiles:
     pristine_git_object: bd5e42965646d78885d12f832da2ff3982e07cdc
   src/Models/Components/CustomerResponse.php:
     id: d715ec42c7ca
-    last_write_checksum: sha1:06c9811b832a7e93cf436815523b6224095e33c7
-    pristine_git_object: a147616cb3005abe25b42b170055e904a65e27a5
+    last_write_checksum: sha1:8cfa4251be672c15546ad76680fc9a2fb48f373c
+    pristine_git_object: 86f83d0f646adec8d020b26baf9c97a4a41de2be
   src/Models/Components/CustomerResponseLinks.php:
     id: 3c71b25542ba
     last_write_checksum: sha1:338f2316c60d698e9fe7cd690105aac2a85386d4
@@ -5035,8 +5035,8 @@ trackedFiles:
     pristine_git_object: e567c7cda6763637a33d4033ac65f8b87d99e95f
   src/Models/Components/EntityCapture.php:
     id: cd7e6bffcbaf
-    last_write_checksum: sha1:c6151850cfe44c8699c744275df0f1b873b4cce5
-    pristine_git_object: 174c0eca33bdd745a801a70e677f7c502ddbf312
+    last_write_checksum: sha1:5d49bd097549d4a91d6defc0945f833152cf1822
+    pristine_git_object: ee371ebd566decc8b9514e752ba9fcee800dc574
   src/Models/Components/EntityChargeback.php:
     id: 757309fce24a
     last_write_checksum: sha1:b9bc4e9ca42d02bac844db23c9f4ebc002cb8d4d
@@ -5051,8 +5051,8 @@ trackedFiles:
     pristine_git_object: 00c76dd2df76e7b0ab44626cc448d3468baa464d
   src/Models/Components/EntityCustomer.php:
     id: be8ed2124c6f
-    last_write_checksum: sha1:caa79293d2c77df13c5b501e5f1f01b6924a89de
-    pristine_git_object: 937e6e96d54f8b21b67d0fecaa11e82599eb6de4
+    last_write_checksum: sha1:e655d16ee0189fc8edb28329cf80d8f247c1052c
+    pristine_git_object: 783c70635d3edd0c9c86c324a13bda4cc179547a
   src/Models/Components/EntityDispute.php:
     id: ee5713896644
     last_write_checksum: sha1:a2792d74dab7bf122838399bde9d81025174e72f
@@ -5455,8 +5455,8 @@ trackedFiles:
     pristine_git_object: 3b918ea194578403f71d425aa8f7ffb470960a82
   src/Models/Components/ListCaptureResponse.php:
     id: 3c91394cc733
-    last_write_checksum: sha1:23731aaeaeb067ae3575a9e38dc8c3f4c05a6a37
-    pristine_git_object: 890320415440908f44e3ca56ab8000cd5a7fba9c
+    last_write_checksum: sha1:4309f3bc2454b69269703fbe67ef6d088fb92b24
+    pristine_git_object: eae580fb9c1bce54c902b260d7c2eee1362f0f30
   src/Models/Components/ListCaptureResponseLinks.php:
     id: c413d5f32311
     last_write_checksum: sha1:60e5b2dec4505c5d62b1270d2e596685dda1b431
@@ -5467,8 +5467,8 @@ trackedFiles:
     pristine_git_object: 64f0c91bf1eb1aecc1dfe0d8f8157d92618eeb48
   src/Models/Components/ListCustomerResponse.php:
     id: 60d3dc476756
-    last_write_checksum: sha1:b8865d165036e4250a94e60b29ab28c46c35e6c2
-    pristine_git_object: 5015226c59dc34a7fa1be050105ab2b870e519a7
+    last_write_checksum: sha1:2a65650c5cafbb9d3fe8c47d84f8c747e9485731
+    pristine_git_object: 1eeeba79d9989e52ec3674c42acf43c48e47f275
   src/Models/Components/ListCustomerResponseLinks.php:
     id: a04d173375bc
     last_write_checksum: sha1:72d014c581a3a776be04f5b44b9899d72c6a6345
@@ -5775,8 +5775,8 @@ trackedFiles:
     pristine_git_object: 2190a246105a6d38a5a2215795f7614d705772c8
   src/Models/Components/ListPaymentResponse.php:
     id: 6ee9909d00ad
-    last_write_checksum: sha1:88d8a39efa2773956e4419d3113fd3d76ab0b8db
-    pristine_git_object: d3134933a69ee097058ea0dae8c561112410e407
+    last_write_checksum: sha1:7dd13e0028bb9b9b17b7766d2213848f475005da
+    pristine_git_object: 7a6eabbc502e1d708c9f2591c78d7e0a67844362
   src/Models/Components/ListPaymentResponseAmountCaptured.php:
     id: 9055ec271ea2
     last_write_checksum: sha1:8f2d779bcb0c920dee9ad1920a3add97c4564f54
@@ -5831,8 +5831,8 @@ trackedFiles:
     pristine_git_object: e63d5f0159971e8b7738dd25a95b5ba69fa83221
   src/Models/Components/ListRefundResponse.php:
     id: 6fa91e4c4ed8
-    last_write_checksum: sha1:639d52d7c300cd8f0701768547882a88e025fbe5
-    pristine_git_object: 79691095b62692c274fcb446f646d88a7c3041d8
+    last_write_checksum: sha1:ba1cde935d341d191e095d97d0405d31ac900a16
+    pristine_git_object: 44484c0cd61d4aeb5b0622bbc56492990b37135e
   src/Models/Components/ListRefundResponseExternalReference.php:
     id: a53d56f07894
     last_write_checksum: sha1:5cf2bc9edae2586b307d84529a7d4b9be970ec52
@@ -5895,8 +5895,8 @@ trackedFiles:
     pristine_git_object: 4f3c2f951577e8fecb51a8d2354e227d0f5bce8a
   src/Models/Components/ListSettlementCaptureResponse.php:
     id: 5a7765723930
-    last_write_checksum: sha1:d3afa1db408174dd687ba6762770b878a0112e09
-    pristine_git_object: 9e2aac99db93d9142b8e6166f683e6f21295c4f2
+    last_write_checksum: sha1:22f3d2313577f5bb76122745e125878dea7c5a2c
+    pristine_git_object: c522bd3ea2b4ab9dbd750577552b2b38a551a39f
   src/Models/Components/ListSettlementCaptureResponseLinks.php:
     id: b5893d2e6ee9
     last_write_checksum: sha1:5fa99b7352b0aced0521a9f834eeb50ad4884269
@@ -5923,8 +5923,8 @@ trackedFiles:
     pristine_git_object: 00f5bf41a12dfe6aeb8573201ddc19e6fb58776d
   src/Models/Components/ListSettlementPaymentResponse.php:
     id: b43f10737994
-    last_write_checksum: sha1:5f49d52319a6d37f27509dc1dacc78fb17f20f77
-    pristine_git_object: bf76fe9a49b679a28522dd580bd721f8f78b06ac
+    last_write_checksum: sha1:debc79aed3a97f25543f039d81c42ef1dc548cb5
+    pristine_git_object: eed8389533765f045912830ffbdd724f56ede285
   src/Models/Components/ListSettlementPaymentResponseAmountCaptured.php:
     id: 5da5f3bb00b7
     last_write_checksum: sha1:dec02b1e0ee2912e52bc807804ca2e8c716b311b
@@ -5963,8 +5963,8 @@ trackedFiles:
     pristine_git_object: 28c248f50387953aaa2dedb33dbb216676277a65
   src/Models/Components/ListSettlementRefundResponse.php:
     id: 3c3074d18835
-    last_write_checksum: sha1:a31bc3ec901aeeef765495c068fd81c29862abaf
-    pristine_git_object: 841249c0b4297ffc15a55d6f9cc0d3d355c603bc
+    last_write_checksum: sha1:93e1d64f17ee23cbb53c95c77e224bfa7723f9a6
+    pristine_git_object: 1f547f71d33a7c338c69a19d81673e9bde655eee
   src/Models/Components/ListSettlementRefundResponseExternalReference.php:
     id: a11712b1c9f7
     last_write_checksum: sha1:046bfc3225cea602f8e100ac941dc16d65677001
@@ -5987,8 +5987,8 @@ trackedFiles:
     pristine_git_object: 60e17930a1a125f6cfd42f5c33c828fbb43794f2
   src/Models/Components/ListSubscriptionResponse.php:
     id: 892cf68421dc
-    last_write_checksum: sha1:6332f045553f37ded6ec1fd7d760d866e2e95cf8
-    pristine_git_object: dd2e34db6723100d9e79537d12a5ecf131162639
+    last_write_checksum: sha1:86d391b00c6a8c1ef25fbb5b01215cce9a0b34b3
+    pristine_git_object: f9ea065474bc09d07651c86a957ef265b3462706
   src/Models/Components/ListSubscriptionResponseApplicationFee.php:
     id: dcb8e5b12afe
     last_write_checksum: sha1:39c61b99ae3df4a40fd05da91e9b448e4eb71109
@@ -6215,8 +6215,8 @@ trackedFiles:
     pristine_git_object: 1d89c878ed22b9fa690a92c9da947e6ede27c999
   src/Models/Components/PaymentRequest.php:
     id: 17cdfdc06e1f
-    last_write_checksum: sha1:d2e397299d602fd53f228f1eda2d42e75e4f68eb
-    pristine_git_object: 5d663df0d07f8845fad498839b5443dd8bd09cfa
+    last_write_checksum: sha1:579f9800ce7e49d2f9d76421851e26f78ce12304
+    pristine_git_object: 1a5dc04f8524eea9a15791a3384e541ac6ee8605
   src/Models/Components/PaymentRequestApplicationFee.php:
     id: 5daabec3795b
     last_write_checksum: sha1:fd04279ae4aac0458a790976191dae7e53cb3dc7
@@ -6231,8 +6231,8 @@ trackedFiles:
     pristine_git_object: 49ff43c6621aeab61a1799fee15f0a04f0b555d8
   src/Models/Components/PaymentResponse.php:
     id: 71be1eb53dd0
-    last_write_checksum: sha1:bb187e1e464bcd465f99b9393038d96d11319b70
-    pristine_git_object: 20bc62019adf82778457badeb303070ca4d16b96
+    last_write_checksum: sha1:4039748154bb7d461f62a6d8c8a178deda8eb860
+    pristine_git_object: 7b51c0c790ad8d9ce86da957cc0c31032c73c565
   src/Models/Components/PaymentResponseAmountCaptured.php:
     id: b559b73a2877
     last_write_checksum: sha1:8fa9b7d7fdf9cd623dad9c1174f8ab561397ab43
@@ -6343,8 +6343,8 @@ trackedFiles:
     pristine_git_object: c3fe8c3b393e7fd2b379af6f41f3e8768f7d7b11
   src/Models/Components/RefundRequest.php:
     id: 0f797c192d21
-    last_write_checksum: sha1:924084efc947156037da31f506415731804f155d
-    pristine_git_object: b95f75b994bafaedb9e815f4fc97083327d82eb2
+    last_write_checksum: sha1:6cb17d20f3665398c55b56f791855e6e62cc8be6
+    pristine_git_object: 7f7a204d74e8753212e70780e1aafa30b46b161b
   src/Models/Components/RefundRequestRoutingReversal.php:
     id: 151ac5801816
     last_write_checksum: sha1:0169e9761206f5b777e32a761b1b531631f9c3a6
@@ -6359,8 +6359,8 @@ trackedFiles:
     pristine_git_object: 953abe2b767edc4d6d2851511e2a385aa8153b54
   src/Models/Components/RefundResponse.php:
     id: db5cee428d22
-    last_write_checksum: sha1:015518e7bd1e6208bf83d514079f72b14ac3087b
-    pristine_git_object: 8c7e4b5eae233cebd2a3fc8ea09c155b6ebd55a6
+    last_write_checksum: sha1:30610542792382a3e319bd02d8638c6438b1955d
+    pristine_git_object: 2a04b8041c9b9044919f2586ae16fd6331edf93c
   src/Models/Components/RefundResponseExternalReference.php:
     id: aed31d513e33
     last_write_checksum: sha1:7df1d3a4892a876353d9f8097d67c422ddf92508
@@ -6775,16 +6775,16 @@ trackedFiles:
     pristine_git_object: 0a39d7233d42c673989df4dc096d05efa8bfa785
   src/Models/Components/SubscriptionRequest.php:
     id: 0a36de38d90c
-    last_write_checksum: sha1:971f373c6460f20ad80260646017153b05561eb1
-    pristine_git_object: 856cc810a334ac5da557919f97d7e5c33a2653d0
+    last_write_checksum: sha1:13c5ec9401f909f852d5079af778f8972b8ae04b
+    pristine_git_object: 7e145a08748ad9228c563ed538399f9f6a751bb8
   src/Models/Components/SubscriptionRequestApplicationFee.php:
     id: c50094123297
     last_write_checksum: sha1:da164d2f9e0ca1115391dfd5c3661377fbe2379b
     pristine_git_object: 27f76291cb463a3032ecdcf94b725eea81f98ad9
   src/Models/Components/SubscriptionResponse.php:
     id: 1d64f797df3c
-    last_write_checksum: sha1:7c8fa42559bb321b02a179aee3e62d831f94b93d
-    pristine_git_object: 23e266e095e3f3debf86a5e8e7336b3d3f0127bd
+    last_write_checksum: sha1:2d60b70d6bc171a96515824715aea4c0cf9be2e6
+    pristine_git_object: 79e88e16922fb4d85b920600ef24ddec6315489f
   src/Models/Components/SubscriptionResponseApplicationFee.php:
     id: 4be997d96d06
     last_write_checksum: sha1:fe93cb33bc3d305194808d7d1fd4c2be94df5f55
@@ -6839,12 +6839,12 @@ trackedFiles:
     pristine_git_object: 795a41e67f83a2dd1353ef1b7e3d7b64ddc62191
   src/Models/Components/TransferRequest.php:
     id: e6ac75ae37ad
-    last_write_checksum: sha1:a7be5b37064cd5f80487e1085499eeb06b083df4
-    pristine_git_object: 9a0dcd8ddd357abe63bcf00f3f96b5e58e65588d
+    last_write_checksum: sha1:f1bc3646522a96606bcffc42037383bfce95cb3c
+    pristine_git_object: 8e46a81d53381430f6ec4951f6bd44b463b238d9
   src/Models/Components/TransferResponse.php:
     id: aed05f49678b
-    last_write_checksum: sha1:df7cfbc4480ae0a78e426d8893eb70b3c9cd11f5
-    pristine_git_object: aac5aec9fa816abf561f7dc7436d3da857114172
+    last_write_checksum: sha1:47e4a4a993132d3fb29795590288c003e0daad03
+    pristine_git_object: b049f52cfc48dde2580a4e95be62a69a2f8ad197
   src/Models/Components/TransferResponseAccount.php:
     id: 8a449ffffb55
     last_write_checksum: sha1:b827f81791cb51c800fe43879399dd8f957df628
@@ -8703,8 +8703,8 @@ trackedFiles:
     pristine_git_object: 70c51a1b26db706929098263d47278d42579d8bf
   src/Models/Operations/UpdateCustomerRequestBody.php:
     id: 34fa507161f4
-    last_write_checksum: sha1:a7f85520687239144bedb43280dc299e9a14b982
-    pristine_git_object: bcb0aae5cf205d92aa8181f7b963c0d83227bc04
+    last_write_checksum: sha1:9db8b4b0cb3397d45fe45daac5463a37329e0561
+    pristine_git_object: 2bcc0c8defa5e8a14a0293334aecb16d7c439d1d
   src/Models/Operations/UpdateCustomerResponse.php:
     id: 11ad1470d998
     last_write_checksum: sha1:3e7441241dd8e7d3f94aba060b732779bfda983b
@@ -8735,8 +8735,8 @@ trackedFiles:
     pristine_git_object: 2351dad94d40904687b10fd9fe1e103292559438
   src/Models/Operations/UpdatePaymentRequestBody.php:
     id: aeba2b5dd62e
-    last_write_checksum: sha1:5d7e1eea43f9fcbe0bd9617c365a7c7450dccfc9
-    pristine_git_object: b501f80eb8baa7975a2d6a6680b99484e2935aec
+    last_write_checksum: sha1:e43a21c0401c84313443b3a44d5e8205d210da26
+    pristine_git_object: 596dc6dc376aed8b61c7f3800d5e9a4bdddb1b8c
   src/Models/Operations/UpdatePaymentResponse.php:
     id: c09f76483fb8
     last_write_checksum: sha1:1b019b83dbf69d72146ba0d9902fd542ecd281b0
@@ -8771,8 +8771,8 @@ trackedFiles:
     pristine_git_object: edece1ccf1aa382c1e5c334f7ac6129bbbaff591
   src/Models/Operations/UpdateSubscriptionRequestBody.php:
     id: eccf2fd1f55d
-    last_write_checksum: sha1:6dede56adc419546e5facdf5175732ab3ba8d875
-    pristine_git_object: 7ea9f850d61a4bdbb68e985419d06f02666a953e
+    last_write_checksum: sha1:5ec2ff653bb16b65b2decccbe364d6e17762625c
+    pristine_git_object: 583619f2ccea8148424b8070887385eb0e559fa5
   src/Models/Operations/UpdateSubscriptionResponse.php:
     id: c65c33aef47e
     last_write_checksum: sha1:c22a2252a61847bd92b72a49c1061fd7a6bb15a2
@@ -8863,8 +8863,8 @@ trackedFiles:
     pristine_git_object: c746cdd0c31934d7765c9229bf51ebd7c4928a43
   src/SDKConfiguration.php:
     id: 9d60ab0bec0b
-    last_write_checksum: sha1:330ccc36c8251f956aaa69dd83e36d3d41e764c5
-    pristine_git_object: 0358813bb3545f8658dec25d58f536e6c9c1b259
+    last_write_checksum: sha1:b08e3c674b4fae1b6cfd7d012406760bc2eb2c03
+    pristine_git_object: 844d19f7b33426a707d8b263923fca2b1f7a5e3e
   src/SalesInvoices.php:
     id: 93b8c09dc420
     last_write_checksum: sha1:790c91c6fb4a05ce9a550596160e125fd91c0c0b
@@ -8943,8 +8943,8 @@ trackedFiles:
     pristine_git_object: b817f4dc1eabdc5bd40d1e54924080e077890deb
   src/Utils/MixedJSONHandler.php:
     id: ceb58b45ce9f
-    last_write_checksum: sha1:5124769786bc4befdec2d5d32c4a94d767422993
-    pristine_git_object: 3bf0061c9b7d74ed058734d25f2976339066b513
+    last_write_checksum: sha1:abbec0b01a8b788f893e9254df8685c9fac55e32
+    pristine_git_object: 2e9f8b7243e715e6d0ffb1daf0a5e28a5e9fa126
   src/Utils/MultipartMetadata.php:
     id: 4b6a976cbd33
     last_write_checksum: sha1:2fd4aaba940c79ede1736310daa5cc1e6236c006
@@ -14307,156 +14307,3 @@ examples:
         "401":
           application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Php SDK Changes:
-  * `client->oauth->generate()`:  `error.status[401]` **Added**
-  * `client->oauth->revoke()`:  `error.status[401]` **Added**
-  * `client->balances->list()`:  `error.status[401]` **Added**
-  * `client->balances->get()`:  `error.status[401]` **Added**
-  * `client->balances->getPrimary()`:  `error.status[401]` **Added**
-  * `client->balances->getReport()`:  `error.status[401]` **Added**
-  * `client->balances->listTransactions()`:  `error.status[401]` **Added**
-  * `client->reports->create()`:  `error.status[401]` **Added**
-  * `client->reports->get()`:  `error.status[401]` **Added**
-  * `client->settlements->list()`:  `error.status[401]` **Added**
-  * `client->settlements->get()`:  `error.status[401]` **Added**
-  * `client->settlements->getOpen()`:  `error.status[401]` **Added**
-  * `client->settlements->getNext()`:  `error.status[401]` **Added**
-  * `client->settlements->listPayments()`:  `error.status[401]` **Added**
-  * `client->settlements->listCaptures()`:  `error.status[401]` **Added**
-  * `client->settlements->listRefunds()`:  `error.status[401]` **Added**
-  * `client->settlements->listChargebacks()`:  `error.status[401]` **Added**
-  * `client->invoices->list()`:  `error.status[401]` **Added**
-  * `client->invoices->get()`:  `error.status[401]` **Added**
-  * `client->permissions->list()`:  `error.status[401]` **Added**
-  * `client->permissions->get()`:  `error.status[401]` **Added**
-  * `client->organizations->get()`:  `error.status[401]` **Added**
-  * `client->organizations->getCurrent()`:  `error.status[401]` **Added**
-  * `client->organizations->getPartner()`:  `error.status[401]` **Added**
-  * `client->profiles->create()`:  `error.status[401]` **Added**
-  * `client->profiles->list()`:  `error.status[401]` **Added**
-  * `client->profiles->get()`:  `error.status[401]` **Added**
-  * `client->profiles->update()`:  `error.status[401]` **Added**
-  * `client->profiles->delete()`:  `error.status[401]` **Added**
-  * `client->profiles->getCurrent()`:  `error.status[401]` **Added**
-  * `client->onboarding->get()`:  `error.status[401]` **Added**
-  * `client->onboarding->submit()`:  `error.status[401]` **Added**
-  * `client->capabilities->list()`:  `error.status[401]` **Added**
-  * `client->clients->list()`:  `error.status[401]` **Added**
-  * `client->clients->get()`:  `error.status[401]` **Added**
-  * `client->clients->getBillingConfiguration()`:  `error.status[401]` **Added**
-  * `client->clients->updateBillingConfiguration()`:  `error.status[401]` **Added**
-  * `client->client-links->create()`:  `error.status[401]` **Added**
-  * `client->webhooks->create()`:  `error.status[401]` **Added**
-  * `client->webhooks->list()`:  `error.status[401]` **Added**
-  * `client->webhooks->update()`:  `error.status[401]` **Added**
-  * `client->webhooks->get()`:  `error.status[401]` **Added**
-  * `client->webhooks->delete()`:  `error.status[401]` **Added**
-  * `client->webhooks->test()`:  `error.status[401]` **Added**
-  * `client->webhook-events->get()`:  `error.status[401]` **Added**
-  * `client->balance-transfers->create()`:  `error.status[401]` **Added**
-  * `client->balance-transfers->list()`:  `error.status[401]` **Added**
-  * `client->balance-transfers->get()`:  `error.status[401]` **Added**
-  * `client->invoice-templates->create()`:  `error.status[401]` **Added**
-  * `client->invoice-templates->list()`:  `error.status[401]` **Added**
-  * `client->invoice-templates->get()`:  `error.status[401]` **Added**
-  * `client->invoice-templates->update()`:  `error.status[401]` **Added**
-  * `client->invoice-templates->delete()`:  `error.status[401]` **Added**
-  * `client->tax-schemes->create()`:  `error.status[401]` **Added**
-  * `client->tax-schemes->list()`:  `error.status[401]` **Added**
-  * `client->tax-schemes->get()`:  `error.status[401]` **Added**
-  * `client->tax-schemes->update()`:  `error.status[401]` **Added**
-  * `client->tax-schemes->delete()`:  `error.status[401]` **Added**
-  * `client->payments->create()`:  `error.status[401]` **Added**
-  * `client->payments->list()`:  `error.status[401]` **Added**
-  * `client->payments->get()`:  `error.status[401]` **Added**
-  * `client->payments->update()`:  `error.status[401]` **Added**
-  * `client->payments->cancel()`:  `error.status[401]` **Added**
-  * `client->payments->releaseAuthorization()`:  `error.status[401]` **Added**
-  * `client->unmatched-credit-transfers->list()`:  `error.status[401]` **Added**
-  * `client->unmatched-credit-transfers->get()`:  `error.status[401]` **Added**
-  * `client->unmatched-credit-transfers->match()`:  `error.status[401]` **Added**
-  * `client->unmatched-credit-transfers->return()`:  `error.status[401]` **Added**
-  * `client->checkout-sessions->create()`:  `error.status[401]` **Added**
-  * `client->checkout-sessions->get()`:  `error.status[401]` **Added**
-  * `client->methods->list()`:  `error.status[401]` **Added**
-  * `client->methods->all()`:  `error.status[401]` **Added**
-  * `client->methods->get()`:  `error.status[401]` **Added**
-  * `client->methods->enable()`:  `error.status[401]` **Added**
-  * `client->methods->disable()`:  `error.status[401]` **Added**
-  * `client->methods->enableIssuer()`:  `error.status[401]` **Added**
-  * `client->methods->disableIssuer()`:  `error.status[401]` **Added**
-  * `client->refunds->create()`:  `error.status[401]` **Added**
-  * `client->refunds->list()`:  `error.status[401]` **Added**
-  * `client->refunds->get()`:  `error.status[401]` **Added**
-  * `client->refunds->cancel()`:  `error.status[401]` **Added**
-  * `client->refunds->all()`:  `error.status[401]` **Added**
-  * `client->chargebacks->list()`:  `error.status[401]` **Added**
-  * `client->chargebacks->get()`:  `error.status[401]` **Added**
-  * `client->chargebacks->all()`:  `error.status[401]` **Added**
-  * `client->captures->create()`:  `error.status[401]` **Added**
-  * `client->captures->list()`:  `error.status[401]` **Added**
-  * `client->captures->get()`:  `error.status[401]` **Added**
-  * `client->wallets->requestApplePaySession()`:  `error.status[401]` **Added**
-  * `client->payment-links->create()`:  `error.status[401]` **Added**
-  * `client->payment-links->list()`:  `error.status[401]` **Added**
-  * `client->payment-links->get()`:  `error.status[401]` **Added**
-  * `client->payment-links->update()`:  `error.status[401]` **Added**
-  * `client->payment-links->delete()`:  `error.status[401]` **Added**
-  * `client->payment-links->listPayments()`:  `error.status[401]` **Added**
-  * `client->terminals->list()`:  `error.status[401]` **Added**
-  * `client->terminals->get()`:  `error.status[401]` **Added**
-  * `client->terminals->terminalsRequestPairingCode()`:  `error.status[401]` **Added**
-  * `client->terminals->terminalsListPairingCodes()`:  `error.status[401]` **Added**
-  * `client->terminals->terminalsGetPairingCode()`:  `error.status[401]` **Added**
-  * `client->terminals->terminalsRevokePairingCode()`:  `error.status[401]` **Added**
-  * `client->disputes->listForPayment()`:  `error.status[401]` **Added**
-  * `client->disputes->list()`:  `error.status[401]` **Added**
-  * `client->disputes->get()`:  `error.status[401]` **Added**
-  * `client->disputes->listDefenses()`:  `error.status[401]` **Added**
-  * `client->disputes->getDefense()`:  `error.status[401]` **Added**
-  * `client->files->list()`:  `error.status[401]` **Added**
-  * `client->files->upload()`:  `error.status[401]` **Added**
-  * `client->files->get()`:  `error.status[401]` **Added**
-  * `client->delayed-routing->create()`:  `error.status[401]` **Added**
-  * `client->delayed-routing->list()`:  `error.status[401]` **Added**
-  * `client->delayed-routing->get()`:  `error.status[401]` **Added**
-  * `client->customers->create()`:  `error.status[401]` **Added**
-  * `client->customers->list()`:  `error.status[401]` **Added**
-  * `client->customers->get()`:  `error.status[401]` **Added**
-  * `client->customers->update()`:  `error.status[401]` **Added**
-  * `client->customers->delete()`:  `error.status[401]` **Added**
-  * `client->customers->createPayment()`:  `error.status[401]` **Added**
-  * `client->customers->listPayments()`:  `error.status[401]` **Added**
-  * `client->mandates->create()`:  `error.status[401]` **Added**
-  * `client->mandates->list()`:  `error.status[401]` **Added**
-  * `client->mandates->get()`:  `error.status[401]` **Added**
-  * `client->mandates->revoke()`:  `error.status[401]` **Added**
-  * `client->subscriptions->create()`:  `error.status[401]` **Added**
-  * `client->subscriptions->list()`:  `error.status[401]` **Added**
-  * `client->subscriptions->get()`:  `error.status[401]` **Added**
-  * `client->subscriptions->update()`:  `error.status[401]` **Added**
-  * `client->subscriptions->cancel()`:  `error.status[401]` **Added**
-  * `client->subscriptions->all()`:  `error.status[401]` **Added**
-  * `client->subscriptions->listPayments()`:  `error.status[401]` **Added**
-  * `client->sales-invoices->create()`:  `error.status[401]` **Added**
-  * `client->sales-invoices->list()`:  `error.status[401]` **Added**
-  * `client->sales-invoices->get()`:  `error.status[401]` **Added**
-  * `client->sales-invoices->update()`:  `error.status[401]` **Added**
-  * `client->sales-invoices->delete()`:  `error.status[401]` **Added**
-  * `client->accounts->createAccount()`:  `error.status[401]` **Added**
-  * `client->accounts->listAccounts()`:  `error.status[401]` **Added**
-  * `client->accounts->getAccount()`:  `error.status[401]` **Added**
-  * `client->accounts->list()`:  `error.status[401]` **Added**
-  * `client->accounts->get()`:  `error.status[401]` **Added**
-  * `client->transfers->create()`:  `error.status[401]` **Added**
-  * `client->transfers->get()`:  `error.status[401]` **Added**
-  * `client->verify-payee->create()`:  `error.status[401]` **Added**
-  * `client->draft-transfers->create()`:  `error.status[401]` **Added**
-  * `client->draft-transfers->list()`:  `error.status[401]` **Added**
-  * `client->draft-transfers->get()`:  `error.status[401]` **Added**
-  * `client->draft-transfers->cancel()`:  `error.status[401]` **Added**
-  * `client->payouts->create()`:  `error.status[401]` **Added**
-  * `client->payouts->list()`:  `error.status[401]` **Added**
-  * `client->payouts->get()`:  `error.status[401]` **Added**
-  * `client->payouts->cancel()`:  `error.status[401]` **Added**

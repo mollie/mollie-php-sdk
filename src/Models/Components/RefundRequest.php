@@ -34,12 +34,12 @@ class RefundRequest
      *
      * you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB.
      *
-     * @var string|float|array<string, mixed>|array<string>|null $metadata
+     * @var string|float|array<string, mixed>|array<string>|\stdClass|null $metadata
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('metadata')]
     #[\Speakeasy\Serializer\Annotation\Type('string|float|array<string, mixed>|array<string>|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public string|float|array|null $metadata = null;
+    public string|float|array|\stdClass|null $metadata = null;
 
     /**
      * *This feature is only available to marketplace operators.*
@@ -96,13 +96,13 @@ class RefundRequest
     /**
      * @param  \Mollie\Api\Models\Components\Amount  $amount
      * @param  ?string  $description
-     * @param  string|float|array<string, mixed>|array<string>|null  $metadata
+     * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @param  ?bool  $reverseRouting
      * @param  ?array<\Mollie\Api\Models\Components\RefundRequestRoutingReversal>  $routingReversals
      * @param  ?bool  $testmode
      * @phpstan-pure
      */
-    public function __construct(Amount $amount, ?string $description = null, string|float|array|null $metadata = null, ?bool $reverseRouting = null, ?array $routingReversals = null, ?bool $testmode = null)
+    public function __construct(Amount $amount, ?string $description = null, string|float|array|\stdClass|null $metadata = null, ?bool $reverseRouting = null, ?array $routingReversals = null, ?bool $testmode = null)
     {
         $this->amount = $amount;
         $this->description = $description;

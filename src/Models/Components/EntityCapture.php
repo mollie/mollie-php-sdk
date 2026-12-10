@@ -35,12 +35,12 @@ class EntityCapture
      *
      * you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB.
      *
-     * @var string|float|array<string, mixed>|array<string>|null $metadata
+     * @var string|float|array<string, mixed>|array<string>|\stdClass|null $metadata
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('metadata')]
     #[\Speakeasy\Serializer\Annotation\Type('string|float|array<string, mixed>|array<string>|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public string|float|array|null $metadata = null;
+    public string|float|array|\stdClass|null $metadata = null;
 
     /**
      * Whether to create the entity in test mode or live mode.
@@ -59,11 +59,11 @@ class EntityCapture
     /**
      * @param  ?string  $description
      * @param  ?\Mollie\Api\Models\Components\AmountNullable  $amount
-     * @param  string|float|array<string, mixed>|array<string>|null  $metadata
+     * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @param  ?bool  $testmode
      * @phpstan-pure
      */
-    public function __construct(?string $description = null, ?AmountNullable $amount = null, string|float|array|null $metadata = null, ?bool $testmode = null)
+    public function __construct(?string $description = null, ?AmountNullable $amount = null, string|float|array|\stdClass|null $metadata = null, ?bool $testmode = null)
     {
         $this->description = $description;
         $this->amount = $amount;
