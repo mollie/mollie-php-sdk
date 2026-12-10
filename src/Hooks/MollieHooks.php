@@ -51,9 +51,13 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
 
         $request = $this->customizeUserAgent($request, $context);
 
-        // Generated once per logical call (not per retry attempt), so the
-        // fallback stays stable across retries of the same request.
-        $request = $request->withHeader(self::FALLBACK_IDEMPOTENCY_KEY_HEADER, $this->generateIdempotencyKey());
+        // Idempotency keys only make sense for requests that create or mutate
+        // data; GET/HEAD requests must never get one auto-generated.
+        if (! $this->isSafeMethod($request)) {
+            // Generated once per logical call (not per retry attempt), so the
+            // fallback stays stable across retries of the same request.
+            $request = $request->withHeader(self::FALLBACK_IDEMPOTENCY_KEY_HEADER, $this->generateIdempotencyKey());
+        }
 
         if ($this->canInjectGlobalFields($context)) {
             $request = $request->withHeader(self::OPERATION_ID_HEADER, $context->operationID);
@@ -182,6 +186,12 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
         $fallback = $request->getHeaderLine(self::FALLBACK_IDEMPOTENCY_KEY_HEADER);
         $request = $request->withoutHeader(self::FALLBACK_IDEMPOTENCY_KEY_HEADER);
 
+        // Idempotency keys must only ever be sent on non-GET/HEAD requests,
+        // whether auto-generated or supplied by the caller.
+        if ($this->isSafeMethod($request)) {
+            return $request->withoutHeader('idempotency-key');
+        }
+
         if ($fallback === '') {
             return $request;
         }
@@ -191,6 +201,11 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
         }
 
         return $request->withHeader('idempotency-key', $fallback);
+    }
+
+    private function isSafeMethod(RequestInterface $request): bool
+    {
+        return in_array(strtoupper($request->getMethod()), ['GET', 'HEAD'], true);
     }
 
     private function finalizeGlobalFieldInjection(RequestInterface $request): RequestInterface
