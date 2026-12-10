@@ -117,9 +117,15 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
     private function customizeUserAgent(RequestInterface $request, BeforeRequestContext $context): RequestInterface
     {
         // Mirrors mollie-api-py's MollieHooks, which always rebuilds the
-        // User-Agent to include the live runtime version rather than relying
-        // on the generated default, which has no PHP version in it at all.
-        $userAgent = $context->config->userAgent.' PHP/'.PHP_VERSION;
+        // User-Agent header in the shape `Speakeasy/{gen} {Lang}/{langVersion}
+        // {package}/{sdkVersion}`, rather than using the generated default
+        // (which has no PHP version in it at all).
+        $userAgent = sprintf(
+            'Speakeasy/%s PHP/%s mollie/php/%s',
+            $context->config->genVersion,
+            PHP_VERSION,
+            $context->config->sdkVersion,
+        );
 
         $customUserAgent = $this->flattenGlobals($context->config)['customUserAgent'] ?? null;
         if (is_string($customUserAgent) && $customUserAgent !== '') {
