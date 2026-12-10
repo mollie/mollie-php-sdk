@@ -5,15 +5,15 @@ management:
   docVersion: 1.0.0
   speakeasyVersion: 1.814.2
   generationVersion: 2.970.2
-  releaseVersion: 1.1.1
-  configChecksum: b19a6f77e5774611d5caf67f47e780df
+  releaseVersion: 1.1.2
+  configChecksum: 62df96ee38b7fbf09d9fe284c1a8f03b
   repoURL: https://github.com/mollie/mollie-php-sdk.git
   installationURL: https://github.com/mollie/mollie-php-sdk.git
   published: true
 persistentEdits:
-  generation_id: a0fb3969-f60b-407f-9949-6cc44141f14e
-  pristine_commit_hash: 1bafee5c34f0d15d8ffb38e6f3dff933aca19253
-  pristine_tree_hash: 8c95b74483ba6f7f9dae9d77618c6984af443fe6
+  generation_id: 6e28f369-398b-4152-b3f9-c26f4b9ecc82
+  pristine_commit_hash: ad247852495752cb55722efaabc65af2fb8ed482
+  pristine_tree_hash: ba2c41f46def3db27d926eb12c0e0d90b7625c29
 features:
   php:
     core: 3.9.30
@@ -8863,8 +8863,8 @@ trackedFiles:
     pristine_git_object: c746cdd0c31934d7765c9229bf51ebd7c4928a43
   src/SDKConfiguration.php:
     id: 9d60ab0bec0b
-    last_write_checksum: sha1:b08e3c674b4fae1b6cfd7d012406760bc2eb2c03
-    pristine_git_object: 844d19f7b33426a707d8b263923fca2b1f7a5e3e
+    last_write_checksum: sha1:8c94d778bac9a91f4712051ae58b2381b37bca4f
+    pristine_git_object: 60cfdb954261c7d490dc73a2e63bb1735d6cac96
   src/SalesInvoices.php:
     id: 93b8c09dc420
     last_write_checksum: sha1:790c91c6fb4a05ce9a550596160e125fd91c0c0b

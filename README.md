@@ -519,10 +519,6 @@ The following global parameters are available.
 | testmode        | bool   | Most API credentials are specifically created for either live mode or test mode. In those cases the `testmode` query<br/>parameter must not be sent. For organization-level credentials such as OAuth access tokens, you can enable test mode by<br/>setting the `testmode` query parameter to `true`.<br/><br/>Test entities cannot be retrieved when the endpoint is set to live mode, and vice versa. |
 | customUserAgent | string | Custom user agent string to be appended to the default Mollie SDK user agent.                                                                                                                                                                                                                                                                                                                            |
 
-### Endpoints Supporting `profileId` and `testmode`
-
-`profileId` and `testmode` are only accepted in the request body of specific operations. The authoritative, up-to-date list of which operations accept each field is [`src/Hooks/global_usage.json`](src/Hooks/global_usage.json), the same data file [`MollieHooks`](src/Hooks/MollieHooks.php) loads at runtime to decide what to auto-inject. Calling either field on an operation not listed there has no effect; the SDK will not inject it.
-
 ### Example
 
 ```php
