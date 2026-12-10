@@ -116,18 +116,17 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
 
     private function customizeUserAgent(RequestInterface $request, BeforeRequestContext $context): RequestInterface
     {
+        // Mirrors mollie-api-py's MollieHooks, which always rebuilds the
+        // User-Agent to include the live runtime version rather than relying
+        // on the generated default, which has no PHP version in it at all.
+        $userAgent = $context->config->userAgent.' PHP/'.PHP_VERSION;
+
         $customUserAgent = $this->flattenGlobals($context->config)['customUserAgent'] ?? null;
-
-        if (! is_string($customUserAgent) || $customUserAgent === '') {
-            return $request;
+        if (is_string($customUserAgent) && $customUserAgent !== '') {
+            $userAgent .= ' '.$customUserAgent;
         }
 
-        $userAgent = $request->getHeaderLine('user-agent');
-        if ($userAgent === '') {
-            $userAgent = $context->config->userAgent;
-        }
-
-        return $request->withHeader('user-agent', trim($userAgent.' '.$customUserAgent));
+        return $request->withHeader('user-agent', $userAgent);
     }
 
     private function canInjectGlobalFields(BeforeRequestContext $context): bool
