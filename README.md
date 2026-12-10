@@ -521,49 +521,7 @@ The following global parameters are available.
 
 ### Endpoints Supporting `profileId` and `testmode`
 
-`profileId` and `testmode` are only accepted in the request body of specific operations. The SDK automatically injects them (when configured globally and using an organization-level access token) into these operations only:
-
-**Accepts `profileId`:**
-
-- `$sdk->payments->create()`
-- `$sdk->payments->releaseAuthorization()`
-- `$sdk->checkoutSessions->create()`
-- `$sdk->wallets->requestApplePaySession()`
-- `$sdk->paymentLinks->create()`
-- `$sdk->customers->createPayment()`
-- `$sdk->subscriptions->create()`
-- `$sdk->salesInvoices->create()`
-
-**Accepts `testmode`:**
-
-- `$sdk->webhooks->create()`
-- `$sdk->webhooks->update()`
-- `$sdk->webhooks->delete()`
-- `$sdk->webhooks->test()`
-- `$sdk->balanceTransfers->create()`
-- `$sdk->payments->create()`
-- `$sdk->payments->update()`
-- `$sdk->payments->cancel()`
-- `$sdk->payments->releaseAuthorization()`
-- `$sdk->checkoutSessions->create()`
-- `$sdk->refunds->create()`
-- `$sdk->paymentLinks->create()`
-- `$sdk->paymentLinks->update()`
-- `$sdk->paymentLinks->delete()`
-- `$sdk->customers->create()`
-- `$sdk->customers->update()`
-- `$sdk->customers->delete()`
-- `$sdk->customers->createPayment()`
-- `$sdk->mandates->create()`
-- `$sdk->mandates->revoke()`
-- `$sdk->subscriptions->create()`
-- `$sdk->subscriptions->update()`
-- `$sdk->subscriptions->cancel()`
-- `$sdk->salesInvoices->create()`
-- `$sdk->salesInvoices->update()`
-- `$sdk->salesInvoices->delete()`
-- `$sdk->transfers->create()`
-- `$sdk->verifyPayee->create()`
+`profileId` and `testmode` are only accepted in the request body of specific operations. The authoritative, up-to-date list of which operations accept each field is [`src/Hooks/global_usage.json`](src/Hooks/global_usage.json), the same data file [`MollieHooks`](src/Hooks/MollieHooks.php) loads at runtime to decide what to auto-inject. Calling either field on an operation not listed there has no effect; the SDK will not inject it.
 
 ### Example
 
