@@ -51,9 +51,13 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
 
         $request = $this->customizeUserAgent($request, $context);
 
-        // Generated once per logical call (not per retry attempt), so the
-        // fallback stays stable across retries of the same request.
-        $request = $request->withHeader(self::FALLBACK_IDEMPOTENCY_KEY_HEADER, $this->generateIdempotencyKey());
+        // Idempotency keys only make sense for requests that create or mutate
+        // data; GET/HEAD requests must never get one auto-generated.
+        if (! $this->isSafeMethod($request)) {
+            // Generated once per logical call (not per retry attempt), so the
+            // fallback stays stable across retries of the same request.
+            $request = $request->withHeader(self::FALLBACK_IDEMPOTENCY_KEY_HEADER, $this->generateIdempotencyKey());
+        }
 
         if ($this->canInjectGlobalFields($context)) {
             $request = $request->withHeader(self::OPERATION_ID_HEADER, $context->operationID);
@@ -78,6 +82,16 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
         // keys or global fields anyway.
         if ($config->client instanceof GuzzleClient) {
             $config->client = $this->wrapClientWithMiddleware($config->client);
+        }
+
+        // Fail fast, mirroring mollie-api-py's Sdk.__init__: configuring
+        // profileId/testmode globally only makes sense with an organization-level
+        // access token. Catching this at init time is clearer than silently
+        // never injecting the fields on every request.
+        if (! $this->hasAccessTokenSecurity($config) && $this->hasGlobalFields($config)) {
+            throw new \InvalidArgumentException(
+                'Global fields like testmode and profileId can only be set when using an Access or oAuth Key.'
+            );
         }
 
         return $config;
@@ -112,31 +126,61 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
 
     private function customizeUserAgent(RequestInterface $request, BeforeRequestContext $context): RequestInterface
     {
+        // Mirrors mollie-api-py's MollieHooks, which always rebuilds the
+        // User-Agent header in the shape `Speakeasy/{gen} {Lang}/{langVersion}
+        // {package}/{sdkVersion}`, rather than using the generated default
+        // (which has no PHP version in it at all).
+        $userAgent = sprintf(
+            'Speakeasy/%s PHP/%s mollie/php/%s',
+            $context->config->genVersion,
+            PHP_VERSION,
+            $context->config->sdkVersion,
+        );
+
         $customUserAgent = $this->flattenGlobals($context->config)['customUserAgent'] ?? null;
-
-        if (! is_string($customUserAgent) || $customUserAgent === '') {
-            return $request;
+        if (is_string($customUserAgent) && $customUserAgent !== '') {
+            $userAgent .= ' '.$customUserAgent;
         }
 
-        $userAgent = $request->getHeaderLine('user-agent');
-        if ($userAgent === '') {
-            $userAgent = $context->config->userAgent;
-        }
-
-        return $request->withHeader('user-agent', trim($userAgent.' '.$customUserAgent));
+        return $request->withHeader('user-agent', $userAgent);
     }
 
     private function canInjectGlobalFields(BeforeRequestContext $context): bool
     {
-        if (empty($this->globalUsage) || ! $context->config->hasSecurity()) {
+        if (empty($this->globalUsage)) {
             return false;
         }
 
-        $security = $context->config->getSecurity();
+        return $this->hasAccessTokenSecurity($context->config);
+    }
 
-        // Global field injection into the body is only supported for Access Token
-        // based authentication (API keys / advanced access tokens), not for OAuth.
-        return $security->oAuth === null && ($security->apiKey !== null || $security->advancedAccessToken !== null);
+    /**
+     * Mirrors mollie-api-py's can_have_global_fields(): global field
+     * injection (profileId/testmode) is only valid for organization-level
+     * access tokens (which all start with "access_"), regardless of which
+     * security field they're configured under, including OAuth.
+     */
+    private function hasAccessTokenSecurity(SDKConfiguration $config): bool
+    {
+        if (! $config->hasSecurity()) {
+            return false;
+        }
+
+        $security = $config->getSecurity();
+        $token = $security->apiKey ?? $security->advancedAccessToken ?? $security->oAuth;
+
+        return is_string($token) && str_starts_with($token, 'access_');
+    }
+
+    /**
+     * Mirrors mollie-api-py's has_global_fields(): true if the caller
+     * configured profileId and/or testmode globally on the SDK builder.
+     */
+    private function hasGlobalFields(SDKConfiguration $config): bool
+    {
+        $globals = $this->flattenGlobals($config);
+
+        return array_key_exists('profileId', $globals) || array_key_exists('testmode', $globals);
     }
 
     /**
@@ -182,6 +226,12 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
         $fallback = $request->getHeaderLine(self::FALLBACK_IDEMPOTENCY_KEY_HEADER);
         $request = $request->withoutHeader(self::FALLBACK_IDEMPOTENCY_KEY_HEADER);
 
+        // Idempotency keys must only ever be sent on non-GET/HEAD requests,
+        // whether auto-generated or supplied by the caller.
+        if ($this->isSafeMethod($request)) {
+            return $request->withoutHeader('idempotency-key');
+        }
+
         if ($fallback === '') {
             return $request;
         }
@@ -191,6 +241,11 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
         }
 
         return $request->withHeader('idempotency-key', $fallback);
+    }
+
+    private function isSafeMethod(RequestInterface $request): bool
+    {
+        return in_array(strtoupper($request->getMethod()), ['GET', 'HEAD'], true);
     }
 
     private function finalizeGlobalFieldInjection(RequestInterface $request): RequestInterface

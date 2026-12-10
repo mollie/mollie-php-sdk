@@ -18,10 +18,12 @@ Developer-friendly & type-safe Php SDK specifically catered to leverage *mollie/
   * [SDK Installation](#sdk-installation)
   * [SDK Example Usage](#sdk-example-usage)
   * [Authentication](#authentication)
+  * [Idempotency Key](#idempotency-key)
   * [Available Resources and Operations](#available-resources-and-operations)
   * [Global Parameters](#global-parameters)
   * [Pagination](#pagination)
   * [Retries](#retries)
+  * [Webhook Signature Validation](#webhook-signature-validation)
   * [Error Handling](#error-handling)
   * [Server Selection](#server-selection)
 * [Development](#development)
@@ -169,6 +171,56 @@ if ($response->object !== null) {
 }
 ```
 <!-- End Authentication [security] -->
+
+<!-- Start Idempotency Key [idempotency-key] -->
+## Idempotency Key
+
+This SDK supports the usage of Idempotency Keys. See our [documentation](https://docs.mollie.com/reference/api-idempotency) on how to use it.
+
+Idempotency keys should only be set on non-GET requests (POST, PATCH, DELETE), the operations that actually create or mutate data. They have no effect on GET requests and should not be passed to them.
+
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Mollie\Api;
+use Mollie\Api\Models\Components;
+use Mollie\Api\Models\Operations;
+
+$sdk = Api\Client::builder()
+    ->setSecurity(
+        new Components\Security(
+            apiKey: getenv('MOLLIE_API_KEY') ?: 'test_...',
+        )
+    )
+    ->build();
+
+$body = new Components\PaymentRequest(
+    description: 'Description',
+    amount: new Components\Amount(currency: 'EUR', value: '5.00'),
+    redirectUrl: 'https://example.org/redirect',
+);
+
+$idempotencyKey = '<some-idempotency-key>';
+
+$payment1 = $sdk->payments->create(new Operations\CreatePaymentRequest(
+    idempotencyKey: $idempotencyKey,
+    body: $body,
+))->paymentResponse;
+
+$payment2 = $sdk->payments->create(new Operations\CreatePaymentRequest(
+    idempotencyKey: $idempotencyKey,
+    body: $body,
+))->paymentResponse;
+
+echo "Payment created with ID: {$payment1->id}\n";
+echo "Payment created with ID: {$payment2->id}\n";
+echo $payment1->id === $payment2->id ? "Payments are the same\n" : "Payments are different\n";
+```
+
+If you don't pass an `idempotencyKey` yourself on a non-GET request, the SDK automatically generates one for you, so retries of the same logical call stay safe by default.
+<!-- End Idempotency Key [idempotency-key] -->
 
 <!-- Start Available Resources and Operations [operations] -->
 ## Available Resources and Operations
@@ -467,6 +519,10 @@ The following global parameters are available.
 | testmode        | bool   | Most API credentials are specifically created for either live mode or test mode. In those cases the `testmode` query<br/>parameter must not be sent. For organization-level credentials such as OAuth access tokens, you can enable test mode by<br/>setting the `testmode` query parameter to `true`.<br/><br/>Test entities cannot be retrieved when the endpoint is set to live mode, and vice versa. |
 | customUserAgent | string | Custom user agent string to be appended to the default Mollie SDK user agent.                                                                                                                                                                                                                                                                                                                            |
 
+### Endpoints Supporting `profileId` and `testmode`
+
+`profileId` and `testmode` are only accepted in the request body of specific operations. The authoritative, up-to-date list of which operations accept each field is [`src/Hooks/global_usage.json`](src/Hooks/global_usage.json), the same data file [`MollieHooks`](src/Hooks/MollieHooks.php) loads at runtime to decide what to auto-inject. Calling either field on an operation not listed there has no effect; the SDK will not inject it.
+
 ### Example
 
 ```php
@@ -651,6 +707,65 @@ if ($response->object !== null) {
 }
 ```
 <!-- End Retries [retries] -->
+
+<!-- Start Webhook Signature Validation [webhook-signature-validation] -->
+## Webhook Signature Validation
+
+The SDK includes a helper to validate Mollie webhook signatures using HMAC-SHA256.
+Use it with the raw request body exactly as received by your web framework and the value of the
+`X-Mollie-Signature` header.
+
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Mollie\Api\Utils\Webhooks\InvalidSignatureException;
+use Mollie\Api\Utils\Webhooks\SignatureValidator;
+
+function handleWebhook(string $rawBody, ?string $signatureHeader): void
+{
+    $validator = new SignatureValidator(getenv('MOLLIE_WEBHOOK_SECRET') ?: '');
+
+    try {
+        $isVerified = $validator->validatePayload($rawBody, $signatureHeader);
+    } catch (InvalidSignatureException $e) {
+        echo "Webhook signature is invalid\n";
+        return;
+    }
+
+    if (! $isVerified) {
+        echo "No signature header was provided; treating it as a legacy webhook\n";
+        return;
+    }
+
+    echo "Webhook signature is valid\n";
+}
+```
+
+You can also use the static helper when you do not want to instantiate the validator yourself:
+
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Mollie\Api\Utils\Webhooks\SignatureValidator;
+
+SignatureValidator::validate(
+    payload: $rawBody,
+    signingSecrets: ['current_secret', 'previous_secret'],
+    signatures: $signatureHeader,
+);
+```
+
+Notes:
+
+- `validatePayload()` returns `true` when at least one signature matches.
+- It returns `false` when no signature is present, which lets you support legacy webhooks.
+- It throws `InvalidSignatureException` when a signature is present but does not match.
+- Header values with the `sha256=` prefix are supported automatically.
+<!-- End Webhook Signature Validation [webhook-signature-validation] -->
 
 <!-- Start Error Handling [errors] -->
 ## Error Handling
