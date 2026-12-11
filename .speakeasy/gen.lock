@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 8085559b-db8e-44c9-a067-29cf9df16cc4
 management:
-  docChecksum: 0cccf054b62183a3190aa2329c5e7687
+  docChecksum: 9c4a14c995a3d37b940bed69ec3ffc07
   docVersion: 1.0.0
   speakeasyVersion: 1.814.2
   generationVersion: 2.970.2
-  releaseVersion: 1.1.2
-  configChecksum: 62df96ee38b7fbf09d9fe284c1a8f03b
+  releaseVersion: 1.1.3
+  configChecksum: 293f59ffaf3082ae71fd1c9e1cee7479
   repoURL: https://github.com/mollie/mollie-php-sdk.git
   installationURL: https://github.com/mollie/mollie-php-sdk.git
   published: true
 persistentEdits:
-  generation_id: 6e28f369-398b-4152-b3f9-c26f4b9ecc82
-  pristine_commit_hash: ad247852495752cb55722efaabc65af2fb8ed482
-  pristine_tree_hash: ba2c41f46def3db27d926eb12c0e0d90b7625c29
+  generation_id: a314f10f-52de-444f-a06d-58402ed09a8d
+  pristine_commit_hash: f92f82837c985483409ff398bf9989eecfcecb8d
+  pristine_tree_hash: eb9fd8ff24d7643fd63117af557342a1230e7b41
 features:
   php:
     core: 3.9.30
@@ -1535,8 +1535,8 @@ trackedFiles:
     pristine_git_object: 63a62cabbc4968f4e44ff7661289c1d575a80a4d
   docs/Models/Components/MethodResponse.md:
     id: 873d4042d3f3
-    last_write_checksum: sha1:4daa855ded43d91685fa0f6da683a147112053b4
-    pristine_git_object: 986b1c066da7e0b1ff40693152670889630d176d
+    last_write_checksum: sha1:1fb99987fd2724a047eee53095e9a27e365eba7e
+    pristine_git_object: 223eb9b6638b5d245c5a78e683f7f15a7d0c0ca5
   docs/Models/Components/MethodStatus.md:
     id: 8500736ee9e2
     last_write_checksum: sha1:bbb5931e8b1614a303f70bc4e5469d8e07fd74e9
@@ -6075,8 +6075,8 @@ trackedFiles:
     pristine_git_object: ab7953956d8cbf80bd9f14b2447a32ad7a299b7d
   src/Models/Components/MethodResponse.php:
     id: 45c8d054eb25
-    last_write_checksum: sha1:055ede41f0aa560fd468f6f1e7ddca1ac338124e
-    pristine_git_object: 361a4d44cb14decd19ad7d27bab8922136dcaa06
+    last_write_checksum: sha1:da320d3d50a8398d1695cbbc6c5f886b14faee25
+    pristine_git_object: 0ade8d5b4e19b982625d007f44a0e403315385c4
   src/Models/Components/MethodStatus.php:
     id: f540edb52e27
     last_write_checksum: sha1:25e4a696bf66b87bcc9bccf019cb5e4c00a533a4
@@ -8863,8 +8863,8 @@ trackedFiles:
     pristine_git_object: c746cdd0c31934d7765c9229bf51ebd7c4928a43
   src/SDKConfiguration.php:
     id: 9d60ab0bec0b
-    last_write_checksum: sha1:8c94d778bac9a91f4712051ae58b2381b37bca4f
-    pristine_git_object: 60cfdb954261c7d490dc73a2e63bb1735d6cac96
+    last_write_checksum: sha1:93dc962abaa59709db03537fe2fdb5f0029deda0
+    pristine_git_object: d3c4994aa099440b4d4202dab21b53fe7866ce93
   src/SalesInvoices.php:
     id: 93b8c09dc420
     last_write_checksum: sha1:790c91c6fb4a05ce9a550596160e125fd91c0c0b
@@ -14307,3 +14307,16 @@ examples:
         "401":
           application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Php SDK Changes:
+  * `client->settlements->listPayments()`:  `response.Embedded->payments[]->method` **Changed** (Breaking ⚠️)
+  * `client->webhook-events->get()`:  `response.Embedded->entity->union(payment-response)->method` **Changed** (Breaking ⚠️)
+  * `client->payments->create()`:  `response.method` **Changed** (Breaking ⚠️)
+  * `client->payments->list()`:  `response.Embedded->payments[]->method` **Changed** (Breaking ⚠️)
+  * `client->payments->get()`:  `response.method` **Changed** (Breaking ⚠️)
+  * `client->payments->update()`:  `response.method` **Changed** (Breaking ⚠️)
+  * `client->payments->cancel()`:  `response.method` **Changed** (Breaking ⚠️)
+  * `client->payment-links->listPayments()`:  `response.Embedded->payments[]->method` **Changed** (Breaking ⚠️)
+  * `client->customers->createPayment()`:  `response.method` **Changed** (Breaking ⚠️)
+  * `client->customers->listPayments()`:  `response.Embedded->payments[]->method` **Changed** (Breaking ⚠️)
+  * `client->subscriptions->listPayments()`:  `response.Embedded->payments[]->method` **Changed** (Breaking ⚠️)

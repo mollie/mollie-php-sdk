@@ -41,7 +41,9 @@
 | `Vipps`          | vipps            |
 | `Voucher`        | voucher          |
 | `Wero`           | wero             |
+| `Giropay`        | giropay          |
 | `Klarnapaylater` | klarnapaylater   |
 | `Klarnapaynow`   | klarnapaynow     |
 | `Klarnasliceit`  | klarnasliceit    |
 | `Payconiq`       | payconiq         |
+| `Sofort`         | sofort           |

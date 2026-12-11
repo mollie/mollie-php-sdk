@@ -47,6 +47,8 @@ enum MethodResponse: string
     case Vipps = 'vipps';
     case Voucher = 'voucher';
     case Wero = 'wero';
+    // No longer available
+    case Giropay = 'giropay';
     // Deprecated, use 'klarna' instead
     case Klarnapaylater = 'klarnapaylater';
     // Deprecated, use 'klarna' instead
@@ -55,4 +57,6 @@ enum MethodResponse: string
     case Klarnasliceit = 'klarnasliceit';
     // No longer available
     case Payconiq = 'payconiq';
+    // No longer available
+    case Sofort = 'sofort';
 }
