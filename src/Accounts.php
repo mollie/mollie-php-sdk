@@ -79,13 +79,8 @@ class Accounts
      */
     public function createAccount(?Operations\CreateBusinessAccountRequestBody $body = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?Options $options = null): Operations\CreateBusinessAccountResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 5000,
@@ -206,13 +201,8 @@ class Accounts
      */
     public function getAccount(Operations\GetBusinessAccountRequest $request, ?Options $options = null): Operations\GetBusinessAccountResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 5000,
@@ -326,13 +316,8 @@ class Accounts
      */
     public function get(Operations\GetBusinessAccountTransactionRequest $request, ?Options $options = null): Operations\GetBusinessAccountTransactionResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 5000,
@@ -447,13 +432,8 @@ class Accounts
      */
     private function listIndividual(Operations\ListBusinessAccountTransactionsRequest $request, ?string $urlOverride = null, ?Options $options = null): Operations\ListBusinessAccountTransactionsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 5000,
@@ -637,13 +617,8 @@ class Accounts
      */
     private function listAccountsIndividual(?Operations\ListBusinessAccountsRequest $request = null, ?string $urlOverride = null, ?Options $options = null): Operations\ListBusinessAccountsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 5000,

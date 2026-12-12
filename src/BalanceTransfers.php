@@ -66,13 +66,8 @@ class BalanceTransfers
      */
     public function create(?Components\EntityBalanceTransfer $body = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?Options $options = null): Operations\CreateConnectBalanceTransferResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 5000,
@@ -184,13 +179,8 @@ class BalanceTransfers
      */
     public function get(Operations\GetConnectBalanceTransferRequest $request, ?Options $options = null): Operations\GetConnectBalanceTransferResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 5000,
@@ -295,13 +285,8 @@ class BalanceTransfers
      */
     private function listIndividual(?Operations\ListConnectBalanceTransfersRequest $request = null, ?string $urlOverride = null, ?Options $options = null): Operations\ListConnectBalanceTransfersResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 5000,

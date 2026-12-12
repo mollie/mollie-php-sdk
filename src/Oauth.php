@@ -62,13 +62,8 @@ class Oauth
      */
     public function generate(Operations\OauthGenerateTokensSecurity $security, ?Operations\OauthGenerateTokensRequestBody $body = null, ?string $idempotencyKey = null, ?Options $options = null): Operations\OauthGenerateTokensResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 5000,
@@ -185,13 +180,8 @@ class Oauth
      */
     public function revoke(Operations\OauthRevokeTokensSecurity $security, ?Operations\OauthRevokeTokensRequestBody $body = null, ?string $idempotencyKey = null, ?Options $options = null): Operations\OauthRevokeTokensResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 5000,
