@@ -42,7 +42,7 @@ php:
   baseErrorName: ClientException
   clientServerStatusCodesAsErrors: true
   defaultErrorName: APIException
-  enableOpenEnums: false
+  enableOpenEnums: true
   flattenGlobalSecurity: true
   forwardCompatibleEnumsByDefault: false
   imports:
