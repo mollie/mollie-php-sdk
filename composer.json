@@ -28,7 +28,14 @@
     "optimize-autoloader": true,
     "classmap-authoritative": true,
     "sort-packages": true,
-    "process-timeout": 60
+    "process-timeout": 60,
+    "policy": {
+      "advisories": {
+        "ignore-id": {
+          "PKSA-dsy9-9bhh-pkx6": "laravel/pint is pinned to 1.29.0 by the Speakeasy generator template and reset on every regeneration; advisory is fixed in 1.32.2+. Remove this ignore once the generator's default pint version is bumped past 1.32.2."
+        }
+      }
+    }
   },
   "scripts": {
     "test": [
