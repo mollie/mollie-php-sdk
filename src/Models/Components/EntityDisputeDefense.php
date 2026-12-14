@@ -31,11 +31,11 @@ class EntityDisputeDefense
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -47,19 +47,19 @@ class EntityDisputeDefense
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\EntityDisputeDefenseSubmitter $submitter
+     * @var \Mollie\Api\Models\Components\EntityDisputeDefenseSubmitter|string $submitter
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('submitter')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityDisputeDefenseSubmitter')]
-    public EntityDisputeDefenseSubmitter $submitter;
+    public EntityDisputeDefenseSubmitter|string $submitter;
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\EntityDisputeDefenseStatus $status
+     * @var \Mollie\Api\Models\Components\EntityDisputeDefenseStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityDisputeDefenseStatus')]
-    public EntityDisputeDefenseStatus $status;
+    public EntityDisputeDefenseStatus|string $status;
 
     /**
      * Evidence files attached to the defense. A defense can contain up to 50 items.
@@ -93,16 +93,16 @@ class EntityDisputeDefense
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  string  $createdAt
-     * @param  \Mollie\Api\Models\Components\EntityDisputeDefenseSubmitter  $submitter
-     * @param  \Mollie\Api\Models\Components\EntityDisputeDefenseStatus  $status
+     * @param  \Mollie\Api\Models\Components\EntityDisputeDefenseSubmitter|string  $submitter
+     * @param  \Mollie\Api\Models\Components\EntityDisputeDefenseStatus|string  $status
      * @param  array<\Mollie\Api\Models\Components\EntityDisputeDefenseEvidence>  $evidence
      * @param  \Mollie\Api\Models\Components\EntityDisputeDefenseLinks  $links
      * @param  ?string  $description
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, string $createdAt, EntityDisputeDefenseSubmitter $submitter, EntityDisputeDefenseStatus $status, array $evidence, EntityDisputeDefenseLinks $links, ?string $description = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, string $createdAt, EntityDisputeDefenseSubmitter|string $submitter, EntityDisputeDefenseStatus|string $status, array $evidence, EntityDisputeDefenseLinks $links, ?string $description = null)
     {
         $this->resource = $resource;
         $this->id = $id;

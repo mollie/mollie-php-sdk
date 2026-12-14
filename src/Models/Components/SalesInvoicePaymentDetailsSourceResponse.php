@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The way through which the invoice is to be set to paid. */
-enum SalesInvoicePaymentDetailsSourceResponse: string
+enum SalesInvoicePaymentDetailsSourceResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Manual = 'manual';
     case PaymentLink = 'payment-link';

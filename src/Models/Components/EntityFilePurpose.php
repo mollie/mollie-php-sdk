@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The purpose of the file. */
-enum EntityFilePurpose: string
+enum EntityFilePurpose: string implements \Mollie\Api\Utils\OpenEnum
 {
     case DisputeEvidence = 'dispute-evidence';
 }

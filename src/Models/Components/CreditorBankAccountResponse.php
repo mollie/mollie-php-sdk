@@ -23,11 +23,11 @@ class CreditorBankAccountResponse
     /**
      * The format of the account number.
      *
-     * @var \Mollie\Api\Models\Components\AccountNumberFormatResponse $format
+     * @var \Mollie\Api\Models\Components\AccountNumberFormatResponse|string $format
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('format')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\AccountNumberFormatResponse')]
-    public AccountNumberFormatResponse $format;
+    public AccountNumberFormatResponse|string $format;
 
     /**
      * The bank account details of the creditor.
@@ -39,11 +39,11 @@ class CreditorBankAccountResponse
 
     /**
      * @param  string  $accountHolderName
-     * @param  \Mollie\Api\Models\Components\AccountNumberFormatResponse  $format
+     * @param  \Mollie\Api\Models\Components\AccountNumberFormatResponse|string  $format
      * @param  string  $accountNumber
      * @phpstan-pure
      */
-    public function __construct(string $accountHolderName, AccountNumberFormatResponse $format, string $accountNumber)
+    public function __construct(string $accountHolderName, AccountNumberFormatResponse|string $format, string $accountNumber)
     {
         $this->accountHolderName = $accountHolderName;
         $this->format = $format;

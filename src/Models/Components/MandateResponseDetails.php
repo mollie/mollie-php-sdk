@@ -68,12 +68,12 @@ class MandateResponseDetails
     /**
      * The card's label. Available for card mandates, if the card label could be detected.
      *
-     * @var ?\Mollie\Api\Models\Components\MandateDetailsCardLabelResponse $cardLabel
+     * @var \Mollie\Api\Models\Components\MandateDetailsCardLabelResponse|string|null $cardLabel
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('cardLabel')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\MandateDetailsCardLabelResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?MandateDetailsCardLabelResponse $cardLabel = null;
+    public MandateDetailsCardLabelResponse|string|null $cardLabel = null;
 
     /**
      * Unique alphanumeric representation of this specific card. Available for card mandates. Can be used to identify
@@ -93,11 +93,11 @@ class MandateResponseDetails
      * @param  ?string  $cardHolder
      * @param  ?string  $cardNumber
      * @param  ?string  $cardExpiryDate
-     * @param  ?\Mollie\Api\Models\Components\MandateDetailsCardLabelResponse  $cardLabel
+     * @param  \Mollie\Api\Models\Components\MandateDetailsCardLabelResponse|string|null  $cardLabel
      * @param  ?string  $cardFingerprint
      * @phpstan-pure
      */
-    public function __construct(?string $consumerName = null, ?string $consumerAccount = null, ?string $consumerBic = null, ?string $cardHolder = null, ?string $cardNumber = null, ?string $cardExpiryDate = null, ?MandateDetailsCardLabelResponse $cardLabel = null, ?string $cardFingerprint = null)
+    public function __construct(?string $consumerName = null, ?string $consumerAccount = null, ?string $consumerBic = null, ?string $cardHolder = null, ?string $cardNumber = null, ?string $cardExpiryDate = null, MandateDetailsCardLabelResponse|string|null $cardLabel = null, ?string $cardFingerprint = null)
     {
         $this->consumerName = $consumerName;
         $this->consumerAccount = $consumerAccount;

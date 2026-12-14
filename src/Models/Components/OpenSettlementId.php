@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum OpenSettlementId: string
+enum OpenSettlementId: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Open = 'open';
 }

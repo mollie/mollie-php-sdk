@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The brand of the terminal. */
-enum TerminalBrand: string
+enum TerminalBrand: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Pax = 'PAX';
     case Tap = 'Tap';

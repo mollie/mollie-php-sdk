@@ -5,39 +5,39 @@ A machine-readable code that indicates the reason for the payment's status.
 
 ## Supported Types
 
-### `Components\StatusReasonCardSchemeResponse`
+### `Components\StatusReasonCardSchemeResponse|string`
 
 ```php
 /**
-* @var \Mollie\Api\Models\Components\StatusReasonCardSchemeResponse
+* @var \Mollie\Api\Models\Components\StatusReasonCardSchemeResponse|string
 */
-Components\StatusReasonCardSchemeResponse $value = /* values here */
+Components\StatusReasonCardSchemeResponse|string $value = /* values here */
 ```
 
-### `Components\StatusReasonMerchantResponse`
+### `Components\StatusReasonMerchantResponse|string`
 
 ```php
 /**
-* @var \Mollie\Api\Models\Components\StatusReasonMerchantResponse
+* @var \Mollie\Api\Models\Components\StatusReasonMerchantResponse|string
 */
-Components\StatusReasonMerchantResponse $value = /* values here */
+Components\StatusReasonMerchantResponse|string $value = /* values here */
 ```
 
-### `Components\StatusReasonTerminalResponse`
+### `Components\StatusReasonTerminalResponse|string`
 
 ```php
 /**
-* @var \Mollie\Api\Models\Components\StatusReasonTerminalResponse
+* @var \Mollie\Api\Models\Components\StatusReasonTerminalResponse|string
 */
-Components\StatusReasonTerminalResponse $value = /* values here */
+Components\StatusReasonTerminalResponse|string $value = /* values here */
 ```
 
-### `Components\StatusReasonVoucherResponse`
+### `Components\StatusReasonVoucherResponse|string`
 
 ```php
 /**
-* @var \Mollie\Api\Models\Components\StatusReasonVoucherResponse
+* @var \Mollie\Api\Models\Components\StatusReasonVoucherResponse|string
 */
-Components\StatusReasonVoucherResponse $value = /* values here */
+Components\StatusReasonVoucherResponse|string $value = /* values here */
 ```
 

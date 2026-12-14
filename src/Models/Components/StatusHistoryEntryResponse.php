@@ -15,11 +15,11 @@ class StatusHistoryEntryResponse
     /**
      * The status of the transfer.
      *
-     * @var \Mollie\Api\Models\Components\TransferStatus $status
+     * @var \Mollie\Api\Models\Components\TransferStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\TransferStatus')]
-    public TransferStatus $status;
+    public TransferStatus|string $status;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -44,12 +44,12 @@ class StatusHistoryEntryResponse
     public ?StatusReason2 $statusReason = null;
 
     /**
-     * @param  \Mollie\Api\Models\Components\TransferStatus  $status
+     * @param  \Mollie\Api\Models\Components\TransferStatus|string  $status
      * @param  string  $createdAt
      * @param  ?\Mollie\Api\Models\Components\StatusReason2  $statusReason
      * @phpstan-pure
      */
-    public function __construct(TransferStatus $status, string $createdAt, ?StatusReason2 $statusReason = null)
+    public function __construct(TransferStatus|string $status, string $createdAt, ?StatusReason2 $statusReason = null)
     {
         $this->status = $status;
         $this->createdAt = $createdAt;

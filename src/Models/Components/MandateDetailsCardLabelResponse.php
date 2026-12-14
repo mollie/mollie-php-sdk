@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The card's label. Available for card mandates, if the card label could be detected. */
-enum MandateDetailsCardLabelResponse: string
+enum MandateDetailsCardLabelResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case AmericanExpress = 'American Express';
     case CartaSi = 'Carta Si';

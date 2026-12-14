@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The action performed on the unmatched credit transfer. */
-enum Action: string
+enum Action: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Match = 'match';
     case Return = 'return';

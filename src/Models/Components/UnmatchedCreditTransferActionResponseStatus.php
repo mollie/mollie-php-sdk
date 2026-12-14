@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The current status of the action. */
-enum UnmatchedCreditTransferActionResponseStatus: string
+enum UnmatchedCreditTransferActionResponseStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Pending = 'pending';
 }

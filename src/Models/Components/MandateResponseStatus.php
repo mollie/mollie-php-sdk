@@ -14,7 +14,7 @@ namespace Mollie\Api\Models\Components;
  *
  * when we did not received the IBAN yet from the first payment.
  */
-enum MandateResponseStatus: string
+enum MandateResponseStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Valid = 'valid';
     case Pending = 'pending';

@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The current status of the invoice. */
-enum SalesInvoiceStatusResponse: string
+enum SalesInvoiceStatusResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Draft = 'draft';
     case Issuing = 'issuing';

@@ -245,22 +245,22 @@ class PaymentDetails
     /**
      * The card's target audience, if known.
      *
-     * @var ?\Mollie\Api\Models\Components\PaymentDetailsCardAuditionResponse $cardAudience
+     * @var \Mollie\Api\Models\Components\PaymentDetailsCardAuditionResponse|string|null $cardAudience
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('cardAudience')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PaymentDetailsCardAuditionResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?PaymentDetailsCardAuditionResponse $cardAudience = null;
+    public PaymentDetailsCardAuditionResponse|string|null $cardAudience = null;
 
     /**
      * The card's label, if known.
      *
-     * @var ?\Mollie\Api\Models\Components\PaymentDetailsCardLabelResponse $cardLabel
+     * @var \Mollie\Api\Models\Components\PaymentDetailsCardLabelResponse|string|null $cardLabel
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('cardLabel')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PaymentDetailsCardLabelResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?PaymentDetailsCardLabelResponse $cardLabel = null;
+    public PaymentDetailsCardLabelResponse|string|null $cardLabel = null;
 
     /**
      * The ISO 3166-1 alpha-2 country code of the country the card was issued in.
@@ -283,32 +283,32 @@ class PaymentDetails
     /**
      * The card type.
      *
-     * @var ?\Mollie\Api\Models\Components\PaymentDetailsCardFundingResponse $cardFunding
+     * @var \Mollie\Api\Models\Components\PaymentDetailsCardFundingResponse|string|null $cardFunding
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('cardFunding')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PaymentDetailsCardFundingResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?PaymentDetailsCardFundingResponse $cardFunding = null;
+    public PaymentDetailsCardFundingResponse|string|null $cardFunding = null;
 
     /**
      * The level of security applied during card processing.
      *
-     * @var ?\Mollie\Api\Models\Components\PaymentDetailsCardSecurityResponse $cardSecurity
+     * @var \Mollie\Api\Models\Components\PaymentDetailsCardSecurityResponse|string|null $cardSecurity
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('cardSecurity')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PaymentDetailsCardSecurityResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?PaymentDetailsCardSecurityResponse $cardSecurity = null;
+    public PaymentDetailsCardSecurityResponse|string|null $cardSecurity = null;
 
     /**
      * The applicable card fee region.
      *
-     * @var ?\Mollie\Api\Models\Components\PaymentDetailsFeeRegionResponse $feeRegion
+     * @var \Mollie\Api\Models\Components\PaymentDetailsFeeRegionResponse|string|null $feeRegion
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('feeRegion')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PaymentDetailsFeeRegionResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?PaymentDetailsFeeRegionResponse $feeRegion = null;
+    public PaymentDetailsFeeRegionResponse|string|null $feeRegion = null;
 
     /**
      * The first6 and last4 digits of the card number.
@@ -349,12 +349,12 @@ class PaymentDetails
     /**
      * A failure code to help understand why the payment failed.
      *
-     * @var ?\Mollie\Api\Models\Components\PaymentDetailsFailureReasonResponse $failureReason
+     * @var \Mollie\Api\Models\Components\PaymentDetailsFailureReasonResponse|string|null $failureReason
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('failureReason')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PaymentDetailsFailureReasonResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?PaymentDetailsFailureReasonResponse $failureReason = null;
+    public PaymentDetailsFailureReasonResponse|string|null $failureReason = null;
 
     /**
      * A human-friendly failure message that can be shown to the customer. The message is translated in accordance
@@ -370,12 +370,12 @@ class PaymentDetails
     /**
      * The wallet used when creating the payment.
      *
-     * @var ?\Mollie\Api\Models\Components\PaymentDetailsWalletResponse $wallet
+     * @var \Mollie\Api\Models\Components\PaymentDetailsWalletResponse|string|null $wallet
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('wallet')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PaymentDetailsWalletResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?PaymentDetailsWalletResponse $wallet = null;
+    public PaymentDetailsWalletResponse|string|null $wallet = null;
 
     /**
      * Multibanco payment reference of the transaction.
@@ -418,12 +418,12 @@ class PaymentDetails
      *
      * payments, and if the information is made available by PayPal.
      *
-     * @var ?\Mollie\Api\Models\Components\PaymentDetailsSellerProtectionResponse $sellerProtection
+     * @var \Mollie\Api\Models\Components\PaymentDetailsSellerProtectionResponse|string|null $sellerProtection
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('sellerProtection')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PaymentDetailsSellerProtectionResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?PaymentDetailsSellerProtectionResponse $sellerProtection = null;
+    public PaymentDetailsSellerProtectionResponse|string|null $sellerProtection = null;
 
     /**
      * In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.
@@ -554,25 +554,25 @@ class PaymentDetails
      * @param  ?string  $bizumReference
      * @param  ?string  $cardFingerprint
      * @param  ?string  $cardHolder
-     * @param  ?\Mollie\Api\Models\Components\PaymentDetailsCardAuditionResponse  $cardAudience
-     * @param  ?\Mollie\Api\Models\Components\PaymentDetailsCardLabelResponse  $cardLabel
+     * @param  \Mollie\Api\Models\Components\PaymentDetailsCardAuditionResponse|string|null  $cardAudience
+     * @param  \Mollie\Api\Models\Components\PaymentDetailsCardLabelResponse|string|null  $cardLabel
      * @param  ?string  $cardCountryCode
      * @param  ?string  $cardExpiryDate
-     * @param  ?\Mollie\Api\Models\Components\PaymentDetailsCardFundingResponse  $cardFunding
-     * @param  ?\Mollie\Api\Models\Components\PaymentDetailsCardSecurityResponse  $cardSecurity
-     * @param  ?\Mollie\Api\Models\Components\PaymentDetailsFeeRegionResponse  $feeRegion
+     * @param  \Mollie\Api\Models\Components\PaymentDetailsCardFundingResponse|string|null  $cardFunding
+     * @param  \Mollie\Api\Models\Components\PaymentDetailsCardSecurityResponse|string|null  $cardSecurity
+     * @param  \Mollie\Api\Models\Components\PaymentDetailsFeeRegionResponse|string|null  $feeRegion
      * @param  ?string  $cardMaskedNumber
      * @param  ?string  $card3dsEci
      * @param  ?string  $cardBin
      * @param  ?string  $cardIssuer
-     * @param  ?\Mollie\Api\Models\Components\PaymentDetailsFailureReasonResponse  $failureReason
+     * @param  \Mollie\Api\Models\Components\PaymentDetailsFailureReasonResponse|string|null  $failureReason
      * @param  ?string  $failureMessage
-     * @param  ?\Mollie\Api\Models\Components\PaymentDetailsWalletResponse  $wallet
+     * @param  \Mollie\Api\Models\Components\PaymentDetailsWalletResponse|string|null  $wallet
      * @param  ?string  $multibancoReference
      * @param  ?string  $multibancoEntity
      * @param  ?string  $paypalReference
      * @param  ?string  $paypalPayerId
-     * @param  ?\Mollie\Api\Models\Components\PaymentDetailsSellerProtectionResponse  $sellerProtection
+     * @param  \Mollie\Api\Models\Components\PaymentDetailsSellerProtectionResponse|string|null  $sellerProtection
      * @param  ?\Mollie\Api\Models\Components\AmountNullable  $paypalFee
      * @param  ?string  $maskedNumber
      * @param  ?string  $creditorIdentifier
@@ -586,7 +586,7 @@ class PaymentDetails
      * @param  ?string  $fileReference
      * @phpstan-pure
      */
-    public function __construct(?string $bankName = null, ?string $bankAccount = null, ?string $bankBic = null, ?string $customerReference = null, ?string $terminalId = null, ?PaymentDetailsQrCode $qrCode = null, ?string $voucherNumber = null, ?array $giftcards = null, ?string $issuer = null, ?array $vouchers = null, ?Amount $remainderAmount = null, ?string $remainderMethod = null, ?array $remainderDetails = null, ?string $consumerName = null, ?string $consumerAccount = null, ?string $consumerBic = null, ?array $shippingAddress = null, ?string $cardNumber = null, ?string $transferReference = null, ?string $bizumReference = null, ?string $cardFingerprint = null, ?string $cardHolder = null, ?PaymentDetailsCardAuditionResponse $cardAudience = null, ?PaymentDetailsCardLabelResponse $cardLabel = null, ?string $cardCountryCode = null, ?string $cardExpiryDate = null, ?PaymentDetailsCardFundingResponse $cardFunding = null, ?PaymentDetailsCardSecurityResponse $cardSecurity = null, ?PaymentDetailsFeeRegionResponse $feeRegion = null, ?string $cardMaskedNumber = null, ?string $card3dsEci = null, ?string $cardBin = null, ?string $cardIssuer = null, ?PaymentDetailsFailureReasonResponse $failureReason = null, ?string $failureMessage = null, ?PaymentDetailsWalletResponse $wallet = null, ?string $multibancoReference = null, ?string $multibancoEntity = null, ?string $paypalReference = null, ?string $paypalPayerId = null, ?PaymentDetailsSellerProtectionResponse $sellerProtection = null, ?AmountNullable $paypalFee = null, ?string $maskedNumber = null, ?string $creditorIdentifier = null, ?LocalDate $dueDate = null, ?LocalDate $signatureDate = null, ?string $bankReasonCode = null, ?string $bankReason = null, ?string $endToEndIdentifier = null, ?string $mandateReference = null, ?string $batchReference = null, ?string $fileReference = null)
+    public function __construct(?string $bankName = null, ?string $bankAccount = null, ?string $bankBic = null, ?string $customerReference = null, ?string $terminalId = null, ?PaymentDetailsQrCode $qrCode = null, ?string $voucherNumber = null, ?array $giftcards = null, ?string $issuer = null, ?array $vouchers = null, ?Amount $remainderAmount = null, ?string $remainderMethod = null, ?array $remainderDetails = null, ?string $consumerName = null, ?string $consumerAccount = null, ?string $consumerBic = null, ?array $shippingAddress = null, ?string $cardNumber = null, ?string $transferReference = null, ?string $bizumReference = null, ?string $cardFingerprint = null, ?string $cardHolder = null, PaymentDetailsCardAuditionResponse|string|null $cardAudience = null, PaymentDetailsCardLabelResponse|string|null $cardLabel = null, ?string $cardCountryCode = null, ?string $cardExpiryDate = null, PaymentDetailsCardFundingResponse|string|null $cardFunding = null, PaymentDetailsCardSecurityResponse|string|null $cardSecurity = null, PaymentDetailsFeeRegionResponse|string|null $feeRegion = null, ?string $cardMaskedNumber = null, ?string $card3dsEci = null, ?string $cardBin = null, ?string $cardIssuer = null, PaymentDetailsFailureReasonResponse|string|null $failureReason = null, ?string $failureMessage = null, PaymentDetailsWalletResponse|string|null $wallet = null, ?string $multibancoReference = null, ?string $multibancoEntity = null, ?string $paypalReference = null, ?string $paypalPayerId = null, PaymentDetailsSellerProtectionResponse|string|null $sellerProtection = null, ?AmountNullable $paypalFee = null, ?string $maskedNumber = null, ?string $creditorIdentifier = null, ?LocalDate $dueDate = null, ?LocalDate $signatureDate = null, ?string $bankReasonCode = null, ?string $bankReason = null, ?string $endToEndIdentifier = null, ?string $mandateReference = null, ?string $batchReference = null, ?string $fileReference = null)
     {
         $this->bankName = $bankName;
         $this->bankAccount = $bankAccount;

@@ -16,7 +16,7 @@ namespace Mollie\Api\Models\Components;
  *
  * This field needs to be set to `manual` for method `riverty`.
  */
-enum CaptureModeResponse: string
+enum CaptureModeResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Automatic = 'automatic';
     case Manual = 'manual';

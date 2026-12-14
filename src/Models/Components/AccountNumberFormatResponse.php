@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The format of the account number. */
-enum AccountNumberFormatResponse: string
+enum AccountNumberFormatResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Iban = 'iban';
 }

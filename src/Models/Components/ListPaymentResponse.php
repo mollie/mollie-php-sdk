@@ -32,11 +32,11 @@ class ListPaymentResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The description of the payment will be shown to your customer on their card or bank statement when possible.
@@ -66,11 +66,11 @@ class ListPaymentResponse
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\SequenceTypeResponse $sequenceType
+     * @var \Mollie\Api\Models\Components\SequenceTypeResponse|string $sequenceType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('sequenceType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SequenceTypeResponse')]
-    public SequenceTypeResponse $sequenceType;
+    public SequenceTypeResponse|string $sequenceType;
 
     /**
      * The identifier referring to the [profile](get-profile) this entity belongs to.
@@ -87,11 +87,11 @@ class ListPaymentResponse
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\ListPaymentResponseStatus $status
+     * @var \Mollie\Api\Models\Components\ListPaymentResponseStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ListPaymentResponseStatus')]
-    public ListPaymentResponseStatus $status;
+    public ListPaymentResponseStatus|string $status;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -173,14 +173,6 @@ class ListPaymentResponse
     public ?PaymentAddress $shippingAddress = null;
 
     /**
-     *
-     * @var ?string $customerId
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('customerId')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?string $customerId = null;
-
-    /**
      * The URL your customer will be redirected to after the payment process.
      *
      *
@@ -246,12 +238,12 @@ class ListPaymentResponse
     /**
      * Sets the language for customer-facing content and communications.
      *
-     * @var ?\Mollie\Api\Models\Components\LocaleResponse $locale
+     * @var \Mollie\Api\Models\Components\LocaleResponse|string|null $locale
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('locale')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\LocaleResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?LocaleResponse $locale = null;
+    public LocaleResponse|string|null $locale = null;
 
     /**
      * This optional field contains your customer's ISO 3166-1 alpha-2 country code, detected by us during checkout. This
@@ -266,12 +258,12 @@ class ListPaymentResponse
 
     /**
      *
-     * @var ?\Mollie\Api\Models\Components\MethodResponse $method
+     * @var \Mollie\Api\Models\Components\MethodResponse|string|null $method
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('method')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\MethodResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?MethodResponse $method = null;
+    public MethodResponse|string|null $method = null;
 
     /**
      * For digital goods in most jurisdictions, you must apply the VAT rate from your customer's country. Choose the VAT
@@ -309,12 +301,12 @@ class ListPaymentResponse
      *
      * This field needs to be set to `manual` for method `riverty`.
      *
-     * @var ?\Mollie\Api\Models\Components\CaptureModeResponse $captureMode
+     * @var \Mollie\Api\Models\Components\CaptureModeResponse|string|null $captureMode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('captureMode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\CaptureModeResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?CaptureModeResponse $captureMode = null;
+    public CaptureModeResponse|string|null $captureMode = null;
 
     /**
      * **Only relevant if you wish to manage authorization and capturing separately.**
@@ -418,6 +410,19 @@ class ListPaymentResponse
     #[\Speakeasy\Serializer\Annotation\SerializedName('mandateId')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?string $mandateId = null;
+
+    /**
+     * The ID of the [customer](get-customer) the payment is being created for. This is used primarily for recurring
+     *
+     * payments, but can also be used on regular payments to enable single-click payments.
+     *
+     * If `sequenceType` is set to `recurring`, this field is required.
+     *
+     * @var ?string $customerId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('customerId')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $customerId = null;
 
     /**
      * The identifier referring to the [settlement](get-settlement) this payment was settled with.
@@ -543,12 +548,12 @@ class ListPaymentResponse
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  string  $description
      * @param  \Mollie\Api\Models\Components\Amount  $amount
-     * @param  \Mollie\Api\Models\Components\SequenceTypeResponse  $sequenceType
+     * @param  \Mollie\Api\Models\Components\SequenceTypeResponse|string  $sequenceType
      * @param  string  $profileId
-     * @param  \Mollie\Api\Models\Components\ListPaymentResponseStatus  $status
+     * @param  \Mollie\Api\Models\Components\ListPaymentResponseStatus|string  $status
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\ListPaymentResponseLinks  $links
      * @param  ?\Mollie\Api\Models\Components\ListPaymentResponseAmountRefunded  $amountRefunded
@@ -557,23 +562,23 @@ class ListPaymentResponse
      * @param  ?\Mollie\Api\Models\Components\ListPaymentResponseAmountChargedBack  $amountChargedBack
      * @param  ?\Mollie\Api\Models\Components\ListPaymentResponseBillingAddress  $billingAddress
      * @param  ?\Mollie\Api\Models\Components\PaymentAddress  $shippingAddress
-     * @param  ?string  $customerId
      * @param  ?string  $redirectUrl
      * @param  ?string  $cancelUrl
      * @param  ?string  $webhookUrl
      * @param  ?array<\Mollie\Api\Models\Components\ListPaymentResponseLine>  $lines
-     * @param  ?\Mollie\Api\Models\Components\LocaleResponse  $locale
+     * @param  \Mollie\Api\Models\Components\LocaleResponse|string|null  $locale
      * @param  ?string  $countryCode
-     * @param  ?\Mollie\Api\Models\Components\MethodResponse  $method
+     * @param  \Mollie\Api\Models\Components\MethodResponse|string|null  $method
      * @param  ?string  $restrictPaymentMethodsToCountry
      * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
-     * @param  ?\Mollie\Api\Models\Components\CaptureModeResponse  $captureMode
+     * @param  \Mollie\Api\Models\Components\CaptureModeResponse|string|null  $captureMode
      * @param  ?string  $captureDelay
      * @param  ?string  $captureBefore
      * @param  ?\Mollie\Api\Models\Components\ListPaymentResponseApplicationFee  $applicationFee
      * @param  ?array<\Mollie\Api\Models\Components\EntityPaymentRouteResponse>  $routing
      * @param  ?string  $subscriptionId
      * @param  ?string  $mandateId
+     * @param  ?string  $customerId
      * @param  ?string  $settlementId
      * @param  ?string  $orderId
      * @param  ?\Mollie\Api\Models\Components\StatusReason  $statusReason
@@ -587,7 +592,7 @@ class ListPaymentResponse
      * @param  ?string  $failedAt
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, string $description, Amount $amount, SequenceTypeResponse $sequenceType, string $profileId, ListPaymentResponseStatus $status, string $createdAt, ListPaymentResponseLinks $links, ?ListPaymentResponseAmountRefunded $amountRefunded = null, ?ListPaymentResponseAmountRemaining $amountRemaining = null, ?ListPaymentResponseAmountCaptured $amountCaptured = null, ?ListPaymentResponseAmountChargedBack $amountChargedBack = null, ?ListPaymentResponseBillingAddress $billingAddress = null, ?PaymentAddress $shippingAddress = null, ?string $customerId = null, ?string $redirectUrl = null, ?string $cancelUrl = null, ?string $webhookUrl = null, ?array $lines = null, ?LocaleResponse $locale = null, ?string $countryCode = null, ?MethodResponse $method = null, ?string $restrictPaymentMethodsToCountry = null, string|float|array|\stdClass|null $metadata = null, ?CaptureModeResponse $captureMode = null, ?string $captureDelay = null, ?string $captureBefore = null, ?ListPaymentResponseApplicationFee $applicationFee = null, ?array $routing = null, ?string $subscriptionId = null, ?string $mandateId = null, ?string $settlementId = null, ?string $orderId = null, ?StatusReason $statusReason = null, ?bool $isCancelable = null, ?PaymentDetails $details = null, ?string $authorizedAt = null, ?string $paidAt = null, ?string $canceledAt = null, ?string $expiresAt = null, ?string $expiredAt = null, ?string $failedAt = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, string $description, Amount $amount, SequenceTypeResponse|string $sequenceType, string $profileId, ListPaymentResponseStatus|string $status, string $createdAt, ListPaymentResponseLinks $links, ?ListPaymentResponseAmountRefunded $amountRefunded = null, ?ListPaymentResponseAmountRemaining $amountRemaining = null, ?ListPaymentResponseAmountCaptured $amountCaptured = null, ?ListPaymentResponseAmountChargedBack $amountChargedBack = null, ?ListPaymentResponseBillingAddress $billingAddress = null, ?PaymentAddress $shippingAddress = null, ?string $redirectUrl = null, ?string $cancelUrl = null, ?string $webhookUrl = null, ?array $lines = null, LocaleResponse|string|null $locale = null, ?string $countryCode = null, MethodResponse|string|null $method = null, ?string $restrictPaymentMethodsToCountry = null, string|float|array|\stdClass|null $metadata = null, CaptureModeResponse|string|null $captureMode = null, ?string $captureDelay = null, ?string $captureBefore = null, ?ListPaymentResponseApplicationFee $applicationFee = null, ?array $routing = null, ?string $subscriptionId = null, ?string $mandateId = null, ?string $customerId = null, ?string $settlementId = null, ?string $orderId = null, ?StatusReason $statusReason = null, ?bool $isCancelable = null, ?PaymentDetails $details = null, ?string $authorizedAt = null, ?string $paidAt = null, ?string $canceledAt = null, ?string $expiresAt = null, ?string $expiredAt = null, ?string $failedAt = null)
     {
         $this->resource = $resource;
         $this->id = $id;
@@ -605,7 +610,6 @@ class ListPaymentResponse
         $this->amountChargedBack = $amountChargedBack;
         $this->billingAddress = $billingAddress;
         $this->shippingAddress = $shippingAddress;
-        $this->customerId = $customerId;
         $this->redirectUrl = $redirectUrl;
         $this->cancelUrl = $cancelUrl;
         $this->webhookUrl = $webhookUrl;
@@ -622,6 +626,7 @@ class ListPaymentResponse
         $this->routing = $routing;
         $this->subscriptionId = $subscriptionId;
         $this->mandateId = $mandateId;
+        $this->customerId = $customerId;
         $this->settlementId = $settlementId;
         $this->orderId = $orderId;
         $this->statusReason = $statusReason;

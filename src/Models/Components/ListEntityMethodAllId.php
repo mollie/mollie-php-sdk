@@ -14,7 +14,7 @@ namespace Mollie\Api\Models\Components;
  *
  * method selection screen will be skipped.
  */
-enum ListEntityMethodAllId: string
+enum ListEntityMethodAllId: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Alma = 'alma';
     case Applepay = 'applepay';

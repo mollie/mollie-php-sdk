@@ -14,7 +14,7 @@ namespace Mollie\Api\Models\Components;
  *
  * required on the `recipient` object.
  */
-enum SalesInvoiceRecipientTypeResponse: string
+enum SalesInvoiceRecipientTypeResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Consumer = 'consumer';
     case Business = 'business';

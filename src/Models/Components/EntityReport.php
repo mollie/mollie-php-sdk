@@ -33,19 +33,19 @@ class EntityReport
      *
      * on the resulting report.
      *
-     * @var \Mollie\Api\Models\Components\ReportTypeResponse $reportType
+     * @var \Mollie\Api\Models\Components\ReportTypeResponse|string $reportType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('reportType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ReportTypeResponse')]
-    public ReportTypeResponse $reportType;
+    public ReportTypeResponse|string $reportType;
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\EntityReportStatus $status
+     * @var \Mollie\Api\Models\Components\EntityReportStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityReportStatus')]
-    public EntityReportStatus $status;
+    public EntityReportStatus|string $status;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -128,8 +128,8 @@ class EntityReport
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\ReportTypeResponse  $reportType
-     * @param  \Mollie\Api\Models\Components\EntityReportStatus  $status
+     * @param  \Mollie\Api\Models\Components\ReportTypeResponse|string  $reportType
+     * @param  \Mollie\Api\Models\Components\EntityReportStatus|string  $status
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\EntityReportLinks  $links
      * @param  ?LocalDate  $fromDate
@@ -140,7 +140,7 @@ class EntityReport
      * @param  ?\DateTime  $downloadExpiresAt
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, ReportTypeResponse $reportType, EntityReportStatus $status, string $createdAt, EntityReportLinks $links, ?LocalDate $fromDate = null, ?LocalDate $untilDate = null, ?ReportStatusReason $statusReason = null, ?\DateTime $completedAt = null, ?\DateTime $failedAt = null, ?\DateTime $downloadExpiresAt = null)
+    public function __construct(string $resource, string $id, ReportTypeResponse|string $reportType, EntityReportStatus|string $status, string $createdAt, EntityReportLinks $links, ?LocalDate $fromDate = null, ?LocalDate $untilDate = null, ?ReportStatusReason $statusReason = null, ?\DateTime $completedAt = null, ?\DateTime $failedAt = null, ?\DateTime $downloadExpiresAt = null)
     {
         $this->resource = $resource;
         $this->id = $id;

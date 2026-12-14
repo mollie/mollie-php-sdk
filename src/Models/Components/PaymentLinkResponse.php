@@ -32,11 +32,11 @@ class PaymentLinkResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * A short description of the payment link. The description is visible in the Dashboard and will be shown on the
@@ -174,7 +174,7 @@ class PaymentLinkResponse
      *
      * not provided or is an empty array, all enabled payment methods will be available.
      *
-     * @var ?array<\Mollie\Api\Models\Components\PaymentLinkMethodResponse> $allowedMethods
+     * @var ?array<\Mollie\Api\Models\Components\PaymentLinkMethodResponse|string> $allowedMethods
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('allowedMethods')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Mollie\Api\Models\Components\PaymentLinkMethodResponse>|null')]
@@ -198,12 +198,12 @@ class PaymentLinkResponse
 
     /**
      *
-     * @var ?\Mollie\Api\Models\Components\PaymentLinkSequenceTypeResponse $sequenceType
+     * @var \Mollie\Api\Models\Components\PaymentLinkSequenceTypeResponse|string|null $sequenceType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('sequenceType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PaymentLinkSequenceTypeResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?PaymentLinkSequenceTypeResponse $sequenceType = null;
+    public PaymentLinkSequenceTypeResponse|string|null $sequenceType = null;
 
     /**
      * In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.
@@ -248,7 +248,7 @@ class PaymentLinkResponse
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  string  $description
      * @param  bool  $archived
      * @param  string  $createdAt
@@ -262,15 +262,15 @@ class PaymentLinkResponse
      * @param  ?bool  $reusable
      * @param  ?string  $paidAt
      * @param  ?string  $expiresAt
-     * @param  ?array<\Mollie\Api\Models\Components\PaymentLinkMethodResponse>  $allowedMethods
+     * @param  ?array<\Mollie\Api\Models\Components\PaymentLinkMethodResponse|string>  $allowedMethods
      * @param  ?\Mollie\Api\Models\Components\PaymentLinkResponseApplicationFee  $applicationFee
-     * @param  ?\Mollie\Api\Models\Components\PaymentLinkSequenceTypeResponse  $sequenceType
+     * @param  \Mollie\Api\Models\Components\PaymentLinkSequenceTypeResponse|string|null  $sequenceType
      * @param  ?\Mollie\Api\Models\Components\AmountNullable  $minimumAmount
      * @param  ?array<\Mollie\Api\Models\Components\PaymentLineItemResponse>  $lines
      * @param  ?string  $customerId
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, string $description, bool $archived, string $createdAt, PaymentLinkResponseLinks $links, ?AmountNullable $amount = null, ?string $redirectUrl = null, ?string $webhookUrl = null, ?PaymentAddress $billingAddress = null, ?PaymentAddress $shippingAddress = null, ?string $profileId = null, ?bool $reusable = null, ?string $paidAt = null, ?string $expiresAt = null, ?array $allowedMethods = null, ?PaymentLinkResponseApplicationFee $applicationFee = null, ?PaymentLinkSequenceTypeResponse $sequenceType = null, ?AmountNullable $minimumAmount = null, ?array $lines = null, ?string $customerId = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, string $description, bool $archived, string $createdAt, PaymentLinkResponseLinks $links, ?AmountNullable $amount = null, ?string $redirectUrl = null, ?string $webhookUrl = null, ?PaymentAddress $billingAddress = null, ?PaymentAddress $shippingAddress = null, ?string $profileId = null, ?bool $reusable = null, ?string $paidAt = null, ?string $expiresAt = null, ?array $allowedMethods = null, ?PaymentLinkResponseApplicationFee $applicationFee = null, PaymentLinkSequenceTypeResponse|string|null $sequenceType = null, ?AmountNullable $minimumAmount = null, ?array $lines = null, ?string $customerId = null)
     {
         $this->resource = $resource;
         $this->id = $id;

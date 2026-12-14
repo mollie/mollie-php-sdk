@@ -14,7 +14,7 @@ namespace Mollie\Api\Models\Components;
  *
  * price. `inclusive` means the prices you are providing to us already contain the VAT you want to apply.
  */
-enum SalesInvoiceVatModeResponse: string
+enum SalesInvoiceVatModeResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Exclusive = 'exclusive';
     case Inclusive = 'inclusive';

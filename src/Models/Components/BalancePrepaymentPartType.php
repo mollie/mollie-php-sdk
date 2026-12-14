@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum BalancePrepaymentPartType: string
+enum BalancePrepaymentPartType: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Fee = 'fee';
     case FeeReimbursement = 'fee-reimbursement';

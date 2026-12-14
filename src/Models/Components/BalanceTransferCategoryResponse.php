@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The type of the transfer. Different fees may apply to different types of transfers. */
-enum BalanceTransferCategoryResponse: string
+enum BalanceTransferCategoryResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case InvoiceCollection = 'invoice_collection';
     case Purchase = 'purchase';

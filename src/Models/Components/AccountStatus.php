@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The status of the business account. */
-enum AccountStatus: string
+enum AccountStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Active = 'active';
     case Blocked = 'blocked';

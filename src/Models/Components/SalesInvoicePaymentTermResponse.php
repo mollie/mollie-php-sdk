@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The payment term to be set on the invoice. */
-enum SalesInvoicePaymentTermResponse: string
+enum SalesInvoicePaymentTermResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Sevendays = '7 days';
     case Fourteendays = '14 days';

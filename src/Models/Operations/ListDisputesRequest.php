@@ -15,10 +15,10 @@ class ListDisputesRequest
     /**
      * Filter disputes by status.
      *
-     * @var ?\Mollie\Api\Models\Components\DisputeStatus $status
+     * @var \Mollie\Api\Models\Components\DisputeStatus|string|null $status
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=status')]
-    public ?Components\DisputeStatus $status = null;
+    public Components\DisputeStatus|string|null $status = null;
 
     /**
      * Filter disputes by payment ID.
@@ -118,7 +118,7 @@ class ListDisputesRequest
     public ?string $cursor = null;
 
     /**
-     * @param  ?\Mollie\Api\Models\Components\DisputeStatus  $status
+     * @param  \Mollie\Api\Models\Components\DisputeStatus|string|null  $status
      * @param  ?string  $paymentId
      * @param  ?bool  $testmode
      * @param  ?string  $idempotencyKey
@@ -132,7 +132,7 @@ class ListDisputesRequest
      * @param  ?string  $cursor
      * @phpstan-pure
      */
-    public function __construct(?Components\DisputeStatus $status = null, ?string $paymentId = null, ?bool $testmode = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?string $from = null, ?int $limit = null, ?Components\DisputeSortResponseDueBefore $sortResponseDueBefore = null, ?Components\DisputeSortUpdatedAt $sortUpdatedAt = null, ?\DateTime $updatedSince = null, ?string $cursor = null)
+    public function __construct(Components\DisputeStatus|string|null $status = null, ?string $paymentId = null, ?bool $testmode = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?string $from = null, ?int $limit = null, ?Components\DisputeSortResponseDueBefore $sortResponseDueBefore = null, ?Components\DisputeSortUpdatedAt $sortUpdatedAt = null, ?\DateTime $updatedSince = null, ?string $cursor = null)
     {
         $this->status = $status;
         $this->paymentId = $paymentId;

@@ -51,12 +51,12 @@ class SessionLineItem
      *
      * The `tip` payment line type is not available when creating a payment.
      *
-     * @var ?\Mollie\Api\Models\Components\PaymentLineTypeResponse $type
+     * @var \Mollie\Api\Models\Components\PaymentLineTypeResponse|string|null $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PaymentLineTypeResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?PaymentLineTypeResponse $type = null;
+    public PaymentLineTypeResponse|string|null $type = null;
 
     /**
      * The unit for the quantity. For example *pcs*, *kg*, or *cm*.
@@ -130,7 +130,7 @@ class SessionLineItem
      * @param  int  $quantity
      * @param  \Mollie\Api\Models\Components\Amount  $unitPrice
      * @param  \Mollie\Api\Models\Components\Amount  $totalAmount
-     * @param  ?\Mollie\Api\Models\Components\PaymentLineTypeResponse  $type
+     * @param  \Mollie\Api\Models\Components\PaymentLineTypeResponse|string|null  $type
      * @param  ?string  $quantityUnit
      * @param  ?\Mollie\Api\Models\Components\Amount  $discountAmount
      * @param  ?string  $vatRate
@@ -140,7 +140,7 @@ class SessionLineItem
      * @param  ?string  $productUrl
      * @phpstan-pure
      */
-    public function __construct(string $description, int $quantity, Amount $unitPrice, Amount $totalAmount, ?PaymentLineTypeResponse $type = null, ?string $quantityUnit = null, ?Amount $discountAmount = null, ?string $vatRate = null, ?Amount $vatAmount = null, ?string $sku = null, ?string $imageUrl = null, ?string $productUrl = null)
+    public function __construct(string $description, int $quantity, Amount $unitPrice, Amount $totalAmount, PaymentLineTypeResponse|string|null $type = null, ?string $quantityUnit = null, ?Amount $discountAmount = null, ?string $vatRate = null, ?Amount $vatAmount = null, ?string $sku = null, ?string $imageUrl = null, ?string $productUrl = null)
     {
         $this->description = $description;
         $this->quantity = $quantity;

@@ -30,11 +30,11 @@ class ListCustomerResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -75,11 +75,11 @@ class ListCustomerResponse
     /**
      * Sets the language for customer-facing content and communications.
      *
-     * @var ?\Mollie\Api\Models\Components\LocaleResponse $locale
+     * @var \Mollie\Api\Models\Components\LocaleResponse|string|null $locale
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('locale')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\LocaleResponse|null')]
-    public ?LocaleResponse $locale;
+    public LocaleResponse|string|null $locale;
 
     /**
      * Provide any data you like, for example a string or a JSON object. We will save the data alongside the entity. Whenever
@@ -95,16 +95,16 @@ class ListCustomerResponse
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\ListCustomerResponseLinks  $links
      * @param  ?string  $name
      * @param  ?string  $email
-     * @param  ?\Mollie\Api\Models\Components\LocaleResponse  $locale
+     * @param  \Mollie\Api\Models\Components\LocaleResponse|string|null  $locale
      * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, string $createdAt, ListCustomerResponseLinks $links, ?string $name = null, ?string $email = null, ?LocaleResponse $locale = null, string|float|array|\stdClass|null $metadata = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, string $createdAt, ListCustomerResponseLinks $links, ?string $name = null, ?string $email = null, LocaleResponse|string|null $locale = null, string|float|array|\stdClass|null $metadata = null)
     {
         $this->resource = $resource;
         $this->id = $id;

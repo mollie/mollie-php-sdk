@@ -15,11 +15,11 @@ class PayoutStatusReason
     /**
      * A machine-readable code describing the reason for the payout's current status.
      *
-     * @var \Mollie\Api\Models\Components\PayoutStatusReasonCode $code
+     * @var \Mollie\Api\Models\Components\PayoutStatusReasonCode|string $code
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('code')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PayoutStatusReasonCode')]
-    public PayoutStatusReasonCode $code;
+    public PayoutStatusReasonCode|string $code;
 
     /**
      * A human-readable description of the status reason.
@@ -30,11 +30,11 @@ class PayoutStatusReason
     public string $message;
 
     /**
-     * @param  \Mollie\Api\Models\Components\PayoutStatusReasonCode  $code
+     * @param  \Mollie\Api\Models\Components\PayoutStatusReasonCode|string  $code
      * @param  string  $message
      * @phpstan-pure
      */
-    public function __construct(PayoutStatusReasonCode $code, string $message)
+    public function __construct(PayoutStatusReasonCode|string $code, string $message)
     {
         $this->code = $code;
         $this->message = $message;

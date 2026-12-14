@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The applicable card fee region. */
-enum PaymentDetailsFeeRegionResponse: string
+enum PaymentDetailsFeeRegionResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case AmericanExpress = 'american-express';
     case AmexIntraEea = 'amex-intra-eea';

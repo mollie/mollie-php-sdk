@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** Specifies the reference type */
-enum RefundExternalReferenceTypeResponse: string
+enum RefundExternalReferenceTypeResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case AcquirerReference = 'acquirer-reference';
 }

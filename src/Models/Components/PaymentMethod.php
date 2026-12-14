@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The payment method, if applicable */
-enum PaymentMethod: string
+enum PaymentMethod: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Alma = 'alma';
     case Bacs = 'bacs';

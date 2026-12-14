@@ -30,11 +30,11 @@ class ListProfileResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The profile's name, this will usually reflect the trade name or brand name of the profile's website or
@@ -77,11 +77,11 @@ class ListProfileResponse
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\ListProfileResponseStatus $status
+     * @var \Mollie\Api\Models\Components\ListProfileResponseStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ListProfileResponseStatus')]
-    public ListProfileResponseStatus $status;
+    public ListProfileResponseStatus|string $status;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -147,12 +147,12 @@ class ListProfileResponse
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  string  $name
      * @param  string  $website
      * @param  string  $email
      * @param  string  $phone
-     * @param  \Mollie\Api\Models\Components\ListProfileResponseStatus  $status
+     * @param  \Mollie\Api\Models\Components\ListProfileResponseStatus|string  $status
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\ListProfileResponseLinks  $links
      * @param  ?string  $description
@@ -161,7 +161,7 @@ class ListProfileResponse
      * @param  ?\Mollie\Api\Models\Components\ListProfileResponseReview  $review
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, string $name, string $website, string $email, string $phone, ListProfileResponseStatus $status, string $createdAt, ListProfileResponseLinks $links, ?string $description = null, ?array $countriesOfActivity = null, ?string $businessCategory = null, ?ListProfileResponseReview $review = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, string $name, string $website, string $email, string $phone, ListProfileResponseStatus|string $status, string $createdAt, ListProfileResponseLinks $links, ?string $description = null, ?array $countriesOfActivity = null, ?string $businessCategory = null, ?ListProfileResponseReview $review = null)
     {
         $this->resource = $resource;
         $this->id = $id;

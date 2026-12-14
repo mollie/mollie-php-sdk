@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** A machine-readable code describing the reason for the payout's current status. */
-enum PayoutStatusReasonCode: string
+enum PayoutStatusReasonCode: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Requested = 'requested';
     case Initiated = 'initiated';

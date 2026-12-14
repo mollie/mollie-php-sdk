@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** Sets the language for customer-facing content and communications. */
-enum LocaleResponse: string
+enum LocaleResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case CaES = 'ca_ES';
     case CsCZ = 'cs_CZ';

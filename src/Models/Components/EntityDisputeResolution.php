@@ -31,11 +31,11 @@ class EntityDisputeResolution
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\EntityDisputeResolutionType $type
+     * @var \Mollie\Api\Models\Components\EntityDisputeResolutionType|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityDisputeResolutionType')]
-    public EntityDisputeResolutionType $type;
+    public EntityDisputeResolutionType|string $type;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -47,12 +47,12 @@ class EntityDisputeResolution
 
     /**
      *
-     * @var ?\Mollie\Api\Models\Components\Outcome $outcome
+     * @var \Mollie\Api\Models\Components\Outcome|string|null $outcome
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('outcome')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Outcome|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?Outcome $outcome = null;
+    public Outcome|string|null $outcome = null;
 
     /**
      * Additional outcome details from the payment provider or card scheme.
@@ -66,13 +66,13 @@ class EntityDisputeResolution
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\EntityDisputeResolutionType  $type
+     * @param  \Mollie\Api\Models\Components\EntityDisputeResolutionType|string  $type
      * @param  string  $createdAt
-     * @param  ?\Mollie\Api\Models\Components\Outcome  $outcome
+     * @param  \Mollie\Api\Models\Components\Outcome|string|null  $outcome
      * @param  ?string  $outcomeDetails
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, EntityDisputeResolutionType $type, string $createdAt, ?Outcome $outcome = null, ?string $outcomeDetails = null)
+    public function __construct(string $resource, string $id, EntityDisputeResolutionType|string $type, string $createdAt, Outcome|string|null $outcome = null, ?string $outcomeDetails = null)
     {
         $this->resource = $resource;
         $this->id = $id;

@@ -15,17 +15,17 @@ class TransferSchemeResponse
     /**
      * The transfer scheme to be used for the transfer. The transfer scheme determines the processing time and method of the transfer.
      *
-     * @var \Mollie\Api\Models\Components\TransferSchemeTypeResponse $type
+     * @var \Mollie\Api\Models\Components\TransferSchemeTypeResponse|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\TransferSchemeTypeResponse')]
-    public TransferSchemeTypeResponse $type;
+    public TransferSchemeTypeResponse|string $type;
 
     /**
-     * @param  \Mollie\Api\Models\Components\TransferSchemeTypeResponse  $type
+     * @param  \Mollie\Api\Models\Components\TransferSchemeTypeResponse|string  $type
      * @phpstan-pure
      */
-    public function __construct(TransferSchemeTypeResponse $type)
+    public function __construct(TransferSchemeTypeResponse|string $type)
     {
         $this->type = $type;
     }

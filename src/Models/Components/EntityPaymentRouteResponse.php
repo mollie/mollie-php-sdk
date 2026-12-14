@@ -32,11 +32,11 @@ class EntityPaymentRouteResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.
@@ -89,7 +89,7 @@ class EntityPaymentRouteResponse
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  \Mollie\Api\Models\Components\Amount  $amount
      * @param  \Mollie\Api\Models\Components\EntityPaymentRouteResponseDestination  $destination
      * @param  string  $createdAt
@@ -97,7 +97,7 @@ class EntityPaymentRouteResponse
      * @param  ?string  $releaseDate
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, Amount $amount, EntityPaymentRouteResponseDestination $destination, string $createdAt, EntityPaymentRouteResponseLinks $links, ?string $releaseDate = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, Amount $amount, EntityPaymentRouteResponseDestination $destination, string $createdAt, EntityPaymentRouteResponseLinks $links, ?string $releaseDate = null)
     {
         $this->resource = $resource;
         $this->id = $id;

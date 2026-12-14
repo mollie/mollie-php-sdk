@@ -16,7 +16,7 @@ namespace Mollie\Api\Models\Components;
  *
  * Settlements created during weekends or on bank holidays will take place on the next business day.
  */
-enum EntityBalanceTransferFrequency: string
+enum EntityBalanceTransferFrequency: string implements \Mollie\Api\Utils\OpenEnum
 {
     case EveryDay = 'every-day';
     case Daily = 'daily';

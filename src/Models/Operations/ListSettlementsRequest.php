@@ -25,10 +25,10 @@ class ListSettlementsRequest
     /**
      * Provides the currencies to retrieve the settlements. It accepts multiple currencies in a comma-separated format.
      *
-     * @var ?\Mollie\Api\Models\Components\Currencies $currencies
+     * @var \Mollie\Api\Models\Components\Currencies|string|null $currencies
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=currencies')]
-    public ?Components\Currencies $currencies = null;
+    public Components\Currencies|string|null $currencies = null;
 
     /**
      * A unique key to ensure idempotent requests. This key should be a UUID v4 string.
@@ -90,7 +90,7 @@ class ListSettlementsRequest
 
     /**
      * @param  ?string  $balanceId
-     * @param  ?\Mollie\Api\Models\Components\Currencies  $currencies
+     * @param  \Mollie\Api\Models\Components\Currencies|string|null  $currencies
      * @param  ?string  $idempotencyKey
      * @param  ?string  $xClientSignature
      * @param  ?string  $xClientSignedAt
@@ -100,7 +100,7 @@ class ListSettlementsRequest
      * @param  ?string  $month
      * @phpstan-pure
      */
-    public function __construct(?string $balanceId = null, ?Components\Currencies $currencies = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?string $from = null, ?int $limit = null, ?string $year = null, ?string $month = null)
+    public function __construct(?string $balanceId = null, Components\Currencies|string|null $currencies = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?string $from = null, ?int $limit = null, ?string $year = null, ?string $month = null)
     {
         $this->balanceId = $balanceId;
         $this->currencies = $currencies;

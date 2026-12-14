@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The payment's status. Settlement payments always have a status of `paid`. */
-enum SettlementPaymentStatus: string
+enum SettlementPaymentStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Paid = 'paid';
 }

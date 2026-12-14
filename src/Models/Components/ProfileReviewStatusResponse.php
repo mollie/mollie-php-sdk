@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The status of the requested changes. */
-enum ProfileReviewStatusResponse: string
+enum ProfileReviewStatusResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Pending = 'pending';
     case Rejected = 'rejected';

@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The e-invoice submission status for the invoice, if it was configured to be an e-invoice. */
-enum SalesInvoiceEInvoiceStatus: string
+enum SalesInvoiceEInvoiceStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Issuing = 'issuing';
     case Issued = 'issued';

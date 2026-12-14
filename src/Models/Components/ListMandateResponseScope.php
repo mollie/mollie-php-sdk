@@ -14,7 +14,7 @@ namespace Mollie\Api\Models\Components;
  *
  * present and can contain one or both of the following values:
  */
-enum ListMandateResponseScope: string
+enum ListMandateResponseScope: string implements \Mollie\Api\Utils\OpenEnum
 {
     case CustomerPresent = 'customer-present';
     case CustomerNotPresent = 'customer-not-present';

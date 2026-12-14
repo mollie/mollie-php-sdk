@@ -14,7 +14,7 @@ namespace Mollie\Api\Models\Components;
  *
  * that require explicit selection.
  */
-enum EntityWebhookEventType: string
+enum EntityWebhookEventType: string implements \Mollie\Api\Utils\OpenEnum
 {
     case PaymentPaid = 'payment.paid';
     case PaymentAuthorized = 'payment.authorized';

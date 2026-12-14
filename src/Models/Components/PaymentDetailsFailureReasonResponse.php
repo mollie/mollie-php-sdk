@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** A failure code to help understand why the payment failed. */
-enum PaymentDetailsFailureReasonResponse: string
+enum PaymentDetailsFailureReasonResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case AuthenticationAbandoned = 'authentication_abandoned';
     case AuthenticationFailed = 'authentication_failed';

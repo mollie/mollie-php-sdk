@@ -15,11 +15,11 @@ class EntityBalanceTransferResponseStatusReason
     /**
      * A machine-readable code that indicates the reason for the transfer's status.
      *
-     * @var \Mollie\Api\Models\Components\BalanceTransferStatusReasonResponse $code
+     * @var \Mollie\Api\Models\Components\BalanceTransferStatusReasonResponse|string $code
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('code')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\BalanceTransferStatusReasonResponse')]
-    public BalanceTransferStatusReasonResponse $code;
+    public BalanceTransferStatusReasonResponse|string $code;
 
     /**
      * A description of the status reason, localized according to the transfer.
@@ -30,11 +30,11 @@ class EntityBalanceTransferResponseStatusReason
     public string $message;
 
     /**
-     * @param  \Mollie\Api\Models\Components\BalanceTransferStatusReasonResponse  $code
+     * @param  \Mollie\Api\Models\Components\BalanceTransferStatusReasonResponse|string  $code
      * @param  string  $message
      * @phpstan-pure
      */
-    public function __construct(BalanceTransferStatusReasonResponse $code, string $message)
+    public function __construct(BalanceTransferStatusReasonResponse|string $code, string $message)
     {
         $this->code = $code;
         $this->message = $message;

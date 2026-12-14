@@ -59,11 +59,11 @@ class EntityOrganization
     /**
      * The preferred locale of the merchant, as set in their Mollie dashboard.
      *
-     * @var ?\Mollie\Api\Models\Components\EntityOrganizationLocale $locale
+     * @var \Mollie\Api\Models\Components\EntityOrganizationLocale|string|null $locale
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('locale')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityOrganizationLocale|null')]
-    public ?EntityOrganizationLocale $locale;
+    public EntityOrganizationLocale|string|null $locale;
 
     /**
      *
@@ -103,12 +103,12 @@ class EntityOrganization
      *
      * The field is not present for merchants residing in other countries.
      *
-     * @var ?\Mollie\Api\Models\Components\OrganizationVatRegulation $vatRegulation
+     * @var \Mollie\Api\Models\Components\OrganizationVatRegulation|string|null $vatRegulation
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('vatRegulation')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\OrganizationVatRegulation|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?OrganizationVatRegulation $vatRegulation = null;
+    public OrganizationVatRegulation|string|null $vatRegulation = null;
 
     /**
      * @param  string  $resource
@@ -116,14 +116,14 @@ class EntityOrganization
      * @param  string  $name
      * @param  string  $email
      * @param  \Mollie\Api\Models\Components\EntityOrganizationLinks  $links
-     * @param  ?\Mollie\Api\Models\Components\EntityOrganizationLocale  $locale
+     * @param  \Mollie\Api\Models\Components\EntityOrganizationLocale|string|null  $locale
      * @param  ?\Mollie\Api\Models\Components\Address  $address
      * @param  ?string  $registrationNumber
      * @param  ?string  $vatNumber
-     * @param  ?\Mollie\Api\Models\Components\OrganizationVatRegulation  $vatRegulation
+     * @param  \Mollie\Api\Models\Components\OrganizationVatRegulation|string|null  $vatRegulation
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, string $name, string $email, EntityOrganizationLinks $links, ?EntityOrganizationLocale $locale = null, ?Address $address = null, ?string $registrationNumber = null, ?string $vatNumber = null, ?OrganizationVatRegulation $vatRegulation = null)
+    public function __construct(string $resource, string $id, string $name, string $email, EntityOrganizationLinks $links, EntityOrganizationLocale|string|null $locale = null, ?Address $address = null, ?string $registrationNumber = null, ?string $vatNumber = null, OrganizationVatRegulation|string|null $vatRegulation = null)
     {
         $this->resource = $resource;
         $this->id = $id;

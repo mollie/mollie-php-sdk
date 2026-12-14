@@ -15,7 +15,7 @@ namespace Mollie\Api\Models\Components;
  *
  * SEPA Direct Debit and PayPal mandates can be created directly.
  */
-enum MandateMethodResponse: string
+enum MandateMethodResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Creditcard = 'creditcard';
     case Directdebit = 'directdebit';

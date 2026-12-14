@@ -29,11 +29,11 @@ class EntityWebhookEvent
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\EntityWebhookEventType $type
+     * @var \Mollie\Api\Models\Components\EntityWebhookEventType|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityWebhookEventType')]
-    public EntityWebhookEventType $type;
+    public EntityWebhookEventType|string $type;
 
     /**
      * The entity token that triggered the event
@@ -73,14 +73,14 @@ class EntityWebhookEvent
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\EntityWebhookEventType  $type
+     * @param  \Mollie\Api\Models\Components\EntityWebhookEventType|string  $type
      * @param  string  $entityId
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\EntityWebhookEventLinks  $links
      * @param  ?\Mollie\Api\Models\Components\EntityWebhookEventEmbedded  $embedded
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, EntityWebhookEventType $type, string $entityId, string $createdAt, EntityWebhookEventLinks $links, ?EntityWebhookEventEmbedded $embedded = null)
+    public function __construct(string $resource, string $id, EntityWebhookEventType|string $type, string $entityId, string $createdAt, EntityWebhookEventLinks $links, ?EntityWebhookEventEmbedded $embedded = null)
     {
         $this->resource = $resource;
         $this->id = $id;

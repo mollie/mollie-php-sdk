@@ -14,11 +14,11 @@ class SalesInvoiceDiscountResponse
     /**
      * The type of discount.
      *
-     * @var \Mollie\Api\Models\Components\SalesInvoiceDiscountTypeResponse $type
+     * @var \Mollie\Api\Models\Components\SalesInvoiceDiscountTypeResponse|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SalesInvoiceDiscountTypeResponse')]
-    public SalesInvoiceDiscountTypeResponse $type;
+    public SalesInvoiceDiscountTypeResponse|string $type;
 
     /**
      * A string containing an exact monetary amount in the given currency, or the percentage.
@@ -29,11 +29,11 @@ class SalesInvoiceDiscountResponse
     public string $value;
 
     /**
-     * @param  \Mollie\Api\Models\Components\SalesInvoiceDiscountTypeResponse  $type
+     * @param  \Mollie\Api\Models\Components\SalesInvoiceDiscountTypeResponse|string  $type
      * @param  string  $value
      * @phpstan-pure
      */
-    public function __construct(SalesInvoiceDiscountTypeResponse $type, string $value)
+    public function __construct(SalesInvoiceDiscountTypeResponse|string $type, string $value)
     {
         $this->type = $type;
         $this->value = $value;

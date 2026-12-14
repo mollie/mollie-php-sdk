@@ -15,7 +15,7 @@ namespace Mollie\Api\Models\Components;
  *
  * The `tip` payment line type is not available when creating a payment.
  */
-enum PaymentLineTypeResponse: string
+enum PaymentLineTypeResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Physical = 'physical';
     case Digital = 'digital';

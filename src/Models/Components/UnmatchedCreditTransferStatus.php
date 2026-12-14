@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum UnmatchedCreditTransferStatus: string
+enum UnmatchedCreditTransferStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Received = 'received';
     case Matched = 'matched';

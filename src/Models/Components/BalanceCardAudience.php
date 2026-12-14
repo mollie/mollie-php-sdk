@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum BalanceCardAudience: string
+enum BalanceCardAudience: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Corporate = 'corporate';
     case Other = 'other';

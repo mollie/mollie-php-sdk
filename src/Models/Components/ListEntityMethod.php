@@ -63,11 +63,11 @@ class ListEntityMethod
      *
      * method selection screen will be skipped.
      *
-     * @var ?\Mollie\Api\Models\Components\ListEntityMethodId $id
+     * @var \Mollie\Api\Models\Components\ListEntityMethodId|string|null $id
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('id')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ListEntityMethodId|null')]
-    public ?ListEntityMethodId $id;
+    public ListEntityMethodId|string|null $id;
 
     /**
      * The maximum payment amount allowed when using this payment method. If there is no method-specific maximum, `null`
@@ -83,11 +83,11 @@ class ListEntityMethod
     /**
      * The payment method's activation status for this profile.
      *
-     * @var ?\Mollie\Api\Models\Components\MethodStatus $status
+     * @var \Mollie\Api\Models\Components\MethodStatus|string|null $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\MethodStatus|null')]
-    public ?MethodStatus $status;
+    public MethodStatus|string|null $status;
 
     /**
      * **Optional include.** Array of objects for each 'issuer' that is available for this payment method. Only relevant
@@ -107,13 +107,13 @@ class ListEntityMethod
      * @param  \Mollie\Api\Models\Components\ListEntityMethodMinimumAmount  $minimumAmount
      * @param  \Mollie\Api\Models\Components\ListEntityMethodImage  $image
      * @param  \Mollie\Api\Models\Components\ListEntityMethodLinks  $links
-     * @param  ?\Mollie\Api\Models\Components\ListEntityMethodId  $id
+     * @param  \Mollie\Api\Models\Components\ListEntityMethodId|string|null  $id
      * @param  ?\Mollie\Api\Models\Components\ListEntityMethodMaximumAmount  $maximumAmount
-     * @param  ?\Mollie\Api\Models\Components\MethodStatus  $status
+     * @param  \Mollie\Api\Models\Components\MethodStatus|string|null  $status
      * @param  ?array<\Mollie\Api\Models\Components\ListEntityMethodIssuer>  $issuers
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $description, ListEntityMethodMinimumAmount $minimumAmount, ListEntityMethodImage $image, ListEntityMethodLinks $links, ?ListEntityMethodId $id = null, ?ListEntityMethodMaximumAmount $maximumAmount = null, ?MethodStatus $status = null, ?array $issuers = null)
+    public function __construct(string $resource, string $description, ListEntityMethodMinimumAmount $minimumAmount, ListEntityMethodImage $image, ListEntityMethodLinks $links, ListEntityMethodId|string|null $id = null, ?ListEntityMethodMaximumAmount $maximumAmount = null, MethodStatus|string|null $status = null, ?array $issuers = null)
     {
         $this->resource = $resource;
         $this->description = $description;

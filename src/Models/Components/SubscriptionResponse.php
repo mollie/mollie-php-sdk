@@ -32,19 +32,19 @@ class SubscriptionResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\SubscriptionResponseStatus $status
+     * @var \Mollie\Api\Models\Components\SubscriptionResponseStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SubscriptionResponseStatus')]
-    public SubscriptionResponseStatus $status;
+    public SubscriptionResponseStatus|string $status;
 
     /**
      * In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.
@@ -136,11 +136,11 @@ class SubscriptionResponse
     /**
      * The payment method used for this subscription. If omitted, any of the customer's valid mandates may be used.
      *
-     * @var ?\Mollie\Api\Models\Components\SubscriptionMethodResponse $method
+     * @var \Mollie\Api\Models\Components\SubscriptionMethodResponse|string|null $method
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('method')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SubscriptionMethodResponse|null')]
-    public ?SubscriptionMethodResponse $method;
+    public SubscriptionMethodResponse|string|null $method;
 
     /**
      * With Mollie Connect you can charge fees on payments that your app is processing on behalf of other Mollie
@@ -215,8 +215,8 @@ class SubscriptionResponse
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
-     * @param  \Mollie\Api\Models\Components\SubscriptionResponseStatus  $status
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
+     * @param  \Mollie\Api\Models\Components\SubscriptionResponseStatus|string  $status
      * @param  \Mollie\Api\Models\Components\Amount  $amount
      * @param  string  $interval
      * @param  string  $startDate
@@ -226,7 +226,7 @@ class SubscriptionResponse
      * @param  \Mollie\Api\Models\Components\SubscriptionResponseLinks  $links
      * @param  ?int  $times
      * @param  ?int  $timesRemaining
-     * @param  ?\Mollie\Api\Models\Components\SubscriptionMethodResponse  $method
+     * @param  \Mollie\Api\Models\Components\SubscriptionMethodResponse|string|null  $method
      * @param  ?\Mollie\Api\Models\Components\SubscriptionResponseApplicationFee  $applicationFee
      * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @param  ?string  $webhookUrl
@@ -235,7 +235,7 @@ class SubscriptionResponse
      * @param  ?string  $canceledAt
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, SubscriptionResponseStatus $status, Amount $amount, string $interval, string $startDate, string $description, string $customerId, string $createdAt, SubscriptionResponseLinks $links, ?int $times = null, ?int $timesRemaining = null, ?SubscriptionMethodResponse $method = null, ?SubscriptionResponseApplicationFee $applicationFee = null, string|float|array|\stdClass|null $metadata = null, ?string $webhookUrl = null, ?string $mandateId = null, ?string $nextPaymentDate = null, ?string $canceledAt = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, SubscriptionResponseStatus|string $status, Amount $amount, string $interval, string $startDate, string $description, string $customerId, string $createdAt, SubscriptionResponseLinks $links, ?int $times = null, ?int $timesRemaining = null, SubscriptionMethodResponse|string|null $method = null, ?SubscriptionResponseApplicationFee $applicationFee = null, string|float|array|\stdClass|null $metadata = null, ?string $webhookUrl = null, ?string $mandateId = null, ?string $nextPaymentDate = null, ?string $canceledAt = null)
     {
         $this->resource = $resource;
         $this->id = $id;

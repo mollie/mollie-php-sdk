@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The status of the payout. */
-enum PayoutStatus: string
+enum PayoutStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Requested = 'requested';
     case Initiated = 'initiated';

@@ -20,18 +20,18 @@ class ProfileResponseReview
     /**
      * The status of the requested changes.
      *
-     * @var ?\Mollie\Api\Models\Components\ProfileReviewStatusResponse $status
+     * @var \Mollie\Api\Models\Components\ProfileReviewStatusResponse|string|null $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ProfileReviewStatusResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?ProfileReviewStatusResponse $status = null;
+    public ProfileReviewStatusResponse|string|null $status = null;
 
     /**
-     * @param  ?\Mollie\Api\Models\Components\ProfileReviewStatusResponse  $status
+     * @param  \Mollie\Api\Models\Components\ProfileReviewStatusResponse|string|null  $status
      * @phpstan-pure
      */
-    public function __construct(?ProfileReviewStatusResponse $status = null)
+    public function __construct(ProfileReviewStatusResponse|string|null $status = null)
     {
         $this->status = $status;
     }

@@ -31,11 +31,11 @@ class EntityOnboardingStatus
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\EntityOnboardingStatusStatus $status
+     * @var \Mollie\Api\Models\Components\EntityOnboardingStatusStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityOnboardingStatusStatus')]
-    public EntityOnboardingStatusStatus $status;
+    public EntityOnboardingStatusStatus|string $status;
 
     /**
      * Whether the organization can receive payments.
@@ -73,14 +73,14 @@ class EntityOnboardingStatus
     /**
      * @param  string  $resource
      * @param  string  $name
-     * @param  \Mollie\Api\Models\Components\EntityOnboardingStatusStatus  $status
+     * @param  \Mollie\Api\Models\Components\EntityOnboardingStatusStatus|string  $status
      * @param  bool  $canReceivePayments
      * @param  bool  $canReceiveSettlements
      * @param  string  $signedUpAt
      * @param  \Mollie\Api\Models\Components\EntityOnboardingStatusLinks  $links
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $name, EntityOnboardingStatusStatus $status, bool $canReceivePayments, bool $canReceiveSettlements, string $signedUpAt, EntityOnboardingStatusLinks $links)
+    public function __construct(string $resource, string $name, EntityOnboardingStatusStatus|string $status, bool $canReceivePayments, bool $canReceiveSettlements, string $signedUpAt, EntityOnboardingStatusLinks $links)
     {
         $this->resource = $resource;
         $this->name = $name;

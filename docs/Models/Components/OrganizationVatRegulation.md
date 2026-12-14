@@ -8,6 +8,8 @@ The field is not present for merchants residing in other countries.
 
 ## Values
 
+Known values use native enum cases. An unrecognized value is returned as a `string` and can be passed back to the SDK.
+
 | Name      | Value     |
 | --------- | --------- |
 | `Dutch`   | dutch     |

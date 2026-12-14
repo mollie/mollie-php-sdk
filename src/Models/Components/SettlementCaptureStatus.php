@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The capture's status. Settlement captures always have a status of `succeeded`. */
-enum SettlementCaptureStatus: string
+enum SettlementCaptureStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Succeeded = 'succeeded';
 }

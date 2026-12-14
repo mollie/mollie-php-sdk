@@ -21,11 +21,11 @@ class StatusReason
 {
     /**
      *
-     * @var \Mollie\Api\Models\Components\StatusReasonCardSchemeResponse|\Mollie\Api\Models\Components\StatusReasonMerchantResponse|\Mollie\Api\Models\Components\StatusReasonTerminalResponse|\Mollie\Api\Models\Components\StatusReasonVoucherResponse $code
+     * @var \Mollie\Api\Models\Components\StatusReasonCardSchemeResponse|string|\Mollie\Api\Models\Components\StatusReasonMerchantResponse|\Mollie\Api\Models\Components\StatusReasonTerminalResponse|\Mollie\Api\Models\Components\StatusReasonVoucherResponse $code
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('code')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\StatusReasonCardSchemeResponse|\Mollie\Api\Models\Components\StatusReasonMerchantResponse|\Mollie\Api\Models\Components\StatusReasonTerminalResponse|\Mollie\Api\Models\Components\StatusReasonVoucherResponse')]
-    public StatusReasonCardSchemeResponse|StatusReasonMerchantResponse|StatusReasonTerminalResponse|StatusReasonVoucherResponse $code;
+    public StatusReasonCardSchemeResponse|string|StatusReasonMerchantResponse|StatusReasonTerminalResponse|StatusReasonVoucherResponse $code;
 
     /**
      * A description of the status reason, localized according to the payment `locale`.
@@ -36,11 +36,11 @@ class StatusReason
     public string $message;
 
     /**
-     * @param  \Mollie\Api\Models\Components\StatusReasonCardSchemeResponse|\Mollie\Api\Models\Components\StatusReasonMerchantResponse|\Mollie\Api\Models\Components\StatusReasonTerminalResponse|\Mollie\Api\Models\Components\StatusReasonVoucherResponse  $code
+     * @param  \Mollie\Api\Models\Components\StatusReasonCardSchemeResponse|string|\Mollie\Api\Models\Components\StatusReasonMerchantResponse|\Mollie\Api\Models\Components\StatusReasonTerminalResponse|\Mollie\Api\Models\Components\StatusReasonVoucherResponse  $code
      * @param  string  $message
      * @phpstan-pure
      */
-    public function __construct(StatusReasonCardSchemeResponse|StatusReasonMerchantResponse|StatusReasonTerminalResponse|StatusReasonVoucherResponse $code, string $message)
+    public function __construct(StatusReasonCardSchemeResponse|string|StatusReasonMerchantResponse|StatusReasonTerminalResponse|StatusReasonVoucherResponse $code, string $message)
     {
         $this->code = $code;
         $this->message = $message;

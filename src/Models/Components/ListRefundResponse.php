@@ -32,11 +32,11 @@ class ListRefundResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.
@@ -59,11 +59,11 @@ class ListRefundResponse
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\ListRefundResponseStatus $status
+     * @var \Mollie\Api\Models\Components\ListRefundResponseStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ListRefundResponseStatus')]
-    public ListRefundResponseStatus $status;
+    public ListRefundResponseStatus|string $status;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -140,10 +140,10 @@ class ListRefundResponse
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  \Mollie\Api\Models\Components\Amount  $amount
      * @param  string  $paymentId
-     * @param  \Mollie\Api\Models\Components\ListRefundResponseStatus  $status
+     * @param  \Mollie\Api\Models\Components\ListRefundResponseStatus|string  $status
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\ListRefundResponseLinks  $links
      * @param  ?string  $description
@@ -153,7 +153,7 @@ class ListRefundResponse
      * @param  ?array<\Mollie\Api\Models\Components\ListRefundResponseRoutingReversal>  $routingReversals
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, Amount $amount, string $paymentId, ListRefundResponseStatus $status, string $createdAt, ListRefundResponseLinks $links, ?string $description = null, string|float|array|\stdClass|null $metadata = null, ?ListRefundResponseExternalReference $externalReference = null, ?string $settlementId = null, ?array $routingReversals = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, Amount $amount, string $paymentId, ListRefundResponseStatus|string $status, string $createdAt, ListRefundResponseLinks $links, ?string $description = null, string|float|array|\stdClass|null $metadata = null, ?ListRefundResponseExternalReference $externalReference = null, ?string $settlementId = null, ?array $routingReversals = null)
     {
         $this->resource = $resource;
         $this->id = $id;

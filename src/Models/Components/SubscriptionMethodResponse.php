@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The payment method used for this subscription. If omitted, any of the customer's valid mandates may be used. */
-enum SubscriptionMethodResponse: string
+enum SubscriptionMethodResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Creditcard = 'creditcard';
     case Directdebit = 'directdebit';

@@ -29,11 +29,11 @@ class VerificationOfPayeeResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The bank account details of the creditor (recipient) for Verification of Payee.
@@ -62,13 +62,13 @@ class VerificationOfPayeeResponse
 
     /**
      * @param  string  $resource
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  \Mollie\Api\Models\Components\CreditorBankAccountResponse  $creditorBankAccount
      * @param  \Mollie\Api\Models\Components\VerificationOfPayeeResponseVerificationResult  $verificationResult
      * @param  string  $createdAt
      * @phpstan-pure
      */
-    public function __construct(string $resource, Mode $mode, CreditorBankAccountResponse $creditorBankAccount, VerificationOfPayeeResponseVerificationResult $verificationResult, string $createdAt)
+    public function __construct(string $resource, Mode|string $mode, CreditorBankAccountResponse $creditorBankAccount, VerificationOfPayeeResponseVerificationResult $verificationResult, string $createdAt)
     {
         $this->resource = $resource;
         $this->mode = $mode;

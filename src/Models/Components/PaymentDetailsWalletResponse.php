@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The wallet used when creating the payment. */
-enum PaymentDetailsWalletResponse: string
+enum PaymentDetailsWalletResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Applepay = 'applepay';
     case Googlepay = 'googlepay';

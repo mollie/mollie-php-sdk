@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** Whether this entity was created in live mode or in test mode. */
-enum Mode: string
+enum Mode: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Live = 'live';
     case Test = 'test';

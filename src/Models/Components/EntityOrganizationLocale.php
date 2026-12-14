@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The preferred locale of the merchant, as set in their Mollie dashboard. */
-enum EntityOrganizationLocale: string
+enum EntityOrganizationLocale: string implements \Mollie\Api\Utils\OpenEnum
 {
     case CaES = 'ca_ES';
     case CsCZ = 'cs_CZ';

@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** Customer details that should be collected during checkout. */
-enum SessionRequiredCustomerDetailsResponse: string
+enum SessionRequiredCustomerDetailsResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Email = 'email';
     case BillingAddress = 'billing-address';

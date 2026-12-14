@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum BalanceTransactionType: string
+enum BalanceTransactionType: string implements \Mollie\Api\Utils\OpenEnum
 {
     case ApiPaymentRollingReserveRelease = 'api-payment-rolling-reserve-release';
     case ApplicationFee = 'application-fee';

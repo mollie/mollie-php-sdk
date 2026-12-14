@@ -65,11 +65,11 @@ class ListEntityUnmatchedCreditTransfer
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\UnmatchedCreditTransferStatus $status
+     * @var \Mollie\Api\Models\Components\UnmatchedCreditTransferStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\UnmatchedCreditTransferStatus')]
-    public UnmatchedCreditTransferStatus $status;
+    public UnmatchedCreditTransferStatus|string $status;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -115,14 +115,14 @@ class ListEntityUnmatchedCreditTransfer
      * @param  \Mollie\Api\Models\Components\Amount  $amount
      * @param  \Mollie\Api\Models\Components\ListEntityUnmatchedCreditTransferSource  $source
      * @param  \Mollie\Api\Models\Components\ListEntityUnmatchedCreditTransferRemittanceInformation  $remittanceInformation
-     * @param  \Mollie\Api\Models\Components\UnmatchedCreditTransferStatus  $status
+     * @param  \Mollie\Api\Models\Components\UnmatchedCreditTransferStatus|string  $status
      * @param  string  $createdAt
      * @param  string  $expiresAt
      * @param  \Mollie\Api\Models\Components\ListEntityUnmatchedCreditTransferLinks  $links
      * @param  ?array<string>  $paymentIds
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, string $profileId, Amount $amount, ListEntityUnmatchedCreditTransferSource $source, ListEntityUnmatchedCreditTransferRemittanceInformation $remittanceInformation, UnmatchedCreditTransferStatus $status, string $createdAt, string $expiresAt, ListEntityUnmatchedCreditTransferLinks $links, ?array $paymentIds = null)
+    public function __construct(string $resource, string $id, string $profileId, Amount $amount, ListEntityUnmatchedCreditTransferSource $source, ListEntityUnmatchedCreditTransferRemittanceInformation $remittanceInformation, UnmatchedCreditTransferStatus|string $status, string $createdAt, string $expiresAt, ListEntityUnmatchedCreditTransferLinks $links, ?array $paymentIds = null)
     {
         $this->resource = $resource;
         $this->id = $id;

@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** A machine-readable code that indicates the reason for the transfer's status. */
-enum BalanceTransferStatusReasonResponse: string
+enum BalanceTransferStatusReasonResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case RequestCreated = 'request_created';
     case Success = 'success';

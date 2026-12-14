@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The status of the balance. */
-enum ListEntityBalanceStatus: string
+enum ListEntityBalanceStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Active = 'active';
     case Inactive = 'inactive';

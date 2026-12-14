@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The capture's status. */
-enum ListCaptureResponseStatus: string
+enum ListCaptureResponseStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Pending = 'pending';
     case Succeeded = 'succeeded';

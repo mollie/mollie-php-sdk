@@ -19,7 +19,7 @@ namespace Mollie\Api\Models\Components;
  * but will only show the methods specified in the array. For example, you can use this functionality to only show
  * payment methods from a specific country to your customer `['bancontact', 'belfius']`.
  */
-enum MethodId: string
+enum MethodId: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Alma = 'alma';
     case Applepay = 'applepay';

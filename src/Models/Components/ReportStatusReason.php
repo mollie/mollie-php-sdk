@@ -15,11 +15,11 @@ class ReportStatusReason
     /**
      * A machine-readable code for the failure reason.
      *
-     * @var \Mollie\Api\Models\Components\ReportStatusReasonCode $code
+     * @var \Mollie\Api\Models\Components\ReportStatusReasonCode|string $code
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('code')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ReportStatusReasonCode')]
-    public ReportStatusReasonCode $code;
+    public ReportStatusReasonCode|string $code;
 
     /**
      * A human-readable explanation of why the report failed.
@@ -30,11 +30,11 @@ class ReportStatusReason
     public string $message;
 
     /**
-     * @param  \Mollie\Api\Models\Components\ReportStatusReasonCode  $code
+     * @param  \Mollie\Api\Models\Components\ReportStatusReasonCode|string  $code
      * @param  string  $message
      * @phpstan-pure
      */
-    public function __construct(ReportStatusReasonCode $code, string $message)
+    public function __construct(ReportStatusReasonCode|string $code, string $message)
     {
         $this->code = $code;
         $this->message = $message;

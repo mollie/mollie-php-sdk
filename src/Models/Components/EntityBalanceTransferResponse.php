@@ -67,11 +67,11 @@ class EntityBalanceTransferResponse
     /**
      * The status of the transfer.
      *
-     * @var \Mollie\Api\Models\Components\BalanceTransferStatus $status
+     * @var \Mollie\Api\Models\Components\BalanceTransferStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\BalanceTransferStatus')]
-    public BalanceTransferStatus $status;
+    public BalanceTransferStatus|string $status;
 
     /**
      * The reason for the current status of the transfer, if applicable.
@@ -93,21 +93,21 @@ class EntityBalanceTransferResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The type of the transfer. Different fees may apply to different types of transfers.
      *
-     * @var ?\Mollie\Api\Models\Components\BalanceTransferCategoryResponse $category
+     * @var \Mollie\Api\Models\Components\BalanceTransferCategoryResponse|string|null $category
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('category')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\BalanceTransferCategoryResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?BalanceTransferCategoryResponse $category = null;
+    public BalanceTransferCategoryResponse|string|null $category = null;
 
     /**
      * A JSON object that you can attach to a balance transfer.
@@ -139,16 +139,16 @@ class EntityBalanceTransferResponse
      * @param  \Mollie\Api\Models\Components\EntityBalanceTransferPartyResponse  $source
      * @param  \Mollie\Api\Models\Components\EntityBalanceTransferPartyResponse  $destination
      * @param  string  $description
-     * @param  \Mollie\Api\Models\Components\BalanceTransferStatus  $status
+     * @param  \Mollie\Api\Models\Components\BalanceTransferStatus|string  $status
      * @param  \Mollie\Api\Models\Components\EntityBalanceTransferResponseStatusReason  $statusReason
      * @param  string  $createdAt
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
-     * @param  ?\Mollie\Api\Models\Components\BalanceTransferCategoryResponse  $category
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
+     * @param  \Mollie\Api\Models\Components\BalanceTransferCategoryResponse|string|null  $category
      * @param  ?array<string, mixed>  $metadata
      * @param  ?string  $executedAt
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Amount $amount, EntityBalanceTransferPartyResponse $source, EntityBalanceTransferPartyResponse $destination, string $description, BalanceTransferStatus $status, EntityBalanceTransferResponseStatusReason $statusReason, string $createdAt, Mode $mode, ?BalanceTransferCategoryResponse $category = null, ?array $metadata = null, ?string $executedAt = null)
+    public function __construct(string $resource, string $id, Amount $amount, EntityBalanceTransferPartyResponse $source, EntityBalanceTransferPartyResponse $destination, string $description, BalanceTransferStatus|string $status, EntityBalanceTransferResponseStatusReason $statusReason, string $createdAt, Mode|string $mode, BalanceTransferCategoryResponse|string|null $category = null, ?array $metadata = null, ?string $executedAt = null)
     {
         $this->resource = $resource;
         $this->id = $id;

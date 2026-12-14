@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum MethodResponse: string
+enum MethodResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Alma = 'alma';
     case Applepay = 'applepay';

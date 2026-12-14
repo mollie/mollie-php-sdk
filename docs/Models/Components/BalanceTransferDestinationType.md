@@ -7,6 +7,8 @@ The default destination of automatic scheduled transfers. Currently only `bank-a
 
 ## Values
 
+Known values use native enum cases. An unrecognized value is returned as a `string` and can be passed back to the SDK.
+
 | Name          | Value         |
 | ------------- | ------------- |
 | `BankAccount` | bank-account  |

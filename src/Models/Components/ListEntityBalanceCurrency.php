@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The balance's ISO 4217 currency code. */
-enum ListEntityBalanceCurrency: string
+enum ListEntityBalanceCurrency: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Eur = 'EUR';
     case Gbp = 'GBP';

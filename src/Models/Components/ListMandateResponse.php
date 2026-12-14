@@ -30,11 +30,11 @@ class ListMandateResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * Payment method of the mandate.
@@ -42,11 +42,11 @@ class ListMandateResponse
      *
      * SEPA Direct Debit and PayPal mandates can be created directly.
      *
-     * @var \Mollie\Api\Models\Components\MandateMethodResponse $method
+     * @var \Mollie\Api\Models\Components\MandateMethodResponse|string $method
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('method')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\MandateMethodResponse')]
-    public MandateMethodResponse $method;
+    public MandateMethodResponse|string $method;
 
     /**
      *
@@ -58,11 +58,11 @@ class ListMandateResponse
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\ListMandateResponseStatus $status
+     * @var \Mollie\Api\Models\Components\ListMandateResponseStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ListMandateResponseStatus')]
-    public ListMandateResponseStatus $status;
+    public ListMandateResponseStatus|string $status;
 
     /**
      * The identifier referring to the [customer](get-customer) this mandate was linked to.
@@ -112,7 +112,7 @@ class ListMandateResponse
      *
      * present and can contain one or both of the following values:
      *
-     * @var ?array<\Mollie\Api\Models\Components\ListMandateResponseScope> $scopes
+     * @var ?array<\Mollie\Api\Models\Components\ListMandateResponseScope|string> $scopes
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('scopes')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Mollie\Api\Models\Components\ListMandateResponseScope>|null')]
@@ -122,19 +122,19 @@ class ListMandateResponse
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
-     * @param  \Mollie\Api\Models\Components\MandateMethodResponse  $method
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
+     * @param  \Mollie\Api\Models\Components\MandateMethodResponse|string  $method
      * @param  \Mollie\Api\Models\Components\ListMandateResponseDetails  $details
-     * @param  \Mollie\Api\Models\Components\ListMandateResponseStatus  $status
+     * @param  \Mollie\Api\Models\Components\ListMandateResponseStatus|string  $status
      * @param  string  $customerId
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\ListMandateResponseLinks  $links
      * @param  ?string  $signatureDate
      * @param  ?string  $mandateReference
-     * @param  ?array<\Mollie\Api\Models\Components\ListMandateResponseScope>  $scopes
+     * @param  ?array<\Mollie\Api\Models\Components\ListMandateResponseScope|string>  $scopes
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, MandateMethodResponse $method, ListMandateResponseDetails $details, ListMandateResponseStatus $status, string $customerId, string $createdAt, ListMandateResponseLinks $links, ?string $signatureDate = null, ?string $mandateReference = null, ?array $scopes = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, MandateMethodResponse|string $method, ListMandateResponseDetails $details, ListMandateResponseStatus|string $status, string $customerId, string $createdAt, ListMandateResponseLinks $links, ?string $signatureDate = null, ?string $mandateReference = null, ?array $scopes = null)
     {
         $this->resource = $resource;
         $this->id = $id;

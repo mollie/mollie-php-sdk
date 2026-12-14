@@ -51,10 +51,10 @@ class GetBalanceReportRequest
      * With the `transaction-categories` format, transactions are grouped by
      * transaction type, then by status, and then again by other sub-groupings where available.
      *
-     * @var ?\Mollie\Api\Models\Components\BalanceReportGrouping $grouping
+     * @var \Mollie\Api\Models\Components\BalanceReportGrouping|string|null $grouping
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=grouping')]
-    public ?Components\BalanceReportGrouping $grouping = null;
+    public Components\BalanceReportGrouping|string|null $grouping = null;
 
     /**
      * You can enable test mode by setting the `testmode` query parameter to `true`.
@@ -95,14 +95,14 @@ class GetBalanceReportRequest
      * @param  string  $balanceId
      * @param  string  $from
      * @param  string  $until
-     * @param  ?\Mollie\Api\Models\Components\BalanceReportGrouping  $grouping
+     * @param  \Mollie\Api\Models\Components\BalanceReportGrouping|string|null  $grouping
      * @param  ?bool  $testmode
      * @param  ?string  $idempotencyKey
      * @param  ?string  $xClientSignature
      * @param  ?string  $xClientSignedAt
      * @phpstan-pure
      */
-    public function __construct(string $balanceId, string $from, string $until, ?Components\BalanceReportGrouping $grouping = null, ?bool $testmode = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null)
+    public function __construct(string $balanceId, string $from, string $until, Components\BalanceReportGrouping|string|null $grouping = null, ?bool $testmode = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null)
     {
         $this->balanceId = $balanceId;
         $this->from = $from;

@@ -31,11 +31,11 @@ class EntitySettlement
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\EntitySettlementStatus $status
+     * @var \Mollie\Api\Models\Components\EntitySettlementStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntitySettlementStatus')]
-    public EntitySettlementStatus $status;
+    public EntitySettlementStatus|string $status;
 
     /**
      *
@@ -125,7 +125,7 @@ class EntitySettlement
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\EntitySettlementStatus  $status
+     * @param  \Mollie\Api\Models\Components\EntitySettlementStatus|string  $status
      * @param  \Mollie\Api\Models\Components\EntitySettlementAmount  $amount
      * @param  string  $balanceId
      * @param  \Mollie\Api\Models\Components\SettlementLinks  $links
@@ -136,7 +136,7 @@ class EntitySettlement
      * @param  ?string  $invoiceId
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, EntitySettlementStatus $status, EntitySettlementAmount $amount, string $balanceId, SettlementLinks $links, ?string $createdAt = null, ?array $periods = null, ?string $reference = null, ?string $settledAt = null, ?string $invoiceId = null)
+    public function __construct(string $resource, string $id, EntitySettlementStatus|string $status, EntitySettlementAmount $amount, string $balanceId, SettlementLinks $links, ?string $createdAt = null, ?array $periods = null, ?string $reference = null, ?string $settledAt = null, ?string $invoiceId = null)
     {
         $this->resource = $resource;
         $this->id = $id;

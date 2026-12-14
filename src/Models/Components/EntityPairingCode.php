@@ -32,11 +32,11 @@ class EntityPairingCode
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The human-readable pairing code to be entered on the terminal. This code is multi-use and will expire after the
@@ -58,11 +58,11 @@ class EntityPairingCode
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\EntityPairingCodeStatus $status
+     * @var \Mollie\Api\Models\Components\EntityPairingCodeStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityPairingCodeStatus')]
-    public EntityPairingCodeStatus $status;
+    public EntityPairingCodeStatus|string $status;
 
     /**
      * The date and time the pairing code expires, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format. Pairing
@@ -115,10 +115,10 @@ class EntityPairingCode
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  string  $code
      * @param  string  $profileId
-     * @param  \Mollie\Api\Models\Components\EntityPairingCodeStatus  $status
+     * @param  \Mollie\Api\Models\Components\EntityPairingCodeStatus|string  $status
      * @param  string  $expiresAt
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\EntityPairingCodeLinks  $links
@@ -126,7 +126,7 @@ class EntityPairingCode
      * @param  ?string  $revokedAt
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, string $code, string $profileId, EntityPairingCodeStatus $status, string $expiresAt, string $createdAt, EntityPairingCodeLinks $links, ?EntityPairingCodeDetails $details = null, ?string $revokedAt = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, string $code, string $profileId, EntityPairingCodeStatus|string $status, string $expiresAt, string $createdAt, EntityPairingCodeLinks $links, ?EntityPairingCodeDetails $details = null, ?string $revokedAt = null)
     {
         $this->resource = $resource;
         $this->id = $id;

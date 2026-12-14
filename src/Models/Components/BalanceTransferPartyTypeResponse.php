@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** Defines the type of the party. At the moment, only `organization` is supported. */
-enum BalanceTransferPartyTypeResponse: string
+enum BalanceTransferPartyTypeResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Organization = 'organization';
 }

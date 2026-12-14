@@ -28,19 +28,19 @@ class GetOpenSettlementResponseBody
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\OpenSettlementId $id
+     * @var \Mollie\Api\Models\Components\OpenSettlementId|string $id
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('id')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\OpenSettlementId')]
-    public Components\OpenSettlementId $id;
+    public Components\OpenSettlementId|string $id;
 
     /**
      *
-     * @var \Mollie\Api\Models\Operations\GetOpenSettlementStatus $status
+     * @var \Mollie\Api\Models\Operations\GetOpenSettlementStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Operations\GetOpenSettlementStatus')]
-    public GetOpenSettlementStatus $status;
+    public GetOpenSettlementStatus|string $status;
 
     /**
      *
@@ -133,8 +133,8 @@ class GetOpenSettlementResponseBody
 
     /**
      * @param  string  $resource
-     * @param  \Mollie\Api\Models\Components\OpenSettlementId  $id
-     * @param  \Mollie\Api\Models\Operations\GetOpenSettlementStatus  $status
+     * @param  \Mollie\Api\Models\Components\OpenSettlementId|string  $id
+     * @param  \Mollie\Api\Models\Operations\GetOpenSettlementStatus|string  $status
      * @param  \Mollie\Api\Models\Operations\GetOpenSettlementAmount  $amount
      * @param  string  $balanceId
      * @param  \Mollie\Api\Models\Components\SettlementConvenienceLinks  $links
@@ -145,7 +145,7 @@ class GetOpenSettlementResponseBody
      * @param  ?string  $invoiceId
      * @phpstan-pure
      */
-    public function __construct(string $resource, Components\OpenSettlementId $id, GetOpenSettlementStatus $status, GetOpenSettlementAmount $amount, string $balanceId, Components\SettlementConvenienceLinks $links, ?string $createdAt = null, ?array $periods = null, ?string $reference = null, ?string $settledAt = null, ?string $invoiceId = null)
+    public function __construct(string $resource, Components\OpenSettlementId|string $id, GetOpenSettlementStatus|string $status, GetOpenSettlementAmount $amount, string $balanceId, Components\SettlementConvenienceLinks $links, ?string $createdAt = null, ?array $periods = null, ?string $reference = null, ?string $settledAt = null, ?string $invoiceId = null)
     {
         $this->resource = $resource;
         $this->id = $id;

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum LineCategoriesResponse: string
+enum LineCategoriesResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Eco = 'eco';
     case Gift = 'gift';

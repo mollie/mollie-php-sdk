@@ -49,12 +49,12 @@ class UpdateCustomerRequestBody
     /**
      * Sets the language for customer-facing content and communications.
      *
-     * @var ?\Mollie\Api\Models\Components\LocaleResponse $locale
+     * @var \Mollie\Api\Models\Components\LocaleResponse|string|null $locale
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('locale')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\LocaleResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?Components\LocaleResponse $locale = null;
+    public Components\LocaleResponse|string|null $locale = null;
 
     /**
      * Provide any data you like, for example a string or a JSON object. We will save the data alongside the entity. Whenever
@@ -72,11 +72,11 @@ class UpdateCustomerRequestBody
      * @param  ?bool  $testmode
      * @param  ?string  $name
      * @param  ?string  $email
-     * @param  ?\Mollie\Api\Models\Components\LocaleResponse  $locale
+     * @param  \Mollie\Api\Models\Components\LocaleResponse|string|null  $locale
      * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @phpstan-pure
      */
-    public function __construct(?bool $testmode = null, ?string $name = null, ?string $email = null, ?Components\LocaleResponse $locale = null, string|float|array|\stdClass|null $metadata = null)
+    public function __construct(?bool $testmode = null, ?string $name = null, ?string $email = null, Components\LocaleResponse|string|null $locale = null, string|float|array|\stdClass|null $metadata = null)
     {
         $this->testmode = $testmode;
         $this->name = $name;

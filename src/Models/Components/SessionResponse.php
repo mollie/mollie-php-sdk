@@ -33,11 +33,11 @@ class SessionResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The client access token for the Checkout Session. Use the client access token to initialize Mollie Components.
@@ -49,11 +49,11 @@ class SessionResponse
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\SessionResponseStatus $status
+     * @var \Mollie\Api\Models\Components\SessionResponseStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SessionResponseStatus')]
-    public SessionResponseStatus $status;
+    public SessionResponseStatus|string $status;
 
     /**
      * In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.
@@ -135,13 +135,14 @@ class SessionResponse
      * > 🚧 Private beta
      *
      * >
-     * > This property is currently in private beta, and the final specification may still change.
+     * > This feature of Mollie Components is in private beta. If you are interested in early access you can
+     * > [reach out to us](mailto:mollie-components-beta@mollie.com).
      *
      * Declare which customer details should be collected during checkout. Mollie can collect these details for you
      * with the Express Component and returns them on the Checkout Session's and payment's `billingAddress` and
      * `shippingAddress`.
      *
-     * @var ?array<\Mollie\Api\Models\Components\SessionRequiredCustomerDetailsResponse> $requiredCustomerDetails
+     * @var ?array<\Mollie\Api\Models\Components\SessionRequiredCustomerDetailsResponse|string> $requiredCustomerDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('requiredCustomerDetails')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Mollie\Api\Models\Components\SessionRequiredCustomerDetailsResponse>|null')]
@@ -170,7 +171,8 @@ class SessionResponse
      * > 🚧 Private beta
      *
      * >
-     * > This property is currently in private beta, and the final specification may still change.
+     * > This feature of Mollie Components is in private beta. If you are interested in early access you can
+     * > [reach out to us](mailto:mollie-components-beta@mollie.com).
      *
      * Shipping information for the Checkout Session. Provide either `options` or `callbackUrl`, not both.
      *
@@ -194,12 +196,12 @@ class SessionResponse
 
     /**
      *
-     * @var ?\Mollie\Api\Models\Components\SessionSequenceTypeResponse $sequenceType
+     * @var \Mollie\Api\Models\Components\SessionSequenceTypeResponse|string|null $sequenceType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('sequenceType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SessionSequenceTypeResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?SessionSequenceTypeResponse $sequenceType = null;
+    public SessionSequenceTypeResponse|string|null $sequenceType = null;
 
     /**
      * Provide any data you like in a JSON object. We will save the data alongside the entity. Whenever
@@ -249,9 +251,9 @@ class SessionResponse
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  string  $clientAccessToken
-     * @param  \Mollie\Api\Models\Components\SessionResponseStatus  $status
+     * @param  \Mollie\Api\Models\Components\SessionResponseStatus|string  $status
      * @param  \Mollie\Api\Models\Components\Amount  $amount
      * @param  string  $description
      * @param  string  $redirectUrl
@@ -259,19 +261,19 @@ class SessionResponse
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\SessionResponseLinks  $links
      * @param  ?array<\Mollie\Api\Models\Components\SessionLineItemResponse>  $lines
-     * @param  ?array<\Mollie\Api\Models\Components\SessionRequiredCustomerDetailsResponse>  $requiredCustomerDetails
+     * @param  ?array<\Mollie\Api\Models\Components\SessionRequiredCustomerDetailsResponse|string>  $requiredCustomerDetails
      * @param  ?\Mollie\Api\Models\Components\PaymentAddress  $billingAddress
      * @param  ?\Mollie\Api\Models\Components\PaymentAddress  $shippingAddress
      * @param  \Mollie\Api\Models\Components\SessionResponseShipping1|\Mollie\Api\Models\Components\SessionResponseShipping2|null  $shipping
      * @param  ?string  $customerId
-     * @param  ?\Mollie\Api\Models\Components\SessionSequenceTypeResponse  $sequenceType
+     * @param  \Mollie\Api\Models\Components\SessionSequenceTypeResponse|string|null  $sequenceType
      * @param  ?array<string, mixed>  $metadata
      * @param  ?\Mollie\Api\Models\Components\SessionResponsePayment  $payment
      * @param  ?string  $expiredAt
      * @param  ?string  $completedAt
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, string $clientAccessToken, SessionResponseStatus $status, Amount $amount, string $description, string $redirectUrl, string $profileId, string $createdAt, SessionResponseLinks $links, ?array $lines = null, ?array $requiredCustomerDetails = null, ?PaymentAddress $billingAddress = null, ?PaymentAddress $shippingAddress = null, SessionResponseShipping1|SessionResponseShipping2|null $shipping = null, ?string $customerId = null, ?SessionSequenceTypeResponse $sequenceType = null, ?array $metadata = null, ?SessionResponsePayment $payment = null, ?string $expiredAt = null, ?string $completedAt = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, string $clientAccessToken, SessionResponseStatus|string $status, Amount $amount, string $description, string $redirectUrl, string $profileId, string $createdAt, SessionResponseLinks $links, ?array $lines = null, ?array $requiredCustomerDetails = null, ?PaymentAddress $billingAddress = null, ?PaymentAddress $shippingAddress = null, SessionResponseShipping1|SessionResponseShipping2|null $shipping = null, ?string $customerId = null, SessionSequenceTypeResponse|string|null $sequenceType = null, ?array $metadata = null, ?SessionResponsePayment $payment = null, ?string $expiredAt = null, ?string $completedAt = null)
     {
         $this->resource = $resource;
         $this->id = $id;

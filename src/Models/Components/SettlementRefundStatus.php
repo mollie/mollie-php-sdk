@@ -14,7 +14,7 @@ namespace Mollie\Api\Models\Components;
  *
  * could not be processed.
  */
-enum SettlementRefundStatus: string
+enum SettlementRefundStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Refunded = 'refunded';
     case Failed = 'failed';

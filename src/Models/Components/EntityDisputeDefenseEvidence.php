@@ -21,11 +21,11 @@ class EntityDisputeDefenseEvidence
     /**
      * The type of evidence attached to a dispute defense.
      *
-     * @var \Mollie\Api\Models\Components\EvidenceTypeResponse $type
+     * @var \Mollie\Api\Models\Components\EvidenceTypeResponse|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EvidenceTypeResponse')]
-    public EvidenceTypeResponse $type;
+    public EvidenceTypeResponse|string $type;
 
     /**
      * Description of the evidence.
@@ -38,11 +38,11 @@ class EntityDisputeDefenseEvidence
 
     /**
      * @param  string  $fileId
-     * @param  \Mollie\Api\Models\Components\EvidenceTypeResponse  $type
+     * @param  \Mollie\Api\Models\Components\EvidenceTypeResponse|string  $type
      * @param  ?string  $description
      * @phpstan-pure
      */
-    public function __construct(string $fileId, EvidenceTypeResponse $type, ?string $description = null)
+    public function __construct(string $fileId, EvidenceTypeResponse|string $type, ?string $description = null)
     {
         $this->fileId = $fileId;
         $this->type = $type;

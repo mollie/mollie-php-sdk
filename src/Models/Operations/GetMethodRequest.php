@@ -15,10 +15,10 @@ class GetMethodRequest
     /**
      * Provide the ID of the related payment method.
      *
-     * @var ?\Mollie\Api\Models\Components\MethodId $methodId
+     * @var \Mollie\Api\Models\Components\MethodId|string|null $methodId
      */
     #[SpeakeasyMetadata('pathParam:style=simple,explode=false,name=methodId')]
-    public ?Components\MethodId $methodId;
+    public Components\MethodId|string|null $methodId;
 
     /**
      * If provided, the `minimumAmount` and `maximumAmount` will be converted
@@ -113,7 +113,7 @@ class GetMethodRequest
     public ?string $include = null;
 
     /**
-     * @param  ?\Mollie\Api\Models\Components\MethodId  $methodId
+     * @param  \Mollie\Api\Models\Components\MethodId|string|null  $methodId
      * @param  ?string  $currency
      * @param  ?string  $profileId
      * @param  ?\Mollie\Api\Models\Components\SequenceType  $sequenceType
@@ -125,7 +125,7 @@ class GetMethodRequest
      * @param  ?string  $include
      * @phpstan-pure
      */
-    public function __construct(?Components\MethodId $methodId = null, ?string $currency = null, ?string $profileId = null, ?Components\SequenceType $sequenceType = null, ?bool $testmode = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?Components\Locale $locale = null, ?string $include = null)
+    public function __construct(Components\MethodId|string|null $methodId = null, ?string $currency = null, ?string $profileId = null, ?Components\SequenceType $sequenceType = null, ?bool $testmode = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?Components\Locale $locale = null, ?string $include = null)
     {
         $this->methodId = $methodId;
         $this->currency = $currency;

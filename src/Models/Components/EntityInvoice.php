@@ -38,11 +38,11 @@ class EntityInvoice
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\EntityInvoiceStatus $status
+     * @var \Mollie\Api\Models\Components\EntityInvoiceStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityInvoiceStatus')]
-    public EntityInvoiceStatus $status;
+    public EntityInvoiceStatus|string $status;
 
     /**
      *
@@ -124,7 +124,7 @@ class EntityInvoice
      * @param  string  $resource
      * @param  string  $id
      * @param  string  $reference
-     * @param  \Mollie\Api\Models\Components\EntityInvoiceStatus  $status
+     * @param  \Mollie\Api\Models\Components\EntityInvoiceStatus|string  $status
      * @param  \Mollie\Api\Models\Components\EntityInvoiceNetAmount  $netAmount
      * @param  \Mollie\Api\Models\Components\EntityInvoiceVatAmount  $vatAmount
      * @param  \Mollie\Api\Models\Components\EntityInvoiceGrossAmount  $grossAmount
@@ -136,7 +136,7 @@ class EntityInvoice
      * @param  ?string  $dueAt
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, string $reference, EntityInvoiceStatus $status, EntityInvoiceNetAmount $netAmount, EntityInvoiceVatAmount $vatAmount, EntityInvoiceGrossAmount $grossAmount, array $lines, string $issuedAt, EntityInvoiceLinks $links, ?string $vatNumber = null, ?string $paidAt = null, ?string $dueAt = null)
+    public function __construct(string $resource, string $id, string $reference, EntityInvoiceStatus|string $status, EntityInvoiceNetAmount $netAmount, EntityInvoiceVatAmount $vatAmount, EntityInvoiceGrossAmount $grossAmount, array $lines, string $issuedAt, EntityInvoiceLinks $links, ?string $vatNumber = null, ?string $paidAt = null, ?string $dueAt = null)
     {
         $this->resource = $resource;
         $this->id = $id;

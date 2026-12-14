@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The status of the transfer. */
-enum BalanceTransferStatus: string
+enum BalanceTransferStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Created = 'created';
     case Failed = 'failed';

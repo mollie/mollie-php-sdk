@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The type of destination. Currently only the destination type `organization` is supported. */
-enum RouteDestinationTypeResponse: string
+enum RouteDestinationTypeResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Organization = 'organization';
 }

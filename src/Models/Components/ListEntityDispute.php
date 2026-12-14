@@ -29,11 +29,11 @@ class ListEntityDispute
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -72,11 +72,11 @@ class ListEntityDispute
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\ListEntityDisputeStatus $status
+     * @var \Mollie\Api\Models\Components\ListEntityDisputeStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ListEntityDisputeStatus')]
-    public ListEntityDisputeStatus $status;
+    public ListEntityDisputeStatus|string $status;
 
     /**
      * In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.
@@ -108,18 +108,18 @@ class ListEntityDispute
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  string  $createdAt
      * @param  \DateTime  $updatedAt
      * @param  \DateTime  $responseDueBefore
      * @param  \Mollie\Api\Models\Components\ListEntityDisputeReason  $reason
-     * @param  \Mollie\Api\Models\Components\ListEntityDisputeStatus  $status
+     * @param  \Mollie\Api\Models\Components\ListEntityDisputeStatus|string  $status
      * @param  \Mollie\Api\Models\Components\Amount  $amount
      * @param  string  $paymentId
      * @param  \Mollie\Api\Models\Components\ListEntityDisputeLinks  $links
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, string $createdAt, \DateTime $updatedAt, \DateTime $responseDueBefore, ListEntityDisputeReason $reason, ListEntityDisputeStatus $status, Amount $amount, string $paymentId, ListEntityDisputeLinks $links)
+    public function __construct(string $resource, string $id, Mode|string $mode, string $createdAt, \DateTime $updatedAt, \DateTime $responseDueBefore, ListEntityDisputeReason $reason, ListEntityDisputeStatus|string $status, Amount $amount, string $paymentId, ListEntityDisputeLinks $links)
     {
         $this->resource = $resource;
         $this->id = $id;

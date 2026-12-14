@@ -5,6 +5,8 @@ The card's label. Available for card mandates, if the card label could be detect
 
 ## Values
 
+Known values use native enum cases. An unrecognized value is returned as a `string` and can be passed back to the SDK.
+
 | Name              | Value             |
 | ----------------- | ----------------- |
 | `AmericanExpress` | American Express  |

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum StatusReasonCardSchemeResponse: string
+enum StatusReasonCardSchemeResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case ApprovedOrCompletedSuccessfully = 'approved_or_completed_successfully';
     case ReferToCardIssuer = 'refer_to_card_issuer';

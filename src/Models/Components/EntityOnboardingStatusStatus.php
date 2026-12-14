@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The current status of the organization's onboarding process. */
-enum EntityOnboardingStatusStatus: string
+enum EntityOnboardingStatusStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case NeedsData = 'needs-data';
     case InReview = 'in-review';

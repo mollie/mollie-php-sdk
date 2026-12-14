@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The status of the pairing code. */
-enum EntityPairingCodeStatus: string
+enum EntityPairingCodeStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Active = 'active';
     case Expired = 'expired';

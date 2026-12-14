@@ -16,11 +16,11 @@ class SalesInvoiceRecipientResponse
      *
      * required on the `recipient` object.
      *
-     * @var \Mollie\Api\Models\Components\SalesInvoiceRecipientTypeResponse $type
+     * @var \Mollie\Api\Models\Components\SalesInvoiceRecipientTypeResponse|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SalesInvoiceRecipientTypeResponse')]
-    public SalesInvoiceRecipientTypeResponse $type;
+    public SalesInvoiceRecipientTypeResponse|string $type;
 
     /**
      * The email address of the recipient.
@@ -155,7 +155,7 @@ class SalesInvoiceRecipientResponse
     public ?string $region = null;
 
     /**
-     * @param  \Mollie\Api\Models\Components\SalesInvoiceRecipientTypeResponse  $type
+     * @param  \Mollie\Api\Models\Components\SalesInvoiceRecipientTypeResponse|string  $type
      * @param  string  $email
      * @param  string  $streetAndNumber
      * @param  string  $postalCode
@@ -172,7 +172,7 @@ class SalesInvoiceRecipientResponse
      * @param  ?string  $region
      * @phpstan-pure
      */
-    public function __construct(SalesInvoiceRecipientTypeResponse $type, string $email, string $streetAndNumber, string $postalCode, string $city, string $country, ?string $title = null, ?string $givenName = null, ?string $familyName = null, ?string $organizationName = null, ?string $organizationNumber = null, ?string $vatNumber = null, ?string $phone = null, ?string $streetAdditional = null, ?string $region = null)
+    public function __construct(SalesInvoiceRecipientTypeResponse|string $type, string $email, string $streetAndNumber, string $postalCode, string $city, string $country, ?string $title = null, ?string $givenName = null, ?string $familyName = null, ?string $organizationName = null, ?string $organizationNumber = null, ?string $vatNumber = null, ?string $phone = null, ?string $streetAdditional = null, ?string $region = null)
     {
         $this->type = $type;
         $this->email = $email;

@@ -63,11 +63,11 @@ class EntityMethodGet
      *
      * method selection screen will be skipped.
      *
-     * @var ?\Mollie\Api\Models\Components\EntityMethodGetId $id
+     * @var \Mollie\Api\Models\Components\EntityMethodGetId|string|null $id
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('id')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityMethodGetId|null')]
-    public ?EntityMethodGetId $id;
+    public EntityMethodGetId|string|null $id;
 
     /**
      * The maximum payment amount allowed when using this payment method. If there is no method-specific maximum, `null`
@@ -83,11 +83,11 @@ class EntityMethodGet
     /**
      * The payment method's activation status for this profile.
      *
-     * @var ?\Mollie\Api\Models\Components\MethodStatus $status
+     * @var \Mollie\Api\Models\Components\MethodStatus|string|null $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\MethodStatus|null')]
-    public ?MethodStatus $status;
+    public MethodStatus|string|null $status;
 
     /**
      * **Optional include.** Array of objects for each 'issuer' that is available for this payment method. Only relevant
@@ -107,13 +107,13 @@ class EntityMethodGet
      * @param  \Mollie\Api\Models\Components\EntityMethodGetMinimumAmount  $minimumAmount
      * @param  \Mollie\Api\Models\Components\EntityMethodGetImage  $image
      * @param  \Mollie\Api\Models\Components\EntityMethodGetLinks  $links
-     * @param  ?\Mollie\Api\Models\Components\EntityMethodGetId  $id
+     * @param  \Mollie\Api\Models\Components\EntityMethodGetId|string|null  $id
      * @param  ?\Mollie\Api\Models\Components\EntityMethodGetMaximumAmount  $maximumAmount
-     * @param  ?\Mollie\Api\Models\Components\MethodStatus  $status
+     * @param  \Mollie\Api\Models\Components\MethodStatus|string|null  $status
      * @param  ?array<\Mollie\Api\Models\Components\EntityMethodGetIssuer>  $issuers
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $description, EntityMethodGetMinimumAmount $minimumAmount, EntityMethodGetImage $image, EntityMethodGetLinks $links, ?EntityMethodGetId $id = null, ?EntityMethodGetMaximumAmount $maximumAmount = null, ?MethodStatus $status = null, ?array $issuers = null)
+    public function __construct(string $resource, string $description, EntityMethodGetMinimumAmount $minimumAmount, EntityMethodGetImage $image, EntityMethodGetLinks $links, EntityMethodGetId|string|null $id = null, ?EntityMethodGetMaximumAmount $maximumAmount = null, MethodStatus|string|null $status = null, ?array $issuers = null)
     {
         $this->resource = $resource;
         $this->description = $description;

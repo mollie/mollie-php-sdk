@@ -29,11 +29,11 @@ class ListEntityFile
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -69,19 +69,19 @@ class ListEntityFile
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\ListEntityFilePurpose $purpose
+     * @var \Mollie\Api\Models\Components\ListEntityFilePurpose|string $purpose
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('purpose')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ListEntityFilePurpose')]
-    public ListEntityFilePurpose $purpose;
+    public ListEntityFilePurpose|string $purpose;
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\ListEntityFileStatus $status
+     * @var \Mollie\Api\Models\Components\ListEntityFileStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ListEntityFileStatus')]
-    public ListEntityFileStatus $status;
+    public ListEntityFileStatus|string $status;
 
     /**
      * An object with several URL objects relevant to the file. Every URL object will contain an `href` and a
@@ -118,19 +118,19 @@ class ListEntityFile
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  string  $createdAt
      * @param  string  $expiresAt
      * @param  string  $filename
      * @param  int  $sizeInBytes
-     * @param  \Mollie\Api\Models\Components\ListEntityFilePurpose  $purpose
-     * @param  \Mollie\Api\Models\Components\ListEntityFileStatus  $status
+     * @param  \Mollie\Api\Models\Components\ListEntityFilePurpose|string  $purpose
+     * @param  \Mollie\Api\Models\Components\ListEntityFileStatus|string  $status
      * @param  \Mollie\Api\Models\Components\ListEntityFileLinks  $links
      * @param  ?string  $profileId
      * @param  ?string  $statusReason
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, string $createdAt, string $expiresAt, string $filename, int $sizeInBytes, ListEntityFilePurpose $purpose, ListEntityFileStatus $status, ListEntityFileLinks $links, ?string $profileId = null, ?string $statusReason = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, string $createdAt, string $expiresAt, string $filename, int $sizeInBytes, ListEntityFilePurpose|string $purpose, ListEntityFileStatus|string $status, ListEntityFileLinks $links, ?string $profileId = null, ?string $statusReason = null)
     {
         $this->resource = $resource;
         $this->id = $id;

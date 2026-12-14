@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum Currencies: string
+enum Currencies: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Eur = 'EUR';
     case Gbp = 'GBP';

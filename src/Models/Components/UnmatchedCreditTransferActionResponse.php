@@ -38,20 +38,20 @@ class UnmatchedCreditTransferActionResponse
     /**
      * The action performed on the unmatched credit transfer.
      *
-     * @var \Mollie\Api\Models\Components\Action $action
+     * @var \Mollie\Api\Models\Components\Action|string $action
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('action')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Action')]
-    public Action $action;
+    public Action|string $action;
 
     /**
      * The current status of the action.
      *
-     * @var \Mollie\Api\Models\Components\UnmatchedCreditTransferActionResponseStatus $status
+     * @var \Mollie\Api\Models\Components\UnmatchedCreditTransferActionResponseStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\UnmatchedCreditTransferActionResponseStatus')]
-    public UnmatchedCreditTransferActionResponseStatus $status;
+    public UnmatchedCreditTransferActionResponseStatus|string $status;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -84,14 +84,14 @@ class UnmatchedCreditTransferActionResponse
      * @param  string  $resource
      * @param  string  $id
      * @param  string  $unmatchedCreditTransferId
-     * @param  \Mollie\Api\Models\Components\Action  $action
-     * @param  \Mollie\Api\Models\Components\UnmatchedCreditTransferActionResponseStatus  $status
+     * @param  \Mollie\Api\Models\Components\Action|string  $action
+     * @param  \Mollie\Api\Models\Components\UnmatchedCreditTransferActionResponseStatus|string  $status
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\UnmatchedCreditTransferActionResponseLinks  $links
      * @param  ?\Mollie\Api\Models\Components\UnmatchedCreditTransferActionResponseDetails  $details
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, string $unmatchedCreditTransferId, Action $action, UnmatchedCreditTransferActionResponseStatus $status, string $createdAt, UnmatchedCreditTransferActionResponseLinks $links, ?UnmatchedCreditTransferActionResponseDetails $details = null)
+    public function __construct(string $resource, string $id, string $unmatchedCreditTransferId, Action|string $action, UnmatchedCreditTransferActionResponseStatus|string $status, string $createdAt, UnmatchedCreditTransferActionResponseLinks $links, ?UnmatchedCreditTransferActionResponseDetails $details = null)
     {
         $this->resource = $resource;
         $this->id = $id;

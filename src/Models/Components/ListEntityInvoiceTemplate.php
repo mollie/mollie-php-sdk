@@ -42,18 +42,18 @@ class ListEntityInvoiceTemplate
     /**
      * The locale used for invoices generated with this template.
      *
-     * @var \Mollie\Api\Models\Components\InvoiceTemplateLocaleResponse $locale
+     * @var \Mollie\Api\Models\Components\InvoiceTemplateLocaleResponse|string $locale
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('locale')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\InvoiceTemplateLocaleResponse')]
-    public InvoiceTemplateLocaleResponse $locale;
+    public InvoiceTemplateLocaleResponse|string $locale;
 
     /**
      * The delivery methods used to send invoices generated with this template. Both `email` and `e-invoice` can be
      *
      * requested together.
      *
-     * @var array<\Mollie\Api\Models\Components\InvoiceTemplateDeliveryMethodResponse> $deliveryMethods
+     * @var array<\Mollie\Api\Models\Components\InvoiceTemplateDeliveryMethodResponse|string> $deliveryMethods
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('deliveryMethods')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Mollie\Api\Models\Components\InvoiceTemplateDeliveryMethodResponse>')]
@@ -80,13 +80,13 @@ class ListEntityInvoiceTemplate
      * @param  string  $resource
      * @param  string  $id
      * @param  string  $name
-     * @param  \Mollie\Api\Models\Components\InvoiceTemplateLocaleResponse  $locale
-     * @param  array<\Mollie\Api\Models\Components\InvoiceTemplateDeliveryMethodResponse>  $deliveryMethods
+     * @param  \Mollie\Api\Models\Components\InvoiceTemplateLocaleResponse|string  $locale
+     * @param  array<\Mollie\Api\Models\Components\InvoiceTemplateDeliveryMethodResponse|string>  $deliveryMethods
      * @param  \Mollie\Api\Models\Components\ListEntityInvoiceTemplateLinks  $links
      * @param  ?string  $memo
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, string $name, InvoiceTemplateLocaleResponse $locale, array $deliveryMethods, ListEntityInvoiceTemplateLinks $links, ?string $memo = null)
+    public function __construct(string $resource, string $id, string $name, InvoiceTemplateLocaleResponse|string $locale, array $deliveryMethods, ListEntityInvoiceTemplateLinks $links, ?string $memo = null)
     {
         $this->resource = $resource;
         $this->id = $id;

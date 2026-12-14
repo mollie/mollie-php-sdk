@@ -32,11 +32,11 @@ class TransferResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The debtor (sender) of the transfer, including their name and account details.
@@ -87,20 +87,20 @@ class TransferResponse
     /**
      * Indicates whether the entry is a credit or debit from the perspective of the account holder.
      *
-     * @var \Mollie\Api\Models\Components\CreditDebitIndicator $creditDebitIndicator
+     * @var \Mollie\Api\Models\Components\CreditDebitIndicator|string $creditDebitIndicator
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('creditDebitIndicator')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\CreditDebitIndicator')]
-    public CreditDebitIndicator $creditDebitIndicator;
+    public CreditDebitIndicator|string $creditDebitIndicator;
 
     /**
      * The status of the transfer.
      *
-     * @var \Mollie\Api\Models\Components\TransferStatus $status
+     * @var \Mollie\Api\Models\Components\TransferStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\TransferStatus')]
-    public TransferStatus $status;
+    public TransferStatus|string $status;
 
     /**
      * A chronological list of status transitions the transfer has gone through.
@@ -165,14 +165,14 @@ class TransferResponse
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  \Mollie\Api\Models\Components\TransferResponseDebtor  $debtor
      * @param  \Mollie\Api\Models\Components\TransferParty  $creditor
      * @param  \Mollie\Api\Models\Components\Amount  $amount
      * @param  string  $businessAccountTransactionId
      * @param  \Mollie\Api\Models\Components\TransferSchemeResponse  $transferScheme
-     * @param  \Mollie\Api\Models\Components\CreditDebitIndicator  $creditDebitIndicator
-     * @param  \Mollie\Api\Models\Components\TransferStatus  $status
+     * @param  \Mollie\Api\Models\Components\CreditDebitIndicator|string  $creditDebitIndicator
+     * @param  \Mollie\Api\Models\Components\TransferStatus|string  $status
      * @param  array<\Mollie\Api\Models\Components\StatusHistoryEntryResponse>  $statusHistory
      * @param  string  $createdAt
      * @param  ?string  $description
@@ -180,7 +180,7 @@ class TransferResponse
      * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, TransferResponseDebtor $debtor, TransferParty $creditor, Amount $amount, string $businessAccountTransactionId, TransferSchemeResponse $transferScheme, CreditDebitIndicator $creditDebitIndicator, TransferStatus $status, array $statusHistory, string $createdAt, ?string $description = null, ?StatusReason2 $statusReason = null, string|float|array|\stdClass|null $metadata = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, TransferResponseDebtor $debtor, TransferParty $creditor, Amount $amount, string $businessAccountTransactionId, TransferSchemeResponse $transferScheme, CreditDebitIndicator|string $creditDebitIndicator, TransferStatus|string $status, array $statusHistory, string $createdAt, ?string $description = null, ?StatusReason2 $statusReason = null, string|float|array|\stdClass|null $metadata = null)
     {
         $this->resource = $resource;
         $this->id = $id;

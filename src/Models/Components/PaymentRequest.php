@@ -73,14 +73,6 @@ class PaymentRequest
     public ?SequenceType $sequenceType = null;
 
     /**
-     *
-     * @var ?string $customerId
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('customerId')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?string $customerId = null;
-
-    /**
      * The identifier referring to the [profile](get-profile) this entity belongs to.
      *
      *
@@ -497,6 +489,19 @@ class PaymentRequest
     public ?string $mandateId = null;
 
     /**
+     * The ID of the [customer](get-customer) the payment is being created for. This is used primarily for recurring
+     *
+     * payments, but can also be used on regular payments to enable single-click payments.
+     *
+     * If `sequenceType` is set to `recurring`, this field is required.
+     *
+     * @var ?string $customerId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('customerId')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $customerId = null;
+
+    /**
      * The date the bank transfer payment should expire, in `YYYY-MM-DD` format. The minimum date is tomorrow, and the
      *
      * maximum date is 100 days after tomorrow. Sending `null` has the same effect as omitting the field.
@@ -536,7 +541,6 @@ class PaymentRequest
      * @param  ?\Mollie\Api\Models\Components\PaymentRequestBillingAddress  $billingAddress
      * @param  ?\Mollie\Api\Models\Components\PaymentAddress  $shippingAddress
      * @param  ?\Mollie\Api\Models\Components\SequenceType  $sequenceType
-     * @param  ?string  $customerId
      * @param  ?string  $profileId
      * @param  ?bool  $storeCredentials
      * @param  ?string  $applePayPaymentToken
@@ -565,18 +569,18 @@ class PaymentRequest
      * @param  ?\Mollie\Api\Models\Components\PaymentRequestApplicationFee  $applicationFee
      * @param  ?array<\Mollie\Api\Models\Components\EntityPaymentRoute>  $routing
      * @param  ?string  $mandateId
+     * @param  ?string  $customerId
      * @param  ?string  $dueDate
      * @param  ?bool  $testmode
      * @phpstan-pure
      */
-    public function __construct(string $description, Amount $amount, ?PaymentRequestBillingAddress $billingAddress = null, ?PaymentAddress $shippingAddress = null, ?SequenceType $sequenceType = null, ?string $customerId = null, ?string $profileId = null, ?bool $storeCredentials = null, ?string $applePayPaymentToken = null, ?Company $company = null, ?string $cardToken = null, ?string $googlePayPaymentToken = null, ?string $voucherNumber = null, ?string $voucherPin = null, ?LocalDate $consumerDateOfBirth = null, ?array $extraMerchantData = null, ?string $sessionId = null, ?bool $digitalGoods = null, ?string $customerReference = null, ?string $terminalId = null, ?string $redirectUrl = null, ?string $cancelUrl = null, ?string $webhookUrl = null, ?array $lines = null, ?Locale $locale = null, MethodEnum|array|null $method = null, ?string $issuer = null, ?string $restrictPaymentMethodsToCountry = null, string|float|array|\stdClass|null $metadata = null, ?CaptureMode $captureMode = null, ?string $captureDelay = null, ?PaymentRequestApplicationFee $applicationFee = null, ?array $routing = null, ?string $mandateId = null, ?string $dueDate = null, ?bool $testmode = null)
+    public function __construct(string $description, Amount $amount, ?PaymentRequestBillingAddress $billingAddress = null, ?PaymentAddress $shippingAddress = null, ?SequenceType $sequenceType = null, ?string $profileId = null, ?bool $storeCredentials = null, ?string $applePayPaymentToken = null, ?Company $company = null, ?string $cardToken = null, ?string $googlePayPaymentToken = null, ?string $voucherNumber = null, ?string $voucherPin = null, ?LocalDate $consumerDateOfBirth = null, ?array $extraMerchantData = null, ?string $sessionId = null, ?bool $digitalGoods = null, ?string $customerReference = null, ?string $terminalId = null, ?string $redirectUrl = null, ?string $cancelUrl = null, ?string $webhookUrl = null, ?array $lines = null, ?Locale $locale = null, MethodEnum|array|null $method = null, ?string $issuer = null, ?string $restrictPaymentMethodsToCountry = null, string|float|array|\stdClass|null $metadata = null, ?CaptureMode $captureMode = null, ?string $captureDelay = null, ?PaymentRequestApplicationFee $applicationFee = null, ?array $routing = null, ?string $mandateId = null, ?string $customerId = null, ?string $dueDate = null, ?bool $testmode = null)
     {
         $this->description = $description;
         $this->amount = $amount;
         $this->billingAddress = $billingAddress;
         $this->shippingAddress = $shippingAddress;
         $this->sequenceType = $sequenceType;
-        $this->customerId = $customerId;
         $this->profileId = $profileId;
         $this->storeCredentials = $storeCredentials;
         $this->applePayPaymentToken = $applePayPaymentToken;
@@ -605,6 +609,7 @@ class PaymentRequest
         $this->applicationFee = $applicationFee;
         $this->routing = $routing;
         $this->mandateId = $mandateId;
+        $this->customerId = $customerId;
         $this->dueDate = $dueDate;
         $this->testmode = $testmode;
     }

@@ -16,7 +16,7 @@ namespace Mollie\Api\Models\Components;
  * We may introduce new transaction types as we expand the product. We recommend building your integration
  * to handle unexpected values gracefully, so nothing breaks when that happens. 
  */
-enum TransactionType: string
+enum TransactionType: string implements \Mollie\Api\Utils\OpenEnum
 {
     case CardPayment = 'card-payment';
     case BankTransfer = 'bank-transfer';

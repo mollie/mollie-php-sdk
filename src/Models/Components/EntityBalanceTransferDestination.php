@@ -22,12 +22,12 @@ class EntityBalanceTransferDestination
      *
      * * `bank-account` — Transfer the balance amount to an external bank account
      *
-     * @var ?\Mollie\Api\Models\Components\BalanceTransferDestinationType $type
+     * @var \Mollie\Api\Models\Components\BalanceTransferDestinationType|string|null $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\BalanceTransferDestinationType|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?BalanceTransferDestinationType $type = null;
+    public BalanceTransferDestinationType|string|null $type = null;
 
     /**
      * The configured bank account number of the beneficiary the balance amount is to be transferred to.
@@ -48,12 +48,12 @@ class EntityBalanceTransferDestination
     public ?string $beneficiaryName = null;
 
     /**
-     * @param  ?\Mollie\Api\Models\Components\BalanceTransferDestinationType  $type
+     * @param  \Mollie\Api\Models\Components\BalanceTransferDestinationType|string|null  $type
      * @param  ?string  $bankAccount
      * @param  ?string  $beneficiaryName
      * @phpstan-pure
      */
-    public function __construct(?BalanceTransferDestinationType $type = null, ?string $bankAccount = null, ?string $beneficiaryName = null)
+    public function __construct(BalanceTransferDestinationType|string|null $type = null, ?string $bankAccount = null, ?string $beneficiaryName = null)
     {
         $this->type = $type;
         $this->bankAccount = $bankAccount;

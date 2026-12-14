@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The transfer scheme to be used for the transfer. The transfer scheme determines the processing time and method of the transfer. */
-enum TransferSchemeTypeResponse: string
+enum TransferSchemeTypeResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case SepaCreditInst = 'sepa-credit-inst';
     case SepaCredit = 'sepa-credit';

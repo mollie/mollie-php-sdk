@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The subscription's current status. */
-enum WebhookStatus: string
+enum WebhookStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Enabled = 'enabled';
     case Blocked = 'blocked';

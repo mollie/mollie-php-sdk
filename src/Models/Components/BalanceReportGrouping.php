@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum BalanceReportGrouping: string
+enum BalanceReportGrouping: string implements \Mollie\Api\Utils\OpenEnum
 {
     case StatusBalances = 'status-balances';
     case TransactionCategories = 'transaction-categories';

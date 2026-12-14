@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** Indicates whether the entry is a credit or debit from the perspective of the account holder. */
-enum CreditDebitIndicator: string
+enum CreditDebitIndicator: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Credit = 'credit';
     case Debit = 'debit';

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum SequenceTypeResponse: string
+enum SequenceTypeResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Oneoff = 'oneoff';
     case First = 'first';

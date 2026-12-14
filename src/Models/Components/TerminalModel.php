@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The model of the terminal. For example for a PAX A920, this field's value will be `A920`. */
-enum TerminalModel: string
+enum TerminalModel: string implements \Mollie\Api\Utils\OpenEnum
 {
     case A35 = 'A35';
     case A77 = 'A77';

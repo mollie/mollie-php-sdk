@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The status of the transfer. */
-enum TransferStatus: string
+enum TransferStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Requested = 'requested';
     case Initiated = 'initiated';

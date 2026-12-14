@@ -48,11 +48,11 @@ class Voucher
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\VoucherStatus $status
+     * @var \Mollie\Api\Models\Components\VoucherStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\VoucherStatus')]
-    public VoucherStatus $status;
+    public VoucherStatus|string $status;
 
     /**
      * Information regarding the *contractor*. Only relevant for `voucher` issuers.
@@ -77,12 +77,12 @@ class Voucher
      * @param  string  $id
      * @param  string  $name
      * @param  \Mollie\Api\Models\Components\VoucherImage  $image
-     * @param  \Mollie\Api\Models\Components\VoucherStatus  $status
+     * @param  \Mollie\Api\Models\Components\VoucherStatus|string  $status
      * @param  \Mollie\Api\Models\Components\Contractor  $contractor
      * @param  \Mollie\Api\Models\Components\VoucherLinks  $links
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, string $name, VoucherImage $image, VoucherStatus $status, Contractor $contractor, VoucherLinks $links)
+    public function __construct(string $resource, string $id, string $name, VoucherImage $image, VoucherStatus|string $status, Contractor $contractor, VoucherLinks $links)
     {
         $this->resource = $resource;
         $this->id = $id;

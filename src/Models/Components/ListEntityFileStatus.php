@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The current status of the file. */
-enum ListEntityFileStatus: string
+enum ListEntityFileStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Pending = 'pending';
     case Accepted = 'accepted';

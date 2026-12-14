@@ -14,7 +14,7 @@ namespace Mollie\Api\Models\Components;
  *
  * If no due date is given, the status will be `requested`.
  */
-enum CapabilityRequirementStatus: string
+enum CapabilityRequirementStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case CurrentlyDue = 'currently-due';
     case PastDue = 'past-due';

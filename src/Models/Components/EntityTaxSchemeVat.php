@@ -23,19 +23,19 @@ class EntityTaxSchemeVat
     /**
      * The VAT situation applied to this group of billable variants. Defaults to `standard` when omitted.
      *
-     * @var ?\Mollie\Api\Models\Components\TaxSchemeVatTreatmentResponse $treatment
+     * @var \Mollie\Api\Models\Components\TaxSchemeVatTreatmentResponse|string|null $treatment
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('treatment')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\TaxSchemeVatTreatmentResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?TaxSchemeVatTreatmentResponse $treatment = null;
+    public TaxSchemeVatTreatmentResponse|string|null $treatment = null;
 
     /**
      * @param  string  $rate
-     * @param  ?\Mollie\Api\Models\Components\TaxSchemeVatTreatmentResponse  $treatment
+     * @param  \Mollie\Api\Models\Components\TaxSchemeVatTreatmentResponse|string|null  $treatment
      * @phpstan-pure
      */
-    public function __construct(string $rate, ?TaxSchemeVatTreatmentResponse $treatment = null)
+    public function __construct(string $rate, TaxSchemeVatTreatmentResponse|string|null $treatment = null)
     {
         $this->rate = $rate;
         $this->treatment = $treatment;

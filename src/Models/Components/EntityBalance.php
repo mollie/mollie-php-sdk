@@ -30,11 +30,11 @@ class EntityBalance
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -47,11 +47,11 @@ class EntityBalance
     /**
      * The balance's ISO 4217 currency code.
      *
-     * @var \Mollie\Api\Models\Components\EntityBalanceCurrency $currency
+     * @var \Mollie\Api\Models\Components\EntityBalanceCurrency|string $currency
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('currency')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityBalanceCurrency')]
-    public EntityBalanceCurrency $currency;
+    public EntityBalanceCurrency|string $currency;
 
     /**
      * The description or name of the balance. Can be used to denote the purpose of the balance.
@@ -63,11 +63,11 @@ class EntityBalance
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\EntityBalanceStatus $status
+     * @var \Mollie\Api\Models\Components\EntityBalanceStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityBalanceStatus')]
-    public EntityBalanceStatus $status;
+    public EntityBalanceStatus|string $status;
 
     /**
      *
@@ -96,12 +96,12 @@ class EntityBalance
 
     /**
      *
-     * @var ?\Mollie\Api\Models\Components\EntityBalanceTransferFrequency $transferFrequency
+     * @var \Mollie\Api\Models\Components\EntityBalanceTransferFrequency|string|null $transferFrequency
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('transferFrequency')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityBalanceTransferFrequency|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?EntityBalanceTransferFrequency $transferFrequency = null;
+    public EntityBalanceTransferFrequency|string|null $transferFrequency = null;
 
     /**
      *
@@ -136,21 +136,21 @@ class EntityBalance
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  string  $createdAt
-     * @param  \Mollie\Api\Models\Components\EntityBalanceCurrency  $currency
+     * @param  \Mollie\Api\Models\Components\EntityBalanceCurrency|string  $currency
      * @param  string  $description
-     * @param  \Mollie\Api\Models\Components\EntityBalanceStatus  $status
+     * @param  \Mollie\Api\Models\Components\EntityBalanceStatus|string  $status
      * @param  \Mollie\Api\Models\Components\EntityBalanceAvailableAmount  $availableAmount
      * @param  \Mollie\Api\Models\Components\EntityBalancePendingAmount  $pendingAmount
      * @param  \Mollie\Api\Models\Components\EntityBalanceLinks  $links
-     * @param  ?\Mollie\Api\Models\Components\EntityBalanceTransferFrequency  $transferFrequency
+     * @param  \Mollie\Api\Models\Components\EntityBalanceTransferFrequency|string|null  $transferFrequency
      * @param  ?\Mollie\Api\Models\Components\EntityBalanceTransferThreshold  $transferThreshold
      * @param  ?string  $transferReference
      * @param  ?\Mollie\Api\Models\Components\EntityBalanceTransferDestination  $transferDestination
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, string $createdAt, EntityBalanceCurrency $currency, string $description, EntityBalanceStatus $status, EntityBalanceAvailableAmount $availableAmount, EntityBalancePendingAmount $pendingAmount, EntityBalanceLinks $links, ?EntityBalanceTransferFrequency $transferFrequency = null, ?EntityBalanceTransferThreshold $transferThreshold = null, ?string $transferReference = null, ?EntityBalanceTransferDestination $transferDestination = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, string $createdAt, EntityBalanceCurrency|string $currency, string $description, EntityBalanceStatus|string $status, EntityBalanceAvailableAmount $availableAmount, EntityBalancePendingAmount $pendingAmount, EntityBalanceLinks $links, EntityBalanceTransferFrequency|string|null $transferFrequency = null, ?EntityBalanceTransferThreshold $transferThreshold = null, ?string $transferReference = null, ?EntityBalanceTransferDestination $transferDestination = null)
     {
         $this->resource = $resource;
         $this->id = $id;

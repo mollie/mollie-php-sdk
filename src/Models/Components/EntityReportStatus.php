@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The report's current status. */
-enum EntityReportStatus: string
+enum EntityReportStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Pending = 'pending';
     case Completed = 'completed';

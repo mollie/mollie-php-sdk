@@ -32,11 +32,11 @@ class ListSettlementRefundResponse
     /**
      * Whether this entity was created in live mode or in test mode. Settlements are always in live mode.
      *
-     * @var \Mollie\Api\Models\Components\SettlementMode $mode
+     * @var \Mollie\Api\Models\Components\SettlementMode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SettlementMode')]
-    public SettlementMode $mode;
+    public SettlementMode|string $mode;
 
     /**
      * In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.
@@ -62,11 +62,11 @@ class ListSettlementRefundResponse
      *
      * could not be processed.
      *
-     * @var \Mollie\Api\Models\Components\SettlementRefundStatus $status
+     * @var \Mollie\Api\Models\Components\SettlementRefundStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SettlementRefundStatus')]
-    public SettlementRefundStatus $status;
+    public SettlementRefundStatus|string $status;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -157,10 +157,10 @@ class ListSettlementRefundResponse
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\SettlementMode  $mode
+     * @param  \Mollie\Api\Models\Components\SettlementMode|string  $mode
      * @param  \Mollie\Api\Models\Components\Amount  $amount
      * @param  string  $paymentId
-     * @param  \Mollie\Api\Models\Components\SettlementRefundStatus  $status
+     * @param  \Mollie\Api\Models\Components\SettlementRefundStatus|string  $status
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\ListSettlementRefundResponseLinks  $links
      * @param  ?string  $description
@@ -171,7 +171,7 @@ class ListSettlementRefundResponse
      * @param  ?\Mollie\Api\Models\Components\ListSettlementRefundResponseSettlementAmount  $settlementAmount
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, SettlementMode $mode, Amount $amount, string $paymentId, SettlementRefundStatus $status, string $createdAt, ListSettlementRefundResponseLinks $links, ?string $description = null, string|float|array|\stdClass|null $metadata = null, ?ListSettlementRefundResponseExternalReference $externalReference = null, ?string $settlementId = null, ?array $routingReversals = null, ?ListSettlementRefundResponseSettlementAmount $settlementAmount = null)
+    public function __construct(string $resource, string $id, SettlementMode|string $mode, Amount $amount, string $paymentId, SettlementRefundStatus|string $status, string $createdAt, ListSettlementRefundResponseLinks $links, ?string $description = null, string|float|array|\stdClass|null $metadata = null, ?ListSettlementRefundResponseExternalReference $externalReference = null, ?string $settlementId = null, ?array $routingReversals = null, ?ListSettlementRefundResponseSettlementAmount $settlementAmount = null)
     {
         $this->resource = $resource;
         $this->id = $id;

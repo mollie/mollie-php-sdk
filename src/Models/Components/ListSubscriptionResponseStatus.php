@@ -14,7 +14,7 @@ namespace Mollie\Api\Models\Components;
  *
  * enabling the subscription.
  */
-enum ListSubscriptionResponseStatus: string
+enum ListSubscriptionResponseStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Pending = 'pending';
     case Active = 'active';

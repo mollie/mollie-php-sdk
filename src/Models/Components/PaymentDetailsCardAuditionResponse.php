@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The card's target audience, if known. */
-enum PaymentDetailsCardAuditionResponse: string
+enum PaymentDetailsCardAuditionResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Consumer = 'consumer';
     case Business = 'business';

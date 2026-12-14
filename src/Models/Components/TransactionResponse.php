@@ -42,11 +42,11 @@ class TransactionResponse
     /**
      * Indicates whether the entry is a credit or debit from the perspective of the account holder.
      *
-     * @var \Mollie\Api\Models\Components\CreditDebitIndicator $creditDebitIndicator
+     * @var \Mollie\Api\Models\Components\CreditDebitIndicator|string $creditDebitIndicator
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('creditDebitIndicator')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\CreditDebitIndicator')]
-    public CreditDebitIndicator $creditDebitIndicator;
+    public CreditDebitIndicator|string $creditDebitIndicator;
 
     /**
      * Indicates what kind of transaction this is.
@@ -55,11 +55,11 @@ class TransactionResponse
      * We may introduce new transaction types as we expand the product. We recommend building your integration
      * to handle unexpected values gracefully, so nothing breaks when that happens. 
      *
-     * @var \Mollie\Api\Models\Components\TransactionType $type
+     * @var \Mollie\Api\Models\Components\TransactionType|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\TransactionType')]
-    public TransactionType $type;
+    public TransactionType|string $type;
 
     /**
      * In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.
@@ -73,11 +73,11 @@ class TransactionResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -129,10 +129,10 @@ class TransactionResponse
      * @param  string  $resource
      * @param  string  $id
      * @param  string  $businessAccountId
-     * @param  \Mollie\Api\Models\Components\CreditDebitIndicator  $creditDebitIndicator
-     * @param  \Mollie\Api\Models\Components\TransactionType  $type
+     * @param  \Mollie\Api\Models\Components\CreditDebitIndicator|string  $creditDebitIndicator
+     * @param  \Mollie\Api\Models\Components\TransactionType|string  $type
      * @param  \Mollie\Api\Models\Components\Amount  $amount
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  string  $createdAt
      * @param  ?\Mollie\Api\Models\Components\Counterparty  $counterparty
      * @param  ?\Mollie\Api\Models\Components\AfterBalance  $afterBalance
@@ -140,7 +140,7 @@ class TransactionResponse
      * @param  ?string  $processedAt
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, string $businessAccountId, CreditDebitIndicator $creditDebitIndicator, TransactionType $type, Amount $amount, Mode $mode, string $createdAt, ?Counterparty $counterparty = null, ?AfterBalance $afterBalance = null, ?string $description = null, ?string $processedAt = null)
+    public function __construct(string $resource, string $id, string $businessAccountId, CreditDebitIndicator|string $creditDebitIndicator, TransactionType|string $type, Amount $amount, Mode|string $mode, string $createdAt, ?Counterparty $counterparty = null, ?AfterBalance $afterBalance = null, ?string $description = null, ?string $processedAt = null)
     {
         $this->resource = $resource;
         $this->id = $id;

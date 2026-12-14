@@ -15,11 +15,11 @@ class ListRouteGetResponseDestination
     /**
      * The type of destination. Currently only the destination type `organization` is supported.
      *
-     * @var \Mollie\Api\Models\Components\RouteDestinationTypeResponse $type
+     * @var \Mollie\Api\Models\Components\RouteDestinationTypeResponse|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\RouteDestinationTypeResponse')]
-    public RouteDestinationTypeResponse $type;
+    public RouteDestinationTypeResponse|string $type;
 
     /**
      *
@@ -29,11 +29,11 @@ class ListRouteGetResponseDestination
     public string $organizationId;
 
     /**
-     * @param  \Mollie\Api\Models\Components\RouteDestinationTypeResponse  $type
+     * @param  \Mollie\Api\Models\Components\RouteDestinationTypeResponse|string  $type
      * @param  string  $organizationId
      * @phpstan-pure
      */
-    public function __construct(RouteDestinationTypeResponse $type, string $organizationId)
+    public function __construct(RouteDestinationTypeResponse|string $type, string $organizationId)
     {
         $this->type = $type;
         $this->organizationId = $organizationId;

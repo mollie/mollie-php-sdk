@@ -63,11 +63,11 @@ class ListEntityMethodAll
      *
      * method selection screen will be skipped.
      *
-     * @var ?\Mollie\Api\Models\Components\ListEntityMethodAllId $id
+     * @var \Mollie\Api\Models\Components\ListEntityMethodAllId|string|null $id
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('id')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ListEntityMethodAllId|null')]
-    public ?ListEntityMethodAllId $id;
+    public ListEntityMethodAllId|string|null $id;
 
     /**
      * The maximum payment amount allowed when using this payment method. If there is no method-specific maximum, `null`
@@ -83,11 +83,11 @@ class ListEntityMethodAll
     /**
      * The payment method's activation status for this profile.
      *
-     * @var ?\Mollie\Api\Models\Components\MethodStatus $status
+     * @var \Mollie\Api\Models\Components\MethodStatus|string|null $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\MethodStatus|null')]
-    public ?MethodStatus $status;
+    public MethodStatus|string|null $status;
 
     /**
      * **Optional include.** Array of objects for each 'issuer' that is available for this payment method. Only relevant
@@ -119,14 +119,14 @@ class ListEntityMethodAll
      * @param  \Mollie\Api\Models\Components\ListEntityMethodAllMinimumAmount  $minimumAmount
      * @param  \Mollie\Api\Models\Components\ListEntityMethodAllImage  $image
      * @param  \Mollie\Api\Models\Components\ListEntityMethodAllLinks  $links
-     * @param  ?\Mollie\Api\Models\Components\ListEntityMethodAllId  $id
+     * @param  \Mollie\Api\Models\Components\ListEntityMethodAllId|string|null  $id
      * @param  ?\Mollie\Api\Models\Components\ListEntityMethodAllMaximumAmount  $maximumAmount
-     * @param  ?\Mollie\Api\Models\Components\MethodStatus  $status
+     * @param  \Mollie\Api\Models\Components\MethodStatus|string|null  $status
      * @param  ?array<\Mollie\Api\Models\Components\ListEntityMethodAllIssuer>  $issuers
      * @param  ?array<\Mollie\Api\Models\Components\Pricing>  $pricing
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $description, ListEntityMethodAllMinimumAmount $minimumAmount, ListEntityMethodAllImage $image, ListEntityMethodAllLinks $links, ?ListEntityMethodAllId $id = null, ?ListEntityMethodAllMaximumAmount $maximumAmount = null, ?MethodStatus $status = null, ?array $issuers = null, ?array $pricing = null)
+    public function __construct(string $resource, string $description, ListEntityMethodAllMinimumAmount $minimumAmount, ListEntityMethodAllImage $image, ListEntityMethodAllLinks $links, ListEntityMethodAllId|string|null $id = null, ?ListEntityMethodAllMaximumAmount $maximumAmount = null, MethodStatus|string|null $status = null, ?array $issuers = null, ?array $pricing = null)
     {
         $this->resource = $resource;
         $this->description = $description;

@@ -52,20 +52,20 @@ class BusinessAccountResponse
     /**
      * The status of the business account.
      *
-     * @var \Mollie\Api\Models\Components\AccountStatus $status
+     * @var \Mollie\Api\Models\Components\AccountStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\AccountStatus')]
-    public AccountStatus $status;
+    public AccountStatus|string $status;
 
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -89,13 +89,13 @@ class BusinessAccountResponse
      * @param  string  $id
      * @param  \Mollie\Api\Models\Components\AccountDetails  $accountDetails
      * @param  \Mollie\Api\Models\Components\Balance  $balance
-     * @param  \Mollie\Api\Models\Components\AccountStatus  $status
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\AccountStatus|string  $status
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\BusinessAccountResponseLinks  $links
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, AccountDetails $accountDetails, Balance $balance, AccountStatus $status, Mode $mode, string $createdAt, BusinessAccountResponseLinks $links)
+    public function __construct(string $resource, string $id, AccountDetails $accountDetails, Balance $balance, AccountStatus|string $status, Mode|string $mode, string $createdAt, BusinessAccountResponseLinks $links)
     {
         $this->resource = $resource;
         $this->id = $id;

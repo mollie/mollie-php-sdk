@@ -14,11 +14,11 @@ class SalesInvoicePaymentDetailsResponse
     /**
      * The way through which the invoice is to be set to paid.
      *
-     * @var \Mollie\Api\Models\Components\SalesInvoicePaymentDetailsSourceResponse $source
+     * @var \Mollie\Api\Models\Components\SalesInvoicePaymentDetailsSourceResponse|string $source
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('source')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SalesInvoicePaymentDetailsSourceResponse')]
-    public SalesInvoicePaymentDetailsSourceResponse $source;
+    public SalesInvoicePaymentDetailsSourceResponse|string $source;
 
     /**
      * A reference to the payment the sales invoice is paid by. Required for `source` values `payment-link` and
@@ -32,11 +32,11 @@ class SalesInvoicePaymentDetailsResponse
     public ?string $sourceReference = null;
 
     /**
-     * @param  \Mollie\Api\Models\Components\SalesInvoicePaymentDetailsSourceResponse  $source
+     * @param  \Mollie\Api\Models\Components\SalesInvoicePaymentDetailsSourceResponse|string  $source
      * @param  ?string  $sourceReference
      * @phpstan-pure
      */
-    public function __construct(SalesInvoicePaymentDetailsSourceResponse $source, ?string $sourceReference = null)
+    public function __construct(SalesInvoicePaymentDetailsSourceResponse|string $source, ?string $sourceReference = null)
     {
         $this->source = $source;
         $this->sourceReference = $sourceReference;

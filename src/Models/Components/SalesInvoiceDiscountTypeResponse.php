@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The type of discount. */
-enum SalesInvoiceDiscountTypeResponse: string
+enum SalesInvoiceDiscountTypeResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Amount = 'amount';
     case Percentage = 'percentage';

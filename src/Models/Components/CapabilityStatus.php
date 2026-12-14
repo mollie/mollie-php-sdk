@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum CapabilityStatus: string
+enum CapabilityStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Unrequested = 'unrequested';
     case Enabled = 'enabled';

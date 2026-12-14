@@ -17,7 +17,7 @@ namespace Mollie\Api\Models\Components;
  * * `verified`: The profile has been verified and can be used to create live payments and test payments.
  * * `blocked`: The profile is blocked and can no longer be used or changed.
  */
-enum ListProfileResponseStatus: string
+enum ListProfileResponseStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Unverified = 'unverified';
     case Verified = 'verified';

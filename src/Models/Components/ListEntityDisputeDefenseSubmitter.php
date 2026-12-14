@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** Indicates who submitted the dispute defense. */
-enum ListEntityDisputeDefenseSubmitter: string
+enum ListEntityDisputeDefenseSubmitter: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Customer = 'customer';
     case PaymentMethod = 'payment-method';

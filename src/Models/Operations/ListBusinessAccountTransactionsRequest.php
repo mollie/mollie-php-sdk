@@ -23,10 +23,10 @@ class ListBusinessAccountTransactionsRequest
     /**
      * Filter the transactions by whether they credited or debited the account balance.
      *
-     * @var ?\Mollie\Api\Models\Components\CreditDebitIndicator $creditDebitIndicator
+     * @var \Mollie\Api\Models\Components\CreditDebitIndicator|string|null $creditDebitIndicator
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=creditDebitIndicator')]
-    public ?Components\CreditDebitIndicator $creditDebitIndicator = null;
+    public Components\CreditDebitIndicator|string|null $creditDebitIndicator = null;
 
     /**
      * Filter the transactions to only include those processed on or after this date and time. Filters on the
@@ -121,7 +121,7 @@ class ListBusinessAccountTransactionsRequest
 
     /**
      * @param  string  $businessAccountId
-     * @param  ?\Mollie\Api\Models\Components\CreditDebitIndicator  $creditDebitIndicator
+     * @param  \Mollie\Api\Models\Components\CreditDebitIndicator|string|null  $creditDebitIndicator
      * @param  ?\DateTime  $processedAfter
      * @param  ?\DateTime  $processedBefore
      * @param  ?string  $from
@@ -133,7 +133,7 @@ class ListBusinessAccountTransactionsRequest
      * @param  ?int  $limit
      * @phpstan-pure
      */
-    public function __construct(string $businessAccountId, ?Components\CreditDebitIndicator $creditDebitIndicator = null, ?\DateTime $processedAfter = null, ?\DateTime $processedBefore = null, ?string $from = null, ?Components\Sorting $sort = null, ?bool $testmode = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?int $limit = null)
+    public function __construct(string $businessAccountId, Components\CreditDebitIndicator|string|null $creditDebitIndicator = null, ?\DateTime $processedAfter = null, ?\DateTime $processedBefore = null, ?string $from = null, ?Components\Sorting $sort = null, ?bool $testmode = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?int $limit = null)
     {
         $this->businessAccountId = $businessAccountId;
         $this->creditDebitIndicator = $creditDebitIndicator;

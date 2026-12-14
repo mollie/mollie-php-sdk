@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The type of evidence attached to a dispute defense. */
-enum EvidenceTypeResponse: string
+enum EvidenceTypeResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case ShippingProof = 'shipping-proof';
     case CustomerCommunication = 'customer-communication';

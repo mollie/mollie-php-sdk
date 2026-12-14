@@ -14,7 +14,7 @@ namespace Mollie\Api\Models\Components;
  *
  * statuses occur at what point.
  */
-enum PaymentResponseStatus: string
+enum PaymentResponseStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Open = 'open';
     case Pending = 'pending';

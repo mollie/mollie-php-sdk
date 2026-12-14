@@ -31,11 +31,11 @@ class EntityBalanceTransaction
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\BalanceTransactionType $type
+     * @var \Mollie\Api\Models\Components\BalanceTransactionType|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\BalanceTransactionType')]
-    public BalanceTransactionType $type;
+    public BalanceTransactionType|string $type;
 
     /**
      * In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.
@@ -144,7 +144,7 @@ class EntityBalanceTransaction
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\BalanceTransactionType  $type
+     * @param  \Mollie\Api\Models\Components\BalanceTransactionType|string  $type
      * @param  \Mollie\Api\Models\Components\Amount  $resultAmount
      * @param  \Mollie\Api\Models\Components\Amount  $initialAmount
      * @param  string  $createdAt
@@ -153,7 +153,7 @@ class EntityBalanceTransaction
      * @param  ?\Mollie\Api\Models\Components\Context  $context
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, BalanceTransactionType $type, Amount $resultAmount, Amount $initialAmount, string $createdAt, ?AmountNullable $deductions = null, ?DeductionDetails $deductionDetails = null, ?Context $context = null)
+    public function __construct(string $resource, string $id, BalanceTransactionType|string $type, Amount $resultAmount, Amount $initialAmount, string $createdAt, ?AmountNullable $deductions = null, ?DeductionDetails $deductionDetails = null, ?Context $context = null)
     {
         $this->resource = $resource;
         $this->id = $id;

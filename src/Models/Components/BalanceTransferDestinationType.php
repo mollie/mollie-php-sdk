@@ -15,7 +15,7 @@ namespace Mollie\Api\Models\Components;
  *
  * * `bank-account` — Transfer the balance amount to an external bank account
  */
-enum BalanceTransferDestinationType: string
+enum BalanceTransferDestinationType: string implements \Mollie\Api\Utils\OpenEnum
 {
     case BankAccount = 'bank-account';
 }

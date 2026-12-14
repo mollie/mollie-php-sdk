@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum StatusReasonMerchantResponse: string
+enum StatusReasonMerchantResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case MerchantIdNotFound = 'merchant_id_not_found';
     case MerchantAccountClosed = 'merchant_account_closed';

@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The VAT situation applied to this group of billable variants. Defaults to `standard` when omitted. */
-enum TaxSchemeVatTreatmentResponse: string
+enum TaxSchemeVatTreatmentResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Standard = 'standard';
     case Exempt = 'exempt';

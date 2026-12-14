@@ -34,11 +34,11 @@ class DraftTransferResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The debtor (sender) of the draft transfer, resolved from `debtorIban` at creation time.
@@ -71,11 +71,11 @@ class DraftTransferResponse
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\DraftTransferResponseStatus $status
+     * @var \Mollie\Api\Models\Components\DraftTransferResponseStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\DraftTransferResponseStatus')]
-    public DraftTransferResponseStatus $status;
+    public DraftTransferResponseStatus|string $status;
 
     /**
      * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -164,11 +164,11 @@ class DraftTransferResponse
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  \Mollie\Api\Models\Components\DraftTransferResponseDebtor  $debtor
      * @param  \Mollie\Api\Models\Components\DraftTransferParty  $creditor
      * @param  \Mollie\Api\Models\Components\Amount  $amount
-     * @param  \Mollie\Api\Models\Components\DraftTransferResponseStatus  $status
+     * @param  \Mollie\Api\Models\Components\DraftTransferResponseStatus|string  $status
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\DraftTransferResponseLinks  $links
      * @param  ?string  $description
@@ -179,7 +179,7 @@ class DraftTransferResponse
      * @param  ?string  $deletedAt
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, DraftTransferResponseDebtor $debtor, DraftTransferParty $creditor, Amount $amount, DraftTransferResponseStatus $status, string $createdAt, DraftTransferResponseLinks $links, ?string $description = null, ?LocalDate $scheduledExecutionDate = null, ?DraftTransferStatusReason $statusReason = null, ?string $approvedAt = null, ?string $declinedAt = null, ?string $deletedAt = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, DraftTransferResponseDebtor $debtor, DraftTransferParty $creditor, Amount $amount, DraftTransferResponseStatus|string $status, string $createdAt, DraftTransferResponseLinks $links, ?string $description = null, ?LocalDate $scheduledExecutionDate = null, ?DraftTransferStatusReason $statusReason = null, ?string $approvedAt = null, ?string $declinedAt = null, ?string $deletedAt = null)
     {
         $this->resource = $resource;
         $this->id = $id;

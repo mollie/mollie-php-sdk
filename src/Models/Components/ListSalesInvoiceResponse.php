@@ -32,53 +32,53 @@ class ListSalesInvoiceResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The current status of the invoice.
      *
-     * @var ?\Mollie\Api\Models\Components\SalesInvoiceStatusResponse $status
+     * @var \Mollie\Api\Models\Components\SalesInvoiceStatusResponse|string|null $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SalesInvoiceStatusResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?SalesInvoiceStatusResponse $status = null;
+    public SalesInvoiceStatusResponse|string|null $status = null;
 
     /**
      * The e-invoice submission status for the invoice, if it was configured to be an e-invoice.
      *
-     * @var ?\Mollie\Api\Models\Components\SalesInvoiceEInvoiceStatus $eInvoiceStatus
+     * @var \Mollie\Api\Models\Components\SalesInvoiceEInvoiceStatus|string|null $eInvoiceStatus
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('eInvoiceStatus')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SalesInvoiceEInvoiceStatus|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?SalesInvoiceEInvoiceStatus $eInvoiceStatus = null;
+    public SalesInvoiceEInvoiceStatus|string|null $eInvoiceStatus = null;
 
     /**
      * The VAT scheme to create the invoice for. You must be enrolled with One Stop Shop enabled to use it.
      *
-     * @var ?\Mollie\Api\Models\Components\SalesInvoiceVatSchemeResponse $vatScheme
+     * @var \Mollie\Api\Models\Components\SalesInvoiceVatSchemeResponse|string|null $vatScheme
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('vatScheme')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SalesInvoiceVatSchemeResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?SalesInvoiceVatSchemeResponse $vatScheme = null;
+    public SalesInvoiceVatSchemeResponse|string|null $vatScheme = null;
 
     /**
      * The VAT mode to use for VAT calculation. `exclusive` mode means we will apply the relevant VAT on top of the
      *
      * price. `inclusive` means the prices you are providing to us already contain the VAT you want to apply.
      *
-     * @var ?\Mollie\Api\Models\Components\SalesInvoiceVatModeResponse $vatMode
+     * @var \Mollie\Api\Models\Components\SalesInvoiceVatModeResponse|string|null $vatMode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('vatMode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SalesInvoiceVatModeResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?SalesInvoiceVatModeResponse $vatMode = null;
+    public SalesInvoiceVatModeResponse|string|null $vatMode = null;
 
     /**
      * Used when setting an invoice to status of `paid`, and will store a payment that fully pays the invoice with the
@@ -257,12 +257,12 @@ class ListSalesInvoiceResponse
     /**
      * The payment term to be set on the invoice.
      *
-     * @var ?\Mollie\Api\Models\Components\SalesInvoicePaymentTermResponse $paymentTerm
+     * @var \Mollie\Api\Models\Components\SalesInvoicePaymentTermResponse|string|null $paymentTerm
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('paymentTerm')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SalesInvoicePaymentTermResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?SalesInvoicePaymentTermResponse $paymentTerm = null;
+    public SalesInvoicePaymentTermResponse|string|null $paymentTerm = null;
 
     /**
      *
@@ -341,11 +341,11 @@ class ListSalesInvoiceResponse
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
-     * @param  ?\Mollie\Api\Models\Components\SalesInvoiceStatusResponse  $status
-     * @param  ?\Mollie\Api\Models\Components\SalesInvoiceEInvoiceStatus  $eInvoiceStatus
-     * @param  ?\Mollie\Api\Models\Components\SalesInvoiceVatSchemeResponse  $vatScheme
-     * @param  ?\Mollie\Api\Models\Components\SalesInvoiceVatModeResponse  $vatMode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
+     * @param  \Mollie\Api\Models\Components\SalesInvoiceStatusResponse|string|null  $status
+     * @param  \Mollie\Api\Models\Components\SalesInvoiceEInvoiceStatus|string|null  $eInvoiceStatus
+     * @param  \Mollie\Api\Models\Components\SalesInvoiceVatSchemeResponse|string|null  $vatScheme
+     * @param  \Mollie\Api\Models\Components\SalesInvoiceVatModeResponse|string|null  $vatMode
      * @param  ?array<\Mollie\Api\Models\Components\SalesInvoicePaymentDetailsResponse>  $paymentDetails
      * @param  ?string  $customerId
      * @param  ?string  $mandateId
@@ -362,7 +362,7 @@ class ListSalesInvoiceResponse
      * @param  ?string  $profileId
      * @param  ?string  $memo
      * @param  ?array<string, mixed>  $metadata
-     * @param  ?\Mollie\Api\Models\Components\SalesInvoicePaymentTermResponse  $paymentTerm
+     * @param  \Mollie\Api\Models\Components\SalesInvoicePaymentTermResponse|string|null  $paymentTerm
      * @param  ?\Mollie\Api\Models\Components\SalesInvoiceEmailDetails  $emailDetails
      * @param  ?\Mollie\Api\Models\Components\SalesInvoiceRecipientResponse  $recipient
      * @param  ?array<\Mollie\Api\Models\Components\SalesInvoiceLineItemResponse>  $lines
@@ -372,7 +372,7 @@ class ListSalesInvoiceResponse
      * @param  ?string  $dueAt
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, ?SalesInvoiceStatusResponse $status = null, ?SalesInvoiceEInvoiceStatus $eInvoiceStatus = null, ?SalesInvoiceVatSchemeResponse $vatScheme = null, ?SalesInvoiceVatModeResponse $vatMode = null, ?array $paymentDetails = null, ?string $customerId = null, ?string $mandateId = null, ?string $recipientIdentifier = null, ?bool $isEInvoice = null, ?ListSalesInvoiceResponseAmountDue $amountDue = null, ?ListSalesInvoiceResponseSubtotalAmount $subtotalAmount = null, ?ListSalesInvoiceResponseTotalAmount $totalAmount = null, ?ListSalesInvoiceResponseTotalVatAmount $totalVatAmount = null, ?ListSalesInvoiceResponseDiscountedSubtotalAmount $discountedSubtotalAmount = null, ?string $createdAt = null, ?ListSalesInvoiceResponseLinks $links = null, ?string $invoiceNumber = null, ?string $profileId = null, ?string $memo = null, ?array $metadata = null, ?SalesInvoicePaymentTermResponse $paymentTerm = null, ?SalesInvoiceEmailDetails $emailDetails = null, ?SalesInvoiceRecipientResponse $recipient = null, ?array $lines = null, ?SalesInvoiceDiscountResponse $discount = null, ?string $issuedAt = null, ?string $paidAt = null, ?string $dueAt = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, SalesInvoiceStatusResponse|string|null $status = null, SalesInvoiceEInvoiceStatus|string|null $eInvoiceStatus = null, SalesInvoiceVatSchemeResponse|string|null $vatScheme = null, SalesInvoiceVatModeResponse|string|null $vatMode = null, ?array $paymentDetails = null, ?string $customerId = null, ?string $mandateId = null, ?string $recipientIdentifier = null, ?bool $isEInvoice = null, ?ListSalesInvoiceResponseAmountDue $amountDue = null, ?ListSalesInvoiceResponseSubtotalAmount $subtotalAmount = null, ?ListSalesInvoiceResponseTotalAmount $totalAmount = null, ?ListSalesInvoiceResponseTotalVatAmount $totalVatAmount = null, ?ListSalesInvoiceResponseDiscountedSubtotalAmount $discountedSubtotalAmount = null, ?string $createdAt = null, ?ListSalesInvoiceResponseLinks $links = null, ?string $invoiceNumber = null, ?string $profileId = null, ?string $memo = null, ?array $metadata = null, SalesInvoicePaymentTermResponse|string|null $paymentTerm = null, ?SalesInvoiceEmailDetails $emailDetails = null, ?SalesInvoiceRecipientResponse $recipient = null, ?array $lines = null, ?SalesInvoiceDiscountResponse $discount = null, ?string $issuedAt = null, ?string $paidAt = null, ?string $dueAt = null)
     {
         $this->resource = $resource;
         $this->id = $id;

@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** A machine-readable code indicating the reason for the transfer's terminal status. */
-enum StatusReasonCodeResponse: string
+enum StatusReasonCodeResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case InsufficientFunds = 'insufficient-funds';
     case Rejected = 'rejected';

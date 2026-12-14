@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The level of security applied during card processing. */
-enum PaymentDetailsCardSecurityResponse: string
+enum PaymentDetailsCardSecurityResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Normal = 'normal';
     case Threedsecure = '3dsecure';

@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The payment method's activation status for this profile. */
-enum MethodStatus: string
+enum MethodStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Activated = 'activated';
     case PendingBoarding = 'pending-boarding';

@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** An atomic delivery method used to send invoices generated with this template. */
-enum InvoiceTemplateDeliveryMethodResponse: string
+enum InvoiceTemplateDeliveryMethodResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Email = 'email';
     case EInvoice = 'e-invoice';

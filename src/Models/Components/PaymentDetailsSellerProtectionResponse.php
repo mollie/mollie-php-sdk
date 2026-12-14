@@ -14,7 +14,7 @@ namespace Mollie\Api\Models\Components;
  *
  * payments, and if the information is made available by PayPal.
  */
-enum PaymentDetailsSellerProtectionResponse: string
+enum PaymentDetailsSellerProtectionResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case EligibleUpper = 'ELIGIBLE';
     case PartiallyEligibleUpper = 'PARTIALLY_ELIGIBLE';

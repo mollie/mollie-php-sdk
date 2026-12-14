@@ -15,11 +15,11 @@ class DraftTransferStatusReason
     /**
      * A machine-readable code that indicates the reason for the draft transfer's current status.
      *
-     * @var \Mollie\Api\Models\Components\DraftTransferStatusReasonCodeResponse $code
+     * @var \Mollie\Api\Models\Components\DraftTransferStatusReasonCodeResponse|string $code
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('code')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\DraftTransferStatusReasonCodeResponse')]
-    public DraftTransferStatusReasonCodeResponse $code;
+    public DraftTransferStatusReasonCodeResponse|string $code;
 
     /**
      * A human-readable explanation of the status reason. For `declined-by-initiator`, this includes the
@@ -32,11 +32,11 @@ class DraftTransferStatusReason
     public string $message;
 
     /**
-     * @param  \Mollie\Api\Models\Components\DraftTransferStatusReasonCodeResponse  $code
+     * @param  \Mollie\Api\Models\Components\DraftTransferStatusReasonCodeResponse|string  $code
      * @param  string  $message
      * @phpstan-pure
      */
-    public function __construct(DraftTransferStatusReasonCodeResponse $code, string $message)
+    public function __construct(DraftTransferStatusReasonCodeResponse|string $code, string $message)
     {
         $this->code = $code;
         $this->message = $message;

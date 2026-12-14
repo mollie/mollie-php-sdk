@@ -35,12 +35,12 @@ class EntityCustomer
     /**
      * Sets the language for customer-facing content and communications.
      *
-     * @var ?\Mollie\Api\Models\Components\LocaleResponse $locale
+     * @var \Mollie\Api\Models\Components\LocaleResponse|string|null $locale
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('locale')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\LocaleResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?LocaleResponse $locale = null;
+    public LocaleResponse|string|null $locale = null;
 
     /**
      * Provide any data you like, for example a string or a JSON object. We will save the data alongside the entity. Whenever
@@ -71,12 +71,12 @@ class EntityCustomer
     /**
      * @param  ?string  $name
      * @param  ?string  $email
-     * @param  ?\Mollie\Api\Models\Components\LocaleResponse  $locale
+     * @param  \Mollie\Api\Models\Components\LocaleResponse|string|null  $locale
      * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @param  ?bool  $testmode
      * @phpstan-pure
      */
-    public function __construct(?string $name = null, ?string $email = null, ?LocaleResponse $locale = null, string|float|array|\stdClass|null $metadata = null, ?bool $testmode = null)
+    public function __construct(?string $name = null, ?string $email = null, LocaleResponse|string|null $locale = null, string|float|array|\stdClass|null $metadata = null, ?bool $testmode = null)
     {
         $this->name = $name;
         $this->email = $email;

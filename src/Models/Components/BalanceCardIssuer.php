@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum BalanceCardIssuer: string
+enum BalanceCardIssuer: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Amex = 'amex';
     case Maestro = 'maestro';

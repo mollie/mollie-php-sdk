@@ -63,20 +63,20 @@ class CreateWebhook
     /**
      * The subscription's current status.
      *
-     * @var \Mollie\Api\Models\Components\WebhookStatus $status
+     * @var \Mollie\Api\Models\Components\WebhookStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\WebhookStatus')]
-    public WebhookStatus $status;
+    public WebhookStatus|string $status;
 
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * The subscription's secret.
@@ -110,14 +110,14 @@ class CreateWebhook
      * @param  string  $createdAt
      * @param  string  $name
      * @param  array<\Mollie\Api\Models\Components\WebhookEventTypes>  $eventTypes
-     * @param  \Mollie\Api\Models\Components\WebhookStatus  $status
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\WebhookStatus|string  $status
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  string  $webhookSecret
      * @param  \Mollie\Api\Models\Components\CreateWebhookLinks  $links
      * @param  ?string  $profileId
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, string $url, string $createdAt, string $name, array $eventTypes, WebhookStatus $status, Mode $mode, string $webhookSecret, CreateWebhookLinks $links, ?string $profileId = null)
+    public function __construct(string $resource, string $id, string $url, string $createdAt, string $name, array $eventTypes, WebhookStatus|string $status, Mode|string $mode, string $webhookSecret, CreateWebhookLinks $links, ?string $profileId = null)
     {
         $this->resource = $resource;
         $this->id = $id;

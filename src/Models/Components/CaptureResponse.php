@@ -30,19 +30,19 @@ class CaptureResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\CaptureResponseStatus $status
+     * @var \Mollie\Api\Models\Components\CaptureResponseStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\CaptureResponseStatus')]
-    public CaptureResponseStatus $status;
+    public CaptureResponseStatus|string $status;
 
     /**
      * The unique identifier of the payment this capture was created for. For example: `tr_5B8cwPMGnU6qLbRvo7qEZo`.
@@ -126,8 +126,8 @@ class CaptureResponse
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
-     * @param  \Mollie\Api\Models\Components\CaptureResponseStatus  $status
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
+     * @param  \Mollie\Api\Models\Components\CaptureResponseStatus|string  $status
      * @param  string  $paymentId
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\CaptureResponseLinks  $links
@@ -138,7 +138,7 @@ class CaptureResponse
      * @param  ?string  $settlementId
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, CaptureResponseStatus $status, string $paymentId, string $createdAt, CaptureResponseLinks $links, ?string $description = null, ?AmountNullable $amount = null, string|float|array|\stdClass|null $metadata = null, ?string $shipmentId = null, ?string $settlementId = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, CaptureResponseStatus|string $status, string $paymentId, string $createdAt, CaptureResponseLinks $links, ?string $description = null, ?AmountNullable $amount = null, string|float|array|\stdClass|null $metadata = null, ?string $shipmentId = null, ?string $settlementId = null)
     {
         $this->resource = $resource;
         $this->id = $id;

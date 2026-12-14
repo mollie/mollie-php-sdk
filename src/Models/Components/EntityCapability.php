@@ -29,11 +29,11 @@ class EntityCapability
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\CapabilityStatus $status
+     * @var \Mollie\Api\Models\Components\CapabilityStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\CapabilityStatus')]
-    public CapabilityStatus $status;
+    public CapabilityStatus|string $status;
 
     /**
      * $requirements
@@ -46,21 +46,21 @@ class EntityCapability
 
     /**
      *
-     * @var ?\Mollie\Api\Models\Components\CapabilityStatusReason $statusReason
+     * @var \Mollie\Api\Models\Components\CapabilityStatusReason|string|null $statusReason
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('statusReason')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\CapabilityStatusReason|null')]
-    public ?CapabilityStatusReason $statusReason;
+    public CapabilityStatusReason|string|null $statusReason;
 
     /**
      * @param  string  $resource
      * @param  string  $name
-     * @param  \Mollie\Api\Models\Components\CapabilityStatus  $status
+     * @param  \Mollie\Api\Models\Components\CapabilityStatus|string  $status
      * @param  array<\Mollie\Api\Models\Components\EntityCapabilityRequirement>  $requirements
-     * @param  ?\Mollie\Api\Models\Components\CapabilityStatusReason  $statusReason
+     * @param  \Mollie\Api\Models\Components\CapabilityStatusReason|string|null  $statusReason
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $name, CapabilityStatus $status, array $requirements, ?CapabilityStatusReason $statusReason = null)
+    public function __construct(string $resource, string $name, CapabilityStatus|string $status, array $requirements, CapabilityStatusReason|string|null $statusReason = null)
     {
         $this->resource = $resource;
         $this->name = $name;

@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The VAT scheme to create the invoice for. You must be enrolled with One Stop Shop enabled to use it. */
-enum SalesInvoiceVatSchemeResponse: string
+enum SalesInvoiceVatSchemeResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Standard = 'standard';
     case OneStopShop = 'one-stop-shop';

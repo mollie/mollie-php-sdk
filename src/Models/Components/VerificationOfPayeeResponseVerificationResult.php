@@ -14,11 +14,11 @@ class VerificationOfPayeeResponseVerificationResult
     /**
      * The result of the Verification of Payee check.
      *
-     * @var \Mollie\Api\Models\Components\VerificationResultEnum $outcome
+     * @var \Mollie\Api\Models\Components\VerificationResultEnum|string $outcome
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('outcome')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\VerificationResultEnum')]
-    public VerificationResultEnum $outcome;
+    public VerificationResultEnum|string $outcome;
 
     /**
      * The corrected name if the verification result is `close_match`.
@@ -30,11 +30,11 @@ class VerificationOfPayeeResponseVerificationResult
     public ?string $accountHolderName = null;
 
     /**
-     * @param  \Mollie\Api\Models\Components\VerificationResultEnum  $outcome
+     * @param  \Mollie\Api\Models\Components\VerificationResultEnum|string  $outcome
      * @param  ?string  $accountHolderName
      * @phpstan-pure
      */
-    public function __construct(VerificationResultEnum $outcome, ?string $accountHolderName = null)
+    public function __construct(VerificationResultEnum|string $outcome, ?string $accountHolderName = null)
     {
         $this->outcome = $outcome;
         $this->accountHolderName = $accountHolderName;

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum StatusReasonTerminalResponse: string
+enum StatusReasonTerminalResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case TerminalBusy = 'terminal_busy';
     case TerminalUnreachable = 'terminal_unreachable';

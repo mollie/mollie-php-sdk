@@ -15,11 +15,11 @@ class EntityBalanceTransferPartyResponse
     /**
      * Defines the type of the party. At the moment, only `organization` is supported.
      *
-     * @var \Mollie\Api\Models\Components\BalanceTransferPartyTypeResponse $type
+     * @var \Mollie\Api\Models\Components\BalanceTransferPartyTypeResponse|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\BalanceTransferPartyTypeResponse')]
-    public BalanceTransferPartyTypeResponse $type;
+    public BalanceTransferPartyTypeResponse|string $type;
 
     /**
      *
@@ -37,12 +37,12 @@ class EntityBalanceTransferPartyResponse
     public string $description;
 
     /**
-     * @param  \Mollie\Api\Models\Components\BalanceTransferPartyTypeResponse  $type
+     * @param  \Mollie\Api\Models\Components\BalanceTransferPartyTypeResponse|string  $type
      * @param  string  $id
      * @param  string  $description
      * @phpstan-pure
      */
-    public function __construct(BalanceTransferPartyTypeResponse $type, string $id, string $description)
+    public function __construct(BalanceTransferPartyTypeResponse|string $type, string $id, string $description)
     {
         $this->type = $type;
         $this->id = $id;

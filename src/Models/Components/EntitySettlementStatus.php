@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The status of the settlement. */
-enum EntitySettlementStatus: string
+enum EntitySettlementStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Open = 'open';
     case Pending = 'pending';

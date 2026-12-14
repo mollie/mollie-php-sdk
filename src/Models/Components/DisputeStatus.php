@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The current status of the dispute. */
-enum DisputeStatus: string
+enum DisputeStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Open = 'open';
     case ResponseRequired = 'response-required';

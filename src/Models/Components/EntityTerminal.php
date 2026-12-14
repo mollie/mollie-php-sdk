@@ -30,11 +30,11 @@ class EntityTerminal
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * A short description of the terminal. The description can be used as an identifier for the terminal. Currently, the
@@ -49,11 +49,11 @@ class EntityTerminal
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\EntityTerminalStatus $status
+     * @var \Mollie\Api\Models\Components\EntityTerminalStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityTerminalStatus')]
-    public EntityTerminalStatus $status;
+    public EntityTerminalStatus|string $status;
 
     /**
      * The currency configured on the terminal, in ISO 4217 format. Currently most of our terminals are bound to a
@@ -106,20 +106,20 @@ class EntityTerminal
     /**
      * The brand of the terminal.
      *
-     * @var ?\Mollie\Api\Models\Components\TerminalBrand $brand
+     * @var \Mollie\Api\Models\Components\TerminalBrand|string|null $brand
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('brand')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\TerminalBrand|null')]
-    public ?TerminalBrand $brand;
+    public TerminalBrand|string|null $brand;
 
     /**
      * The model of the terminal. For example for a PAX A920, this field's value will be `A920`.
      *
-     * @var ?\Mollie\Api\Models\Components\TerminalModel $model
+     * @var \Mollie\Api\Models\Components\TerminalModel|string|null $model
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('model')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\TerminalModel|null')]
-    public ?TerminalModel $model;
+    public TerminalModel|string|null $model;
 
     /**
      * The serial number of the terminal. The serial number is provided at terminal creation time.
@@ -132,20 +132,20 @@ class EntityTerminal
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  string  $description
-     * @param  \Mollie\Api\Models\Components\EntityTerminalStatus  $status
+     * @param  \Mollie\Api\Models\Components\EntityTerminalStatus|string  $status
      * @param  string  $currency
      * @param  string  $profileId
      * @param  string  $createdAt
      * @param  string  $updatedAt
      * @param  \Mollie\Api\Models\Components\EntityTerminalLinks  $links
-     * @param  ?\Mollie\Api\Models\Components\TerminalBrand  $brand
-     * @param  ?\Mollie\Api\Models\Components\TerminalModel  $model
+     * @param  \Mollie\Api\Models\Components\TerminalBrand|string|null  $brand
+     * @param  \Mollie\Api\Models\Components\TerminalModel|string|null  $model
      * @param  ?string  $serialNumber
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode $mode, string $description, EntityTerminalStatus $status, string $currency, string $profileId, string $createdAt, string $updatedAt, EntityTerminalLinks $links, ?TerminalBrand $brand = null, ?TerminalModel $model = null, ?string $serialNumber = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, string $description, EntityTerminalStatus|string $status, string $currency, string $profileId, string $createdAt, string $updatedAt, EntityTerminalLinks $links, TerminalBrand|string|null $brand = null, TerminalModel|string|null $model = null, ?string $serialNumber = null)
     {
         $this->resource = $resource;
         $this->id = $id;

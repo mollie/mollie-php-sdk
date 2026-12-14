@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum CapabilityStatusReason: string
+enum CapabilityStatusReason: string implements \Mollie\Api\Utils\OpenEnum
 {
     case RequirementPastDue = 'requirement-past-due';
     case OnboardingInformationNeeded = 'onboarding-information-needed';

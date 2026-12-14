@@ -42,21 +42,21 @@ class Owner
     /**
      * Sets the language for customer-facing content and communications.
      *
-     * @var ?\Mollie\Api\Models\Components\LocaleResponse $locale
+     * @var \Mollie\Api\Models\Components\LocaleResponse|string|null $locale
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('locale')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\LocaleResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?LocaleResponse $locale = null;
+    public LocaleResponse|string|null $locale = null;
 
     /**
      * @param  string  $email
      * @param  string  $givenName
      * @param  string  $familyName
-     * @param  ?\Mollie\Api\Models\Components\LocaleResponse  $locale
+     * @param  \Mollie\Api\Models\Components\LocaleResponse|string|null  $locale
      * @phpstan-pure
      */
-    public function __construct(string $email, string $givenName, string $familyName, ?LocaleResponse $locale = null)
+    public function __construct(string $email, string $givenName, string $familyName, LocaleResponse|string|null $locale = null)
     {
         $this->email = $email;
         $this->givenName = $givenName;

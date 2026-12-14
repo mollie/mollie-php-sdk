@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** Whether this entity was created in live mode or in test mode. Settlements are always in live mode. */
-enum SettlementMode: string
+enum SettlementMode: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Live = 'live';
 }

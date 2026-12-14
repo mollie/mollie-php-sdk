@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The processing state of the defense submission. */
-enum EntityDisputeDefenseStatus: string
+enum EntityDisputeDefenseStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Pending = 'pending';
     case Submitted = 'submitted';

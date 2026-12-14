@@ -23,10 +23,10 @@ class DisableMethodRequest
     /**
      * Provide the ID of the related payment method.
      *
-     * @var ?\Mollie\Api\Models\Components\MethodId $methodId
+     * @var \Mollie\Api\Models\Components\MethodId|string|null $methodId
      */
     #[SpeakeasyMetadata('pathParam:style=simple,explode=false,name=methodId')]
-    public ?Components\MethodId $methodId;
+    public Components\MethodId|string|null $methodId;
 
     /**
      * A unique key to ensure idempotent requests. This key should be a UUID v4 string.
@@ -54,13 +54,13 @@ class DisableMethodRequest
 
     /**
      * @param  string  $profileId
-     * @param  ?\Mollie\Api\Models\Components\MethodId  $methodId
+     * @param  \Mollie\Api\Models\Components\MethodId|string|null  $methodId
      * @param  ?string  $idempotencyKey
      * @param  ?string  $xClientSignature
      * @param  ?string  $xClientSignedAt
      * @phpstan-pure
      */
-    public function __construct(string $profileId, ?Components\MethodId $methodId = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null)
+    public function __construct(string $profileId, Components\MethodId|string|null $methodId = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null)
     {
         $this->profileId = $profileId;
         $this->methodId = $methodId;

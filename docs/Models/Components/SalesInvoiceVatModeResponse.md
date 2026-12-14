@@ -6,6 +6,8 @@ price. `inclusive` means the prices you are providing to us already contain the 
 
 ## Values
 
+Known values use native enum cases. An unrecognized value is returned as a `string` and can be passed back to the SDK.
+
 | Name        | Value       |
 | ----------- | ----------- |
 | `Exclusive` | exclusive   |

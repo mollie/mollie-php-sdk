@@ -68,12 +68,12 @@ class ListSettlementChargebackResponse
     /**
      * Whether this entity was created in live mode or in test mode. Settlements are always in live mode.
      *
-     * @var ?\Mollie\Api\Models\Components\SettlementMode $mode
+     * @var \Mollie\Api\Models\Components\SettlementMode|string|null $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SettlementMode|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?SettlementMode $mode = null;
+    public SettlementMode|string|null $mode = null;
 
     /**
      * Reason for the chargeback as given by the bank. Only available for chargebacks of SEPA Direct Debit payments.
@@ -126,14 +126,14 @@ class ListSettlementChargebackResponse
      * @param  string  $paymentId
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\ListSettlementChargebackResponseLinks  $links
-     * @param  ?\Mollie\Api\Models\Components\SettlementMode  $mode
+     * @param  \Mollie\Api\Models\Components\SettlementMode|string|null  $mode
      * @param  ?\Mollie\Api\Models\Components\ListSettlementChargebackResponseReason  $reason
      * @param  ?string  $settlementId
      * @param  ?string  $reversedAt
      * @param  ?\Mollie\Api\Models\Components\ListSettlementChargebackResponseSettlementAmount  $settlementAmount
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Amount $amount, string $paymentId, string $createdAt, ListSettlementChargebackResponseLinks $links, ?SettlementMode $mode = null, ?ListSettlementChargebackResponseReason $reason = null, ?string $settlementId = null, ?string $reversedAt = null, ?ListSettlementChargebackResponseSettlementAmount $settlementAmount = null)
+    public function __construct(string $resource, string $id, Amount $amount, string $paymentId, string $createdAt, ListSettlementChargebackResponseLinks $links, SettlementMode|string|null $mode = null, ?ListSettlementChargebackResponseReason $reason = null, ?string $settlementId = null, ?string $reversedAt = null, ?ListSettlementChargebackResponseSettlementAmount $settlementAmount = null)
     {
         $this->resource = $resource;
         $this->id = $id;

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum RefundResponseStatus: string
+enum RefundResponseStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Queued = 'queued';
     case Pending = 'pending';

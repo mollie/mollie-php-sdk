@@ -27,11 +27,11 @@ class EntityCapabilityRequirement
      *
      * If no due date is given, the status will be `requested`.
      *
-     * @var \Mollie\Api\Models\Components\CapabilityRequirementStatus $status
+     * @var \Mollie\Api\Models\Components\CapabilityRequirementStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\CapabilityRequirementStatus')]
-    public CapabilityRequirementStatus $status;
+    public CapabilityRequirementStatus|string $status;
 
     /**
      *
@@ -51,12 +51,12 @@ class EntityCapabilityRequirement
 
     /**
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\CapabilityRequirementStatus  $status
+     * @param  \Mollie\Api\Models\Components\CapabilityRequirementStatus|string  $status
      * @param  \Mollie\Api\Models\Components\EntityCapabilityRequirementLinks  $links
      * @param  ?string  $dueDate
      * @phpstan-pure
      */
-    public function __construct(string $id, CapabilityRequirementStatus $status, EntityCapabilityRequirementLinks $links, ?string $dueDate = null)
+    public function __construct(string $id, CapabilityRequirementStatus|string $status, EntityCapabilityRequirementLinks $links, ?string $dueDate = null)
     {
         $this->id = $id;
         $this->status = $status;

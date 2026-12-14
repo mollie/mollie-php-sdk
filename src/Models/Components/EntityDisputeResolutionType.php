@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The type of resolution applied to the dispute. */
-enum EntityDisputeResolutionType: string
+enum EntityDisputeResolutionType: string implements \Mollie\Api\Utils\OpenEnum
 {
     case LossAccepted = 'loss-accepted';
 }

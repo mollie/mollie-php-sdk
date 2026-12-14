@@ -14,7 +14,7 @@ namespace Mollie\Api\Models\Components;
  *
  * If the status is `pending-issuer`, an additional action from your side may be required with the issuer.
  */
-enum VoucherStatus: string
+enum VoucherStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Activated = 'activated';
     case PendingIssuer = 'pending-issuer';

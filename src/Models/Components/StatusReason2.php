@@ -21,12 +21,12 @@ class StatusReason2
     /**
      * A machine-readable code indicating the reason for the transfer's terminal status.
      *
-     * @var ?\Mollie\Api\Models\Components\StatusReasonCodeResponse $code
+     * @var \Mollie\Api\Models\Components\StatusReasonCodeResponse|string|null $code
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('code')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\StatusReasonCodeResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?StatusReasonCodeResponse $code = null;
+    public StatusReasonCodeResponse|string|null $code = null;
 
     /**
      * Provides further details about failure indicated. This field is only populated if the`code` field is set to `error`.
@@ -38,11 +38,11 @@ class StatusReason2
     public ?string $message = null;
 
     /**
-     * @param  ?\Mollie\Api\Models\Components\StatusReasonCodeResponse  $code
+     * @param  \Mollie\Api\Models\Components\StatusReasonCodeResponse|string|null  $code
      * @param  ?string  $message
      * @phpstan-pure
      */
-    public function __construct(?StatusReasonCodeResponse $code = null, ?string $message = null)
+    public function __construct(StatusReasonCodeResponse|string|null $code = null, ?string $message = null)
     {
         $this->code = $code;
         $this->message = $message;

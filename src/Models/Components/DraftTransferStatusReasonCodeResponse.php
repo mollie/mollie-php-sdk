@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** A machine-readable code that indicates the reason for the draft transfer's current status. */
-enum DraftTransferStatusReasonCodeResponse: string
+enum DraftTransferStatusReasonCodeResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case DeletedByCreator = 'deleted-by-creator';
     case DeclinedByInitiator = 'declined-by-initiator';

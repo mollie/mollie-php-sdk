@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The status of the draft transfer. */
-enum DraftTransferResponseStatus: string
+enum DraftTransferResponseStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case PendingReview = 'pending-review';
     case Approved = 'approved';

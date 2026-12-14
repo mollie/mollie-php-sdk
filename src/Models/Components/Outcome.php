@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The canonical outcome of the resolution. */
-enum Outcome: string
+enum Outcome: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Won = 'WON';
     case Lost = 'LOST';

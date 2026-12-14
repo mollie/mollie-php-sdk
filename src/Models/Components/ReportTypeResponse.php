@@ -14,7 +14,7 @@ namespace Mollie\Api\Models\Components;
  *
  * on the resulting report.
  */
-enum ReportTypeResponse: string
+enum ReportTypeResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case TransactionMargin = 'transaction-margin';
 }

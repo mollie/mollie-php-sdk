@@ -51,12 +51,12 @@ class ListPaymentResponseLine
      *
      * The `tip` payment line type is not available when creating a payment.
      *
-     * @var ?\Mollie\Api\Models\Components\PaymentLineTypeResponse $type
+     * @var \Mollie\Api\Models\Components\PaymentLineTypeResponse|string|null $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PaymentLineTypeResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?PaymentLineTypeResponse $type = null;
+    public PaymentLineTypeResponse|string|null $type = null;
 
     /**
      * The unit for the quantity. For example *pcs*, *kg*, or *cm*.
@@ -112,7 +112,7 @@ class ListPaymentResponseLine
      *
      * [Integrating Vouchers](https://docs.mollie.com/docs/integrating-vouchers/) guide for more information.
      *
-     * @var ?array<\Mollie\Api\Models\Components\LineCategoriesResponse> $categories
+     * @var ?array<\Mollie\Api\Models\Components\LineCategoriesResponse|string> $categories
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('categories')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Mollie\Api\Models\Components\LineCategoriesResponse>|null')]
@@ -151,19 +151,19 @@ class ListPaymentResponseLine
      * @param  int  $quantity
      * @param  \Mollie\Api\Models\Components\Amount  $unitPrice
      * @param  \Mollie\Api\Models\Components\Amount  $totalAmount
-     * @param  ?\Mollie\Api\Models\Components\PaymentLineTypeResponse  $type
+     * @param  \Mollie\Api\Models\Components\PaymentLineTypeResponse|string|null  $type
      * @param  ?string  $quantityUnit
      * @param  ?\Mollie\Api\Models\Components\Amount  $discountAmount
      * @param  ?string  $vatRate
      * @param  ?\Mollie\Api\Models\Components\Amount  $vatAmount
      * @param  ?string  $sku
-     * @param  ?array<\Mollie\Api\Models\Components\LineCategoriesResponse>  $categories
+     * @param  ?array<\Mollie\Api\Models\Components\LineCategoriesResponse|string>  $categories
      * @param  ?string  $imageUrl
      * @param  ?string  $productUrl
      * @param  ?\Mollie\Api\Models\Components\RecurringLineItem  $recurring
      * @phpstan-pure
      */
-    public function __construct(string $description, int $quantity, Amount $unitPrice, Amount $totalAmount, ?PaymentLineTypeResponse $type = null, ?string $quantityUnit = null, ?Amount $discountAmount = null, ?string $vatRate = null, ?Amount $vatAmount = null, ?string $sku = null, ?array $categories = null, ?string $imageUrl = null, ?string $productUrl = null, ?RecurringLineItem $recurring = null)
+    public function __construct(string $description, int $quantity, Amount $unitPrice, Amount $totalAmount, PaymentLineTypeResponse|string|null $type = null, ?string $quantityUnit = null, ?Amount $discountAmount = null, ?string $vatRate = null, ?Amount $vatAmount = null, ?string $sku = null, ?array $categories = null, ?string $imageUrl = null, ?string $productUrl = null, ?RecurringLineItem $recurring = null)
     {
         $this->description = $description;
         $this->quantity = $quantity;

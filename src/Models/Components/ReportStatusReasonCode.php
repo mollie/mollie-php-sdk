@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** A machine-readable code for the failure reason. */
-enum ReportStatusReasonCode: string
+enum ReportStatusReasonCode: string implements \Mollie\Api\Utils\OpenEnum
 {
     case GenerationFailed = 'generation-failed';
     case ValidationFailed = 'validation-failed';

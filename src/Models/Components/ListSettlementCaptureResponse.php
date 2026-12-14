@@ -30,20 +30,20 @@ class ListSettlementCaptureResponse
     /**
      * Whether this entity was created in live mode or in test mode. Settlements are always in live mode.
      *
-     * @var \Mollie\Api\Models\Components\SettlementMode $mode
+     * @var \Mollie\Api\Models\Components\SettlementMode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SettlementMode')]
-    public SettlementMode $mode;
+    public SettlementMode|string $mode;
 
     /**
      * The capture's status. Settlement captures always have a status of `succeeded`.
      *
-     * @var \Mollie\Api\Models\Components\SettlementCaptureStatus $status
+     * @var \Mollie\Api\Models\Components\SettlementCaptureStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\SettlementCaptureStatus')]
-    public SettlementCaptureStatus $status;
+    public SettlementCaptureStatus|string $status;
 
     /**
      * The unique identifier of the payment this capture was created for. For example: `tr_5B8cwPMGnU6qLbRvo7qEZo`.
@@ -137,8 +137,8 @@ class ListSettlementCaptureResponse
     /**
      * @param  string  $resource
      * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\SettlementMode  $mode
-     * @param  \Mollie\Api\Models\Components\SettlementCaptureStatus  $status
+     * @param  \Mollie\Api\Models\Components\SettlementMode|string  $mode
+     * @param  \Mollie\Api\Models\Components\SettlementCaptureStatus|string  $status
      * @param  string  $paymentId
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\ListSettlementCaptureResponseLinks  $links
@@ -150,7 +150,7 @@ class ListSettlementCaptureResponse
      * @param  ?\Mollie\Api\Models\Components\ListSettlementCaptureResponseSettlementAmount  $settlementAmount
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, SettlementMode $mode, SettlementCaptureStatus $status, string $paymentId, string $createdAt, ListSettlementCaptureResponseLinks $links, ?string $description = null, ?AmountNullable $amount = null, string|float|array|\stdClass|null $metadata = null, ?string $shipmentId = null, ?string $settlementId = null, ?ListSettlementCaptureResponseSettlementAmount $settlementAmount = null)
+    public function __construct(string $resource, string $id, SettlementMode|string $mode, SettlementCaptureStatus|string $status, string $paymentId, string $createdAt, ListSettlementCaptureResponseLinks $links, ?string $description = null, ?AmountNullable $amount = null, string|float|array|\stdClass|null $metadata = null, ?string $shipmentId = null, ?string $settlementId = null, ?ListSettlementCaptureResponseSettlementAmount $settlementAmount = null)
     {
         $this->resource = $resource;
         $this->id = $id;

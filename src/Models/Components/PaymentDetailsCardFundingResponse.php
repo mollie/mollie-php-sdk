@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The card type. */
-enum PaymentDetailsCardFundingResponse: string
+enum PaymentDetailsCardFundingResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Debit = 'debit';
     case Credit = 'credit';

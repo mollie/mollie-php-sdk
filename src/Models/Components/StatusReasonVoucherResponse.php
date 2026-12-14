@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum StatusReasonVoucherResponse: string
+enum StatusReasonVoucherResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case ServiceFailed = 'service_failed';
     case InvalidOperation = 'invalid_operation';

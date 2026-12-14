@@ -22,80 +22,80 @@ class SubTotals
 
     /**
      *
-     * @var ?\Mollie\Api\Models\Components\BalanceCardIssuer $cardIssuer
+     * @var \Mollie\Api\Models\Components\BalanceCardIssuer|string|null $cardIssuer
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('cardIssuer')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\BalanceCardIssuer|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?BalanceCardIssuer $cardIssuer = null;
+    public BalanceCardIssuer|string|null $cardIssuer = null;
 
     /**
      *
-     * @var ?\Mollie\Api\Models\Components\BalanceCardAudience $cardAudience
+     * @var \Mollie\Api\Models\Components\BalanceCardAudience|string|null $cardAudience
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('cardAudience')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\BalanceCardAudience|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?BalanceCardAudience $cardAudience = null;
+    public BalanceCardAudience|string|null $cardAudience = null;
 
     /**
      *
-     * @var ?\Mollie\Api\Models\Components\BalanceCardRegion $cardRegion
+     * @var \Mollie\Api\Models\Components\BalanceCardRegion|string|null $cardRegion
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('cardRegion')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\BalanceCardRegion|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?BalanceCardRegion $cardRegion = null;
+    public BalanceCardRegion|string|null $cardRegion = null;
 
     /**
      *
-     * @var ?\Mollie\Api\Models\Components\BalanceFeeType $feeType
+     * @var \Mollie\Api\Models\Components\BalanceFeeType|string|null $feeType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('feeType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\BalanceFeeType|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?BalanceFeeType $feeType = null;
+    public BalanceFeeType|string|null $feeType = null;
 
     /**
      *
-     * @var ?\Mollie\Api\Models\Components\BalancePrepaymentPartType $prepaymentPartType
+     * @var \Mollie\Api\Models\Components\BalancePrepaymentPartType|string|null $prepaymentPartType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('prepaymentPartType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\BalancePrepaymentPartType|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?BalancePrepaymentPartType $prepaymentPartType = null;
+    public BalancePrepaymentPartType|string|null $prepaymentPartType = null;
 
     /**
      *
-     * @var ?\Mollie\Api\Models\Components\BalanceTransactionType $transactionType
+     * @var \Mollie\Api\Models\Components\BalanceTransactionType|string|null $transactionType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('transactionType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\BalanceTransactionType|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?BalanceTransactionType $transactionType = null;
+    public BalanceTransactionType|string|null $transactionType = null;
 
     /**
      * The payment method, if applicable
      *
-     * @var ?\Mollie\Api\Models\Components\PaymentMethod $method
+     * @var \Mollie\Api\Models\Components\PaymentMethod|string|null $method
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('method')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PaymentMethod|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?PaymentMethod $method = null;
+    public PaymentMethod|string|null $method = null;
 
     /**
      * @param  ?int  $count
-     * @param  ?\Mollie\Api\Models\Components\BalanceCardIssuer  $cardIssuer
-     * @param  ?\Mollie\Api\Models\Components\BalanceCardAudience  $cardAudience
-     * @param  ?\Mollie\Api\Models\Components\BalanceCardRegion  $cardRegion
-     * @param  ?\Mollie\Api\Models\Components\BalanceFeeType  $feeType
-     * @param  ?\Mollie\Api\Models\Components\BalancePrepaymentPartType  $prepaymentPartType
-     * @param  ?\Mollie\Api\Models\Components\BalanceTransactionType  $transactionType
-     * @param  ?\Mollie\Api\Models\Components\PaymentMethod  $method
+     * @param  \Mollie\Api\Models\Components\BalanceCardIssuer|string|null  $cardIssuer
+     * @param  \Mollie\Api\Models\Components\BalanceCardAudience|string|null  $cardAudience
+     * @param  \Mollie\Api\Models\Components\BalanceCardRegion|string|null  $cardRegion
+     * @param  \Mollie\Api\Models\Components\BalanceFeeType|string|null  $feeType
+     * @param  \Mollie\Api\Models\Components\BalancePrepaymentPartType|string|null  $prepaymentPartType
+     * @param  \Mollie\Api\Models\Components\BalanceTransactionType|string|null  $transactionType
+     * @param  \Mollie\Api\Models\Components\PaymentMethod|string|null  $method
      * @phpstan-pure
      */
-    public function __construct(?int $count = null, ?BalanceCardIssuer $cardIssuer = null, ?BalanceCardAudience $cardAudience = null, ?BalanceCardRegion $cardRegion = null, ?BalanceFeeType $feeType = null, ?BalancePrepaymentPartType $prepaymentPartType = null, ?BalanceTransactionType $transactionType = null, ?PaymentMethod $method = null)
+    public function __construct(?int $count = null, BalanceCardIssuer|string|null $cardIssuer = null, BalanceCardAudience|string|null $cardAudience = null, BalanceCardRegion|string|null $cardRegion = null, BalanceFeeType|string|null $feeType = null, BalancePrepaymentPartType|string|null $prepaymentPartType = null, BalanceTransactionType|string|null $transactionType = null, PaymentMethod|string|null $method = null)
     {
         $this->count = $count;
         $this->cardIssuer = $cardIssuer;

@@ -59,11 +59,11 @@ class EntityBalanceReport
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\BalanceReportGrouping $grouping
+     * @var \Mollie\Api\Models\Components\BalanceReportGrouping|string $grouping
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('grouping')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\BalanceReportGrouping')]
-    public BalanceReportGrouping $grouping;
+    public BalanceReportGrouping|string $grouping;
 
     /**
      * Totals are grouped according to the chosen grouping rule. The example response should give a good idea of what a
@@ -109,12 +109,12 @@ class EntityBalanceReport
      * @param  string  $timeZone
      * @param  string  $from
      * @param  string  $until
-     * @param  \Mollie\Api\Models\Components\BalanceReportGrouping  $grouping
+     * @param  \Mollie\Api\Models\Components\BalanceReportGrouping|string  $grouping
      * @param  \Mollie\Api\Models\Components\Totals  $totals
      * @param  \Mollie\Api\Models\Components\EntityBalanceReportLinks  $links
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $balanceId, string $timeZone, string $from, string $until, BalanceReportGrouping $grouping, Totals $totals, EntityBalanceReportLinks $links)
+    public function __construct(string $resource, string $balanceId, string $timeZone, string $from, string $until, BalanceReportGrouping|string $grouping, Totals $totals, EntityBalanceReportLinks $links)
     {
         $this->resource = $resource;
         $this->balanceId = $balanceId;

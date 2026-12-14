@@ -16,7 +16,7 @@ namespace Mollie\Api\Models\Components;
  *
  * The field is not present for merchants residing in other countries.
  */
-enum OrganizationVatRegulation: string
+enum OrganizationVatRegulation: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Dutch = 'dutch';
     case British = 'british';

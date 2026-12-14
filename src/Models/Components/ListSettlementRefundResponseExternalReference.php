@@ -14,12 +14,12 @@ class ListSettlementRefundResponseExternalReference
     /**
      * Specifies the reference type
      *
-     * @var ?\Mollie\Api\Models\Components\RefundExternalReferenceTypeResponse $type
+     * @var \Mollie\Api\Models\Components\RefundExternalReferenceTypeResponse|string|null $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\RefundExternalReferenceTypeResponse|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?RefundExternalReferenceTypeResponse $type = null;
+    public RefundExternalReferenceTypeResponse|string|null $type = null;
 
     /**
      * Unique reference from the payment provider
@@ -31,11 +31,11 @@ class ListSettlementRefundResponseExternalReference
     public ?string $id = null;
 
     /**
-     * @param  ?\Mollie\Api\Models\Components\RefundExternalReferenceTypeResponse  $type
+     * @param  \Mollie\Api\Models\Components\RefundExternalReferenceTypeResponse|string|null  $type
      * @param  ?string  $id
      * @phpstan-pure
      */
-    public function __construct(?RefundExternalReferenceTypeResponse $type = null, ?string $id = null)
+    public function __construct(RefundExternalReferenceTypeResponse|string|null $type = null, ?string $id = null)
     {
         $this->type = $type;
         $this->id = $id;

@@ -28,19 +28,19 @@ class GetNextSettlementResponseBody
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\NextSettlementId $id
+     * @var \Mollie\Api\Models\Components\NextSettlementId|string $id
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('id')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\NextSettlementId')]
-    public Components\NextSettlementId $id;
+    public Components\NextSettlementId|string $id;
 
     /**
      *
-     * @var \Mollie\Api\Models\Operations\GetNextSettlementStatus $status
+     * @var \Mollie\Api\Models\Operations\GetNextSettlementStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Operations\GetNextSettlementStatus')]
-    public GetNextSettlementStatus $status;
+    public GetNextSettlementStatus|string $status;
 
     /**
      *
@@ -133,8 +133,8 @@ class GetNextSettlementResponseBody
 
     /**
      * @param  string  $resource
-     * @param  \Mollie\Api\Models\Components\NextSettlementId  $id
-     * @param  \Mollie\Api\Models\Operations\GetNextSettlementStatus  $status
+     * @param  \Mollie\Api\Models\Components\NextSettlementId|string  $id
+     * @param  \Mollie\Api\Models\Operations\GetNextSettlementStatus|string  $status
      * @param  \Mollie\Api\Models\Operations\GetNextSettlementAmount  $amount
      * @param  string  $balanceId
      * @param  \Mollie\Api\Models\Components\SettlementConvenienceLinks  $links
@@ -145,7 +145,7 @@ class GetNextSettlementResponseBody
      * @param  ?string  $invoiceId
      * @phpstan-pure
      */
-    public function __construct(string $resource, Components\NextSettlementId $id, GetNextSettlementStatus $status, GetNextSettlementAmount $amount, string $balanceId, Components\SettlementConvenienceLinks $links, ?string $createdAt = null, ?array $periods = null, ?string $reference = null, ?string $settledAt = null, ?string $invoiceId = null)
+    public function __construct(string $resource, Components\NextSettlementId|string $id, GetNextSettlementStatus|string $status, GetNextSettlementAmount $amount, string $balanceId, Components\SettlementConvenienceLinks $links, ?string $createdAt = null, ?array $periods = null, ?string $reference = null, ?string $settledAt = null, ?string $invoiceId = null)
     {
         $this->resource = $resource;
         $this->id = $id;

@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The Checkout Session's status. */
-enum SessionResponseStatus: string
+enum SessionResponseStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Open = 'open';
     case Completed = 'completed';

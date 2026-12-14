@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The result of the Verification of Payee check. */
-enum VerificationResultEnum: string
+enum VerificationResultEnum: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Match = 'match';
     case NoMatch = 'no-match';

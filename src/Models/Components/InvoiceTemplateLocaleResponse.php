@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The locale used for invoices generated with this template. */
-enum InvoiceTemplateLocaleResponse: string
+enum InvoiceTemplateLocaleResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case EnUS = 'en_US';
     case NLNL = 'nl_NL';

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-enum BalanceCardRegion: string
+enum BalanceCardRegion: string implements \Mollie\Api\Utils\OpenEnum
 {
     case IntraEea = 'intra-eea';
     case IntraEu = 'intra-eu';

@@ -40,11 +40,11 @@ class EntityPayoutResponse
     /**
      * The status of the payout.
      *
-     * @var \Mollie\Api\Models\Components\PayoutStatus $status
+     * @var \Mollie\Api\Models\Components\PayoutStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PayoutStatus')]
-    public PayoutStatus $status;
+    public PayoutStatus|string $status;
 
     /**
      * The reason for the payout's current status.
@@ -66,11 +66,11 @@ class EntityPayoutResponse
     /**
      * Whether this entity was created in live mode or in test mode.
      *
-     * @var \Mollie\Api\Models\Components\Mode $mode
+     * @var \Mollie\Api\Models\Components\Mode|string $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode $mode;
+    public Mode|string $mode;
 
     /**
      * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
@@ -138,10 +138,10 @@ class EntityPayoutResponse
      * @param  string  $resource
      * @param  string  $id
      * @param  string  $balanceId
-     * @param  \Mollie\Api\Models\Components\PayoutStatus  $status
+     * @param  \Mollie\Api\Models\Components\PayoutStatus|string  $status
      * @param  \Mollie\Api\Models\Components\PayoutStatusReason  $statusReason
      * @param  string  $createdAt
-     * @param  \Mollie\Api\Models\Components\Mode  $mode
+     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  ?\Mollie\Api\Models\Components\EntityPayoutResponseLinks  $links
      * @param  ?\Mollie\Api\Models\Components\AmountNullable  $amount
      * @param  ?string  $description
@@ -150,7 +150,7 @@ class EntityPayoutResponse
      * @param  ?string  $canceledAt
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, string $balanceId, PayoutStatus $status, PayoutStatusReason $statusReason, string $createdAt, Mode $mode, ?EntityPayoutResponseLinks $links = null, ?AmountNullable $amount = null, ?string $description = null, ?string $initiatedAt = null, ?string $completedAt = null, ?string $canceledAt = null)
+    public function __construct(string $resource, string $id, string $balanceId, PayoutStatus|string $status, PayoutStatusReason $statusReason, string $createdAt, Mode|string $mode, ?EntityPayoutResponseLinks $links = null, ?AmountNullable $amount = null, ?string $description = null, ?string $initiatedAt = null, ?string $completedAt = null, ?string $canceledAt = null)
     {
         $this->resource = $resource;
         $this->id = $id;

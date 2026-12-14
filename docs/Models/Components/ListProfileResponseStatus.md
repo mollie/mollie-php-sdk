@@ -9,6 +9,8 @@ The profile status determines whether the profile is able to receive live paymen
 
 ## Values
 
+Known values use native enum cases. An unrecognized value is returned as a `string` and can be passed back to the SDK.
+
 | Name         | Value        |
 | ------------ | ------------ |
 | `Unverified` | unverified   |

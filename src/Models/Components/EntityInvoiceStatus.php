@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** Status of the invoice. */
-enum EntityInvoiceStatus: string
+enum EntityInvoiceStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Open = 'open';
     case Paid = 'paid';

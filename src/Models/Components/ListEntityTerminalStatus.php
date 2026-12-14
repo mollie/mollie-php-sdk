@@ -10,7 +10,7 @@ namespace Mollie\Api\Models\Components;
 
 
 /** The status of the terminal. */
-enum ListEntityTerminalStatus: string
+enum ListEntityTerminalStatus: string implements \Mollie\Api\Utils\OpenEnum
 {
     case Pending = 'pending';
     case Active = 'active';

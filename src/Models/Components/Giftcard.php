@@ -39,11 +39,11 @@ class Giftcard
 
     /**
      *
-     * @var \Mollie\Api\Models\Components\GiftcardStatus $status
+     * @var \Mollie\Api\Models\Components\GiftcardStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\GiftcardStatus')]
-    public GiftcardStatus $status;
+    public GiftcardStatus|string $status;
 
     /**
      * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
@@ -58,11 +58,11 @@ class Giftcard
      * @param  string  $resource
      * @param  string  $id
      * @param  string  $description
-     * @param  \Mollie\Api\Models\Components\GiftcardStatus  $status
+     * @param  \Mollie\Api\Models\Components\GiftcardStatus|string  $status
      * @param  \Mollie\Api\Models\Components\GiftcardLinks  $links
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, string $description, GiftcardStatus $status, GiftcardLinks $links)
+    public function __construct(string $resource, string $id, string $description, GiftcardStatus|string $status, GiftcardLinks $links)
     {
         $this->resource = $resource;
         $this->id = $id;
