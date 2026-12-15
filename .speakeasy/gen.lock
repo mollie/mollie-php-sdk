@@ -5,15 +5,15 @@ management:
   docVersion: 1.0.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 1.3.0
-  configChecksum: 6af29913a7cb6e082aee0baa5fdf5328
+  releaseVersion: 1.3.1
+  configChecksum: 06b4dcd37c64d3a58049d64f22645a7c
   repoURL: https://github.com/mollie/mollie-php-sdk.git
   installationURL: https://github.com/mollie/mollie-php-sdk.git
   published: true
 persistentEdits:
-  generation_id: 7ce15d54-2a88-413b-8217-49309a5f13c6
-  pristine_commit_hash: 34b98a186aa2ddbd6092b23a73f7d2d7e499aaff
-  pristine_tree_hash: df1b30b1f9567f1b42628916bf978f82a134ee79
+  generation_id: 60a68735-4706-4554-a1bd-20626ad9541d
+  pristine_commit_hash: e1d05ad7f7eabe312636ff1858f56773a27951cc
+  pristine_tree_hash: 7806733b112dba687a09658db83eefae6b9ec377
 features:
   php:
     core: 3.9.31
@@ -8864,8 +8864,8 @@ trackedFiles:
     pristine_git_object: 4f72630cdef0ef2ea07c027f2970924cd804f561
   src/SDKConfiguration.php:
     id: 9d60ab0bec0b
-    last_write_checksum: sha1:f8bf539e8b36caf787daec1baa9fa352c2b2c904
-    pristine_git_object: 34243a246bfc5608db8e07f9cf134649cb2f31cb
+    last_write_checksum: sha1:54d2cadecee76f6474a85851e142f5f92b50c5b1
+    pristine_git_object: b31b833f413a66cd44aef7bb4ede6a01cdf47911
   src/SalesInvoices.php:
     id: 93b8c09dc420
     last_write_checksum: sha1:0fd5805316bdd74670c484ea308b9b3dfc83c4e1
@@ -14316,4 +14316,3 @@ examples:
         "401":
           application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
 examplesVersion: 1.0.2
-releaseNotes: "## Php SDK Changes:\n* `client->settlements->listPayments()`:  `response.Embedded->payments[]->customerId` **Changed** (Breaking ⚠️)\n* `client->webhook-events->get()`:  `response.Embedded->entity->union(payment-response)->customerId` **Changed** (Breaking ⚠️)\n* `client->payments->create()`: \n  *  `request->body->customerId` **Changed**\n  *  `response.customerId` **Changed** (Breaking ⚠️)\n* `client->payments->list()`:  `response.Embedded->payments[]->customerId` **Changed** (Breaking ⚠️)\n* `client->payments->get()`:  `response.customerId` **Changed** (Breaking ⚠️)\n* `client->payments->update()`:  `response.customerId` **Changed** (Breaking ⚠️)\n* `client->payments->cancel()`:  `response.customerId` **Changed** (Breaking ⚠️)\n* `client->payment-links->listPayments()`:  `response.Embedded->payments[]->customerId` **Changed** (Breaking ⚠️)\n* `client->customers->createPayment()`: \n  *  `request->body->customerId` **Changed**\n  *  `response.customerId` **Changed** (Breaking ⚠️)\n* `client->customers->listPayments()`:  `response.Embedded->payments[]->customerId` **Changed** (Breaking ⚠️)\n* `client->subscriptions->listPayments()`:  `response.Embedded->payments[]->customerId` **Changed** (Breaking ⚠️)\n"
