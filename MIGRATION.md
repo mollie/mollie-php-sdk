@@ -291,8 +291,8 @@ foreach ($response as $page) {
 |---|---|
 | `$payment->refunds()` / `$mollie->paymentRefunds->createForId($paymentId, ...)` / `->pageForId($paymentId, ...)` | `$sdk->refunds->create(new Operations\CreateRefundRequest(paymentId: ..., body: ...))` / `$sdk->refunds->list(new Operations\ListRefundsRequest(paymentId: ...))` |
 | `$mollie->paymentCaptures->getForId($paymentId, $captureId)` / `->pageForId($paymentId, ...)` | `$sdk->captures->get(new Operations\GetCaptureRequest(paymentId: ..., captureId: ...))` / `$sdk->captures->list(...)` |
-| `$mollie->paymentChargebacks->getForId($paymentId, $chargebackId)` | `$sdk->chargebacks->get(new Operations\GetPaymentChargebackRequest(paymentId: ..., chargebackId: ...))` |
-| `$mollie->paymentRoutes->createForId($paymentId, ...)` | `$sdk->delayedRouting->create(new Operations\CreateDelayedRouteRequest(paymentId: ..., body: ...))` |
+| `$mollie->paymentChargebacks->getForId($paymentId, $chargebackId)` | `$sdk->chargebacks->get(new Operations\GetChargebackRequest(paymentId: ..., chargebackId: ...))` |
+| `$mollie->paymentRoutes->createForId($paymentId, ...)` | `$sdk->delayedRouting->create(new Operations\PaymentCreateRouteRequest(paymentId: ..., body: ...))` |
 | `$profile->methods()` / `$mollie->profileMethods->listForId($profileId, ...)` | `$sdk->methods->list(new Operations\ListMethodsRequest(profileId: ...))` |
 | `$mollie->mandates->createForId($customerId, ...)` | `$sdk->mandates->create(new Operations\CreateMandateRequest(customerId: ..., body: ...))` |
 | `$mollie->subscriptions->createFor($customer, ...)` | `$sdk->subscriptions->create(new Operations\CreateSubscriptionRequest(customerId: ..., body: ...))` |
@@ -301,6 +301,29 @@ foreach ($response as $page) {
 | `$mollie->paymentLinkPayments->pageForId($paymentLinkId)` | `$sdk->paymentLinks->listPayments(new Operations\GetPaymentLinkPaymentsRequest(paymentLinkId: ...))` *(stays nested under PaymentLinks, not flattened)* |
 
 Not every parent/child relationship is flattened into its own top-level class: customer payments, payment-link payments, settlement sub-lists, and subscription payments remain methods on their parent's resource class (`Customers::createPayment()`/`listPayments()`, `PaymentLinks::listPayments()`, `Settlements::listPayments()`/`listCaptures()`/`listRefunds()`/`listChargebacks()`, `Subscriptions::listPayments()`). Refunds, Captures, Chargebacks, and delayed routing (payment routes) are the ones that became fully independent top-level classes. Check the [Available Resources and Operations](README.md#available-resources-and-operations) section of the new SDK's README for the authoritative, per-resource method list.
+
+### Embedding related resources via the `embed` parameter
+
+The legacy SDK's nested-resource convenience methods (`$payment->refunds()`, `$payment->captures()`, `$payment->chargebacks()`, and the reverse `$refund->payment`, `$capture->payment`, `$chargeback->payment`) each make a separate follow-up API call. The new SDK has no equivalent convenience methods (see above), but `Get payment`, `Get capture`, `Get refund`, and `Get chargeback` all accept an `embed` query parameter that returns the related resources inline in the same response, avoiding the extra round trip:
+
+```php
+// New — captures/refunds/chargebacks embedded in a single call
+$response = $sdk->payments->get(
+    new Operations\GetPaymentRequest(paymentId: 'tr_xxx', embed: 'captures,refunds,chargebacks'),
+);
+
+$captures = $response->paymentResponseEmbedded->embedded?->captures ?? [];
+$refunds = $response->paymentResponseEmbedded->embedded?->refunds ?? [];
+$chargebacks = $response->paymentResponseEmbedded->embedded?->chargebacks ?? [];
+
+// New — the reverse direction: the parent payment embedded on a capture/refund/chargeback
+$response = $sdk->refunds->get(
+    new Operations\GetRefundRequest(paymentId: 'tr_xxx', refundId: 're_xxx', embed: 'payment'),
+);
+$payment = $response->refundResponseEmbedded->embedded?->payment;
+```
+
+Note the response wrapper property differs per operation and does not match the plain (non-embedded) response property used elsewhere in this guide: `Payments::get()` returns `paymentResponseEmbedded` (not `paymentResponse`), `Captures::get()` returns `captureResponseEmbedded`, `Refunds::get()` returns `refundResponseEmbedded`, and `Chargebacks::get()` returns `entityChargebackEmbedded`. In every case the actual embedded data sits one level deeper, under `->embedded->captures`, `->embedded->refunds`, `->embedded->chargebacks`, or `->embedded->payment` depending on the operation.
 
 ## camelCase field naming
 
@@ -591,6 +614,7 @@ Only the legacy SDK ships dedicated testing helpers: `MollieApiClient::fake([...
 | `InvoiceTemplates` | Create, list, get, update, and delete reusable sales-invoice templates. |
 | `Files` | Upload, retrieve, and list files (e.g. supporting documents attached to other resources). |
 | `Reports` | Create and retrieve generated financial reports. |
+| `ResellPricing` | Manage pricing segments and client-specific rates for large partners: create, list, get, update, and delete pricing segments and their base/segment rates, list and manage clients within a segment, and assign or detach a client from a pricing segment. |
 | `TaxSchemes` | Create, list, get, update, and delete tax schemes for sales invoices. |
 | `Transfers` | Create and get generic Connect transfers (distinct from `DraftTransfers`/`BalanceTransfers`). |
 | `UnmatchedCreditTransfers` | List, get, match, and return unmatched incoming bank credit transfers. |
