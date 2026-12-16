@@ -47,6 +47,8 @@ class Client
 
     public BalanceTransfers $balanceTransfers;
 
+    public ResellPricing $resellPricing;
+
     public InvoiceTemplates $invoiceTemplates;
 
     public TaxSchemes $taxSchemes;
@@ -126,6 +128,7 @@ class Client
         $this->webhooks = new Webhooks($this->sdkConfiguration);
         $this->webhookEvents = new WebhookEvents($this->sdkConfiguration);
         $this->balanceTransfers = new BalanceTransfers($this->sdkConfiguration);
+        $this->resellPricing = new ResellPricing($this->sdkConfiguration);
         $this->invoiceTemplates = new InvoiceTemplates($this->sdkConfiguration);
         $this->taxSchemes = new TaxSchemes($this->sdkConfiguration);
         $this->payments = new Payments($this->sdkConfiguration);

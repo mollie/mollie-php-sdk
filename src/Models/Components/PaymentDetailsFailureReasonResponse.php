@@ -9,7 +9,15 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
-/** A failure code to help understand why the payment failed. */
+/**
+ * A failure code to help understand why the payment failed.
+ *
+ *
+ * Note: `Unknown reason` is a PPRO-specific fallback value and is returned
+ * as-is (title case, with a space), unlike every other value in this enum.
+ * It's distinct from `unknown_reason`, which is the equivalent fallback for
+ * card payments.
+ */
 enum PaymentDetailsFailureReasonResponse: string implements \Mollie\Api\Utils\OpenEnum
 {
     case AuthenticationAbandoned = 'authentication_abandoned';
@@ -20,11 +28,14 @@ enum PaymentDetailsFailureReasonResponse: string implements \Mollie\Api\Utils\Op
     case CardExpired = 'card_expired';
     case InactiveCard = 'inactive_card';
     case InsufficientFunds = 'insufficient_funds';
+    case InvalidAccount = 'invalid_account';
     case InvalidCvv = 'invalid_cvv';
     case InvalidCardHolderName = 'invalid_card_holder_name';
     case InvalidCardNumber = 'invalid_card_number';
     case InvalidCardType = 'invalid_card_type';
     case PossibleFraud = 'possible_fraud';
     case RefusedByIssuer = 'refused_by_issuer';
-    case UnknownReason = 'unknown_reason';
+    case ShopperBlockedCard = 'shopper_blocked_card';
+    case UnknownReasonLower = 'unknown_reason';
+    case UnknownReasonMixed = 'Unknown reason';
 }

@@ -349,6 +349,12 @@ class PaymentDetails
     /**
      * A failure code to help understand why the payment failed.
      *
+     *
+     * Note: `Unknown reason` is a PPRO-specific fallback value and is returned
+     * as-is (title case, with a space), unlike every other value in this enum.
+     * It's distinct from `unknown_reason`, which is the equivalent fallback for
+     * card payments.
+     *
      * @var \Mollie\Api\Models\Components\PaymentDetailsFailureReasonResponse|string|null $failureReason
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('failureReason')]

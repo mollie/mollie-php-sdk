@@ -365,12 +365,12 @@ class Payments
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Mollie\Api\Models\Components\PaymentResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Mollie\Api\Models\Components\PaymentResponseEmbedded', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\GetPaymentResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
                     rawResponse: $httpResponse,
-                    paymentResponse: $obj);
+                    paymentResponseEmbedded: $obj);
 
                 return $response;
             } else {

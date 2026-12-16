@@ -247,7 +247,7 @@ $response = $sdk->refunds->get(
     request: $request
 );
 
-if ($response->refundResponse !== null) {
+if ($response->refundResponseEmbedded !== null) {
     // handle response
 }
 ```

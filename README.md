@@ -419,6 +419,25 @@ If you don't pass an `idempotencyKey` yourself on a non-GET request, the SDK aut
 * [create](docs/sdks/reports/README.md#create) - Create report
 * [get](docs/sdks/reports/README.md#get) - Get report
 
+### [ResellPricing](docs/sdks/resellpricing/README.md)
+
+* [list](docs/sdks/resellpricing/README.md#list) - List pricing segments
+* [create](docs/sdks/resellpricing/README.md#create) - Create pricing segment
+* [get](docs/sdks/resellpricing/README.md#get) - Get pricing segment
+* [update](docs/sdks/resellpricing/README.md#update) - Update pricing segment
+* [delete](docs/sdks/resellpricing/README.md#delete) - Delete pricing segment
+* [listSegmentRates](docs/sdks/resellpricing/README.md#listsegmentrates) - List segment pricing rates
+* [updateSegmentRate](docs/sdks/resellpricing/README.md#updatesegmentrate) - Update segment pricing rate
+* [deleteSegmentRate](docs/sdks/resellpricing/README.md#deletesegmentrate) - Reset segment pricing rate
+* [listSegmentClients](docs/sdks/resellpricing/README.md#listsegmentclients) - List segment clients
+* [listRates](docs/sdks/resellpricing/README.md#listrates) - List pricing rates
+* [updateRate](docs/sdks/resellpricing/README.md#updaterate) - Update base pricing rate
+* [deleteRate](docs/sdks/resellpricing/README.md#deleterate) - Reset base pricing rate
+* [listClients](docs/sdks/resellpricing/README.md#listclients) - List partner clients
+* [listClientRates](docs/sdks/resellpricing/README.md#listclientrates) - List client pricing rates
+* [getClient](docs/sdks/resellpricing/README.md#getclient) - Get partner client
+* [updateClientSegment](docs/sdks/resellpricing/README.md#updateclientsegment) - Update client segment association
+
 ### [SalesInvoices](docs/sdks/salesinvoices/README.md)
 
 * [create](docs/sdks/salesinvoices/README.md#create) - Create sales invoice

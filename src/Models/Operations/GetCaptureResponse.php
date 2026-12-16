@@ -35,22 +35,22 @@ class GetCaptureResponse
     /**
      * The capture object.
      *
-     * @var ?\Mollie\Api\Models\Components\CaptureResponse $captureResponse
+     * @var ?\Mollie\Api\Models\Components\CaptureResponseEmbedded $captureResponseEmbedded
      */
-    public ?Components\CaptureResponse $captureResponse = null;
+    public ?Components\CaptureResponseEmbedded $captureResponseEmbedded = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\Mollie\Api\Models\Components\CaptureResponse  $captureResponse
+     * @param  ?\Mollie\Api\Models\Components\CaptureResponseEmbedded  $captureResponseEmbedded
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\CaptureResponse $captureResponse = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\CaptureResponseEmbedded $captureResponseEmbedded = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;
         $this->rawResponse = $rawResponse;
-        $this->captureResponse = $captureResponse;
+        $this->captureResponseEmbedded = $captureResponseEmbedded;
     }
 }

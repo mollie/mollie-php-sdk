@@ -35,22 +35,22 @@ class GetChargebackResponse
     /**
      * The chargeback object.
      *
-     * @var ?\Mollie\Api\Models\Components\EntityChargeback $entityChargeback
+     * @var ?\Mollie\Api\Models\Components\EntityChargebackEmbedded $entityChargebackEmbedded
      */
-    public ?Components\EntityChargeback $entityChargeback = null;
+    public ?Components\EntityChargebackEmbedded $entityChargebackEmbedded = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\Mollie\Api\Models\Components\EntityChargeback  $entityChargeback
+     * @param  ?\Mollie\Api\Models\Components\EntityChargebackEmbedded  $entityChargebackEmbedded
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\EntityChargeback $entityChargeback = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\EntityChargebackEmbedded $entityChargebackEmbedded = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;
         $this->rawResponse = $rawResponse;
-        $this->entityChargeback = $entityChargeback;
+        $this->entityChargebackEmbedded = $entityChargebackEmbedded;
     }
 }

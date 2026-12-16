@@ -120,12 +120,12 @@ class Chargebacks
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Mollie\Api\Models\Components\EntityChargeback', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Mollie\Api\Models\Components\EntityChargebackEmbedded', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\GetChargebackResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
                     rawResponse: $httpResponse,
-                    entityChargeback: $obj);
+                    entityChargebackEmbedded: $obj);
 
                 return $response;
             } else {
