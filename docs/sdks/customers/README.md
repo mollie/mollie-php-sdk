@@ -73,10 +73,10 @@ if ($response->customerResponse !== null) {
 
 ### Errors
 
-| Error Type           | Status Code          | Content Type         |
-| -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 401, 404, 429        | application/hal+json |
-| Errors\APIException  | 4XX, 5XX             | \*/\*                |
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\ErrorResponse    | 400, 401, 404, 422, 429 | application/hal+json    |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
 
 ## list
 
@@ -196,10 +196,10 @@ if ($response->customerResponse !== null) {
 
 ### Errors
 
-| Error Type           | Status Code          | Content Type         |
-| -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 401, 404, 429        | application/hal+json |
-| Errors\APIException  | 4XX, 5XX             | \*/\*                |
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\ErrorResponse    | 400, 401, 404, 422, 429 | application/hal+json    |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
 
 ## update
 
@@ -304,7 +304,7 @@ if ($response->customerResponse !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 401, 404, 429        | application/hal+json |
+| Errors\ErrorResponse | 400, 401, 404, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## delete
@@ -364,7 +364,7 @@ if ($response->statusCode === 200) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 401, 404, 429        | application/hal+json |
+| Errors\ErrorResponse | 400, 401, 404, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## createPayment
@@ -2500,11 +2500,11 @@ if ($response->paymentResponse !== null) {
 
 ### Errors
 
-| Error Type           | Status Code          | Content Type         |
-| -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 401, 422, 429        | application/hal+json |
-| Errors\ErrorResponse | 503                  | application/hal+json |
-| Errors\APIException  | 4XX, 5XX             | \*/\*                |
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\ErrorResponse    | 400, 401, 404, 422, 429 | application/hal+json    |
+| Errors\ErrorResponse    | 503                     | application/hal+json    |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
 
 ## listPayments
 
@@ -2652,7 +2652,7 @@ foreach ($responses as $response) {
 
 ### Errors
 
-| Error Type           | Status Code          | Content Type         |
-| -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 400, 401, 429        | application/hal+json |
-| Errors\APIException  | 4XX, 5XX             | \*/\*                |
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\ErrorResponse    | 400, 401, 404, 422, 429 | application/hal+json    |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |

@@ -184,7 +184,7 @@ foreach ($responses as $response) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 401, 403, 429        | application/hal+json |
+| Errors\ErrorResponse | 400, 401, 403, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## get
@@ -244,10 +244,10 @@ if ($response->entityTaxScheme !== null) {
 
 ### Errors
 
-| Error Type           | Status Code          | Content Type         |
-| -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 401, 403, 404, 429   | application/hal+json |
-| Errors\APIException  | 4XX, 5XX             | \*/\*                |
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\ErrorResponse    | 400, 401, 403, 404, 429 | application/hal+json    |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
 
 ## update
 
@@ -315,10 +315,10 @@ if ($response->statusCode === 200) {
 
 ### Errors
 
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| Errors\ErrorResponse    | 401, 403, 404, 422, 429 | application/hal+json    |
-| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\ErrorResponse         | 400, 401, 403, 404, 422, 429 | application/hal+json         |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
 ## delete
 
@@ -378,7 +378,7 @@ if ($response->statusCode === 200) {
 
 ### Errors
 
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| Errors\ErrorResponse    | 401, 403, 404, 409, 429 | application/hal+json    |
-| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\ErrorResponse         | 400, 401, 403, 404, 409, 429 | application/hal+json         |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |

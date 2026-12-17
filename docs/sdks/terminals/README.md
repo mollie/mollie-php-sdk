@@ -172,7 +172,7 @@ if ($response->entityTerminal !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 401, 404, 429        | application/hal+json |
+| Errors\ErrorResponse | 400, 401, 404, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## terminalsRequestPairingCode
@@ -238,10 +238,10 @@ if ($response->entityPairingCode !== null) {
 
 ### Errors
 
-| Error Type           | Status Code          | Content Type         |
-| -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 401, 403, 422, 429   | application/hal+json |
-| Errors\APIException  | 4XX, 5XX             | \*/\*                |
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\ErrorResponse    | 400, 401, 403, 422, 429 | application/hal+json    |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
 
 ## terminalsListPairingCodes
 
@@ -373,7 +373,7 @@ if ($response->entityPairingCode !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 401, 404, 429        | application/hal+json |
+| Errors\ErrorResponse | 400, 401, 404, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |
 
 ## terminalsRevokePairingCode
@@ -437,7 +437,7 @@ if ($response->entityPairingCode !== null) {
 
 ### Errors
 
-| Error Type           | Status Code          | Content Type         |
-| -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 401, 404, 422, 429   | application/hal+json |
-| Errors\APIException  | 4XX, 5XX             | \*/\*                |
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\ErrorResponse    | 400, 401, 404, 422, 429 | application/hal+json    |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |

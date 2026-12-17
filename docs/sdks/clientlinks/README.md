@@ -234,7 +234,7 @@ if ($response->clientLinkResponse !== null) {
 
 ### Errors
 
-| Error Type           | Status Code          | Content Type         |
-| -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 401, 404, 422, 429   | application/hal+json |
-| Errors\APIException  | 4XX, 5XX             | \*/\*                |
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\ErrorResponse    | 400, 401, 404, 422, 429 | application/hal+json    |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |

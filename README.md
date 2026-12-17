@@ -798,10 +798,10 @@ By default an API error will raise a `Errors\APIException` exception, which has 
 
 When custom error responses are specified for an operation, the SDK may also throw their associated exception. You can refer to respective *Errors* tables in SDK docs for more details on possible exception types for each operation. For example, the `generate` method throws the following exceptions:
 
-| Error Type           | Status Code | Content Type         |
-| -------------------- | ----------- | -------------------- |
-| Errors\ErrorResponse | 401, 429    | application/hal+json |
-| Errors\APIException  | 4XX, 5XX    | \*/\*                |
+| Error Type           | Status Code   | Content Type         |
+| -------------------- | ------------- | -------------------- |
+| Errors\ErrorResponse | 400, 401, 429 | application/hal+json |
+| Errors\APIException  | 4XX, 5XX      | \*/\*                |
 
 ### Example
 

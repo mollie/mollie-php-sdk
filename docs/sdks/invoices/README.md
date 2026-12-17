@@ -254,5 +254,5 @@ if ($response->entityInvoice !== null) {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 401, 404, 429        | application/hal+json |
+| Errors\ErrorResponse | 400, 401, 404, 429   | application/hal+json |
 | Errors\APIException  | 4XX, 5XX             | \*/\*                |

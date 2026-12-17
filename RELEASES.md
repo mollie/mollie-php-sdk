@@ -149,3 +149,13 @@ Based on:
 - [php v1.3.2] .
 ### Releases
 - [Composer v1.3.2] https://packagist.org/packages/mollie/php#v1.3.2 - .
+
+## 2026-12-17 08:13:26
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.5 (2.973.3) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [php v1.3.3] .
+### Releases
+- [Composer v1.3.3] https://packagist.org/packages/mollie/php#v1.3.3 - .

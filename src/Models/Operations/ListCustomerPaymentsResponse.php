@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Mollie\Api\Models\Operations;
 
-
+use Mollie\Api\Models\Components;
 class ListCustomerPaymentsResponse
 {
     /**
@@ -35,9 +35,9 @@ class ListCustomerPaymentsResponse
     /**
      * A list of payment objects.
      *
-     * @var ?\Mollie\Api\Models\Operations\ListCustomerPaymentsResponseBody $object
+     * @var ?\Mollie\Api\Models\Components\TwoHundred $twoHundred
      */
-    public ?ListCustomerPaymentsResponseBody $object = null;
+    public ?Components\TwoHundred $twoHundred = null;
 
     /**
      * @var \Closure(string): ?ListCustomerPaymentsResponse $next
@@ -47,15 +47,15 @@ class ListCustomerPaymentsResponse
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\Mollie\Api\Models\Operations\ListCustomerPaymentsResponseBody  $object
+     * @param  ?\Mollie\Api\Models\Components\TwoHundred  $twoHundred
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?ListCustomerPaymentsResponseBody $object = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\TwoHundred $twoHundred = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;
         $this->rawResponse = $rawResponse;
-        $this->object = $object;
+        $this->twoHundred = $twoHundred;
     }
     /**
      * @param  string  $name

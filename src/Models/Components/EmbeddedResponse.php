@@ -6,10 +6,10 @@
 
 declare(strict_types=1);
 
-namespace Mollie\Api\Models\Operations;
+namespace Mollie\Api\Models\Components;
 
-use Mollie\Api\Models\Components;
-class ListCustomerPaymentsEmbedded
+
+class EmbeddedResponse
 {
     /**
      * An array of payment objects.

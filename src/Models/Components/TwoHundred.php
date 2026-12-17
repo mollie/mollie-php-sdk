@@ -6,11 +6,11 @@
 
 declare(strict_types=1);
 
-namespace Mollie\Api\Models\Operations;
+namespace Mollie\Api\Models\Components;
 
-use Mollie\Api\Models\Components;
-/** ListSubscriptionPaymentsResponseBody - A list of payment objects. */
-class ListSubscriptionPaymentsResponseBody
+
+/** TwoHundred - A list of payment objects. */
+class TwoHundred
 {
     /**
      * The number of items in this result set. If more items are available, a `_links.next` URL will be present in the result
@@ -27,11 +27,11 @@ class ListSubscriptionPaymentsResponseBody
 
     /**
      *
-     * @var \Mollie\Api\Models\Operations\ListSubscriptionPaymentsEmbedded $embedded
+     * @var \Mollie\Api\Models\Components\EmbeddedResponse $embedded
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('_embedded')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Operations\ListSubscriptionPaymentsEmbedded')]
-    public ListSubscriptionPaymentsEmbedded $embedded;
+    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EmbeddedResponse')]
+    public EmbeddedResponse $embedded;
 
     /**
      * Links to help navigate through the lists of items. Every URL object will contain an `href` and a `type` field.
@@ -40,15 +40,15 @@ class ListSubscriptionPaymentsResponseBody
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('_links')]
     #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ListLinks')]
-    public Components\ListLinks $links;
+    public ListLinks $links;
 
     /**
      * @param  int  $count
-     * @param  \Mollie\Api\Models\Operations\ListSubscriptionPaymentsEmbedded  $embedded
+     * @param  \Mollie\Api\Models\Components\EmbeddedResponse  $embedded
      * @param  \Mollie\Api\Models\Components\ListLinks  $links
      * @phpstan-pure
      */
-    public function __construct(int $count, ListSubscriptionPaymentsEmbedded $embedded, Components\ListLinks $links)
+    public function __construct(int $count, EmbeddedResponse $embedded, ListLinks $links)
     {
         $this->count = $count;
         $this->embedded = $embedded;
