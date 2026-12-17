@@ -26,11 +26,11 @@ class SDKConfiguration
 
     public string $openapiDocVersion = '1.0.0';
 
-    public string $sdkVersion = '1.3.4';
+    public string $sdkVersion = '1.3.5';
 
-    public string $genVersion = '2.973.3';
+    public string $genVersion = '2.973.6';
 
-    public string $userAgent = 'speakeasy-sdk/php 1.3.4 2.973.3 1.0.0 mollie/php';
+    public string $userAgent = 'speakeasy-sdk/php 1.3.5 2.973.6 1.0.0 mollie/php';
     /** @var array<string, array<string, array<string, mixed>>> */
     public ?array $globals = [
         'parameters' => [],

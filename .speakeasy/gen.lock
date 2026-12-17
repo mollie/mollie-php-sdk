@@ -3,25 +3,25 @@ id: 8085559b-db8e-44c9-a067-29cf9df16cc4
 management:
   docChecksum: 2e36357ff5aa3062eb12e41ddd504744
   docVersion: 1.0.0
-  speakeasyVersion: 1.814.5
-  generationVersion: 2.973.3
-  releaseVersion: 1.3.4
-  configChecksum: b22244504036ec5a9186fab856dd32cd
+  speakeasyVersion: 1.814.6
+  generationVersion: 2.973.6
+  releaseVersion: 1.3.5
+  configChecksum: a1afebb019d2db8fda1ef4dadffb6ef4
   repoURL: https://github.com/mollie/mollie-php-sdk.git
   installationURL: https://github.com/mollie/mollie-php-sdk.git
   published: true
 persistentEdits:
-  generation_id: 4b1e133a-096d-4412-8696-117ea7dc795b
-  pristine_commit_hash: 8c5790e9b1fb2dae5813bbb0e4780e1eb694dbd2
-  pristine_tree_hash: 7410fc1a449bf1e7710b730407a70df943db0b0a
+  generation_id: 19edd2ec-9735-442e-8049-e03bb6d290ab
+  pristine_commit_hash: d377e4bf8d63709602d6135f082de99a19b82aee
+  pristine_tree_hash: 18114de92d4810382e75597560a67934d8bd82a3
 features:
   php:
-    core: 3.9.31
+    core: 3.10.1
     deprecations: 2.81.1
     flattening: 2.81.2
     globalSecurity: 2.81.12
     globalServerURLs: 2.83.1
-    globals: 2.82.2
+    globals: 2.82.3
     groups: 2.81.3
     inputOutputModels: 2.83.0
     methodArguments: 0.1.0
@@ -31,8 +31,8 @@ features:
     openEnums: 0.1.1
     pagination: 0.1.5
     responseFormat: 0.1.0
-    retries: 0.1.5
-    unions: 0.1.12
+    retries: 0.1.9
+    unions: 0.2.0
 trackedFiles:
   .gitattributes:
     id: 24139dae6567
@@ -4904,8 +4904,8 @@ trackedFiles:
     pristine_git_object: 9d847a10042a2e3ef8ba732ab67f038a6cd3c4ed
   src/ClientBuilder.php:
     id: 132c945c6c37
-    last_write_checksum: sha1:dc1674e548761b3cdd182a6f816af81a435e3025
-    pristine_git_object: fffa00cd15aaeee477a027fb66d7b1b2b360859d
+    last_write_checksum: sha1:fca08f737a37e115e0e6f5ddae420c572effdba2
+    pristine_git_object: 9a5261967eba196ff9c218d01d04465c861cfda8
   src/ClientLinks.php:
     id: 78af6b97cacc
     last_write_checksum: sha1:574b511b5daeefeeb2c2338096464d46c8e53d82
@@ -4980,8 +4980,8 @@ trackedFiles:
     pristine_git_object: 322b11a2924fd12d917601d98cc01ccf607ccd6f
   src/Hooks/SDKHooks.php:
     id: d31b27b84f0b
-    last_write_checksum: sha1:b92edc2d22ac06e197e9cc1b7857133b4f8614d1
-    pristine_git_object: 91eca2f912579b94cc3034557fc141ea36a3ec3b
+    last_write_checksum: sha1:c9dbf89ea57b5502961673cc185843fa69803f6c
+    pristine_git_object: a335e4f28414d762d9a66d823f63d79050f08cd4
   src/Hooks/SDKInitHook.php:
     id: 16729a806274
     last_write_checksum: sha1:8b0ab4f48dabc77dd809afaa16f9632cb5936e20
@@ -9672,8 +9672,8 @@ trackedFiles:
     pristine_git_object: 3e82ff12a72fd18ddeedf6b6bf5d3c5f4e603e80
   src/SDKConfiguration.php:
     id: 9d60ab0bec0b
-    last_write_checksum: sha1:30ae6f3dc5b0330c3ce0b1bcfefad3c57d61a263
-    pristine_git_object: 88c9bceaf233d56e88947ba158588ac7c5432c0c
+    last_write_checksum: sha1:c6e596a0a9951051bf48ab57853bdda1115bd8d3
+    pristine_git_object: a2d6a9b0d959869959308ddd55d555675f6509a2
   src/SalesInvoices.php:
     id: 93b8c09dc420
     last_write_checksum: sha1:255881d17c818cc4d27989291630b7e703624f19
@@ -9812,8 +9812,8 @@ trackedFiles:
     pristine_git_object: 196937335ae4aa78650848e61583a377afbbeaa3
   src/Utils/Retry/RetryUtils.php:
     id: 28597380e832
-    last_write_checksum: sha1:786850929e83beb532b1fde7f60fae8690b79c5f
-    pristine_git_object: 48186313fb46f90280e48bc7eece7b5d03069406
+    last_write_checksum: sha1:814231050bfb6e73cfa818a4a0e31b33b7dacf8c
+    pristine_git_object: 94292c5b5617358eb89af9b5af3f34a039f65fdf
   src/Utils/Retry/TemporaryError.php:
     id: d58c3851b91f
     last_write_checksum: sha1:3e81487dee752024f5dbb10cc17cd4e93a80f4fa
@@ -9840,16 +9840,16 @@ trackedFiles:
     pristine_git_object: 55a3e9d1e33a0e69137e81b83df34c18e493146d
   src/Utils/UnionHandler.php:
     id: 5a76a946fe85
-    last_write_checksum: sha1:ffb323d8f7639347356380ee0e290beb8f0a3a1e
-    pristine_git_object: b3c1aee2b0eac71a82359915921504658d38c600
+    last_write_checksum: sha1:09b3c819d0ca29f748a2f77abc1ae0c94ae26fb6
+    pristine_git_object: f1d2951fe6c9c4f657c4eac56469c8f23b74e911
   src/Utils/UnionMatchContext.php:
     id: fa1a2eb749a0
     last_write_checksum: sha1:0744cdfc0409da0c9ec637176ef7af08b5ab5d52
     pristine_git_object: e21e97fb5c3010920c3c2c782ed24f87817682f7
   src/Utils/Utils.php:
     id: c902f57e2422
-    last_write_checksum: sha1:2bf4af1e6f1e31da0e8df7ecde2c6053c3814f87
-    pristine_git_object: ae10c17ba050819ac09a9baa5b2a48505dcc2089
+    last_write_checksum: sha1:52c028f0f5119b576b8502d70bdd3629ed6ce7e7
+    pristine_git_object: 560bb75283c774ded6ac0c65c4af38fb612e67bb
   src/VerifyPayee.php:
     id: 213fec9c2657
     last_write_checksum: sha1:0f30b9cdb3890bb6cfe4156e205b0b1f0175b9a8
@@ -15706,6 +15706,3 @@ examples:
         "400":
           application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Php SDK Changes:
-  * `client->mandates->revoke()`:  `error.status[410]` **Added**

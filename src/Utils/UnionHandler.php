@@ -68,7 +68,7 @@ final class UnionHandler implements SubscribingHandlerInterface
     ): mixed {
         if (is_array($data) && $this->hasOpenEnum($type, true)) {
             if ($data === []) {
-                return [];
+                return $context->getNavigator()->accept($data, $this->emptyArrayType($type));
             }
             foreach ($this->membersForCollection($type['params'], $data) as $member) {
                 if ($this->matchesCollectionItem($member, $data)) {
@@ -96,7 +96,7 @@ final class UnionHandler implements SubscribingHandlerInterface
                     return $this->matchAssociativeArrayType($data, $type, $context);
                 }
             } elseif (is_array($data)) {
-                $resolvedType = ['name' => 'array', 'params' => []];
+                $resolvedType = $this->emptyArrayType($type);
             } elseif ($this->paramsLookLikeUnionDiscriminator($type)) {
                 $resolvedType = ['name' => get_class($data), 'params' => []];
             } else {
@@ -171,13 +171,37 @@ final class UnionHandler implements SubscribingHandlerInterface
     }
 
     /**
+     * @param  array<string, mixed>  $type
+     * @return array<string, mixed>
+     */
+    private function emptyArrayType(array $type): array
+    {
+        $mapMember = null;
+        foreach ($type['params'] as $member) {
+            // The type parser leaves a parenthesized alternative unresolved, e.g. "(string[]|null)".
+            if (is_array($member) && str_starts_with((string) ($member['name'] ?? ''), '(')) {
+                return ['name' => 'array', 'params' => []];
+            }
+            if (! is_array($member) || ($member['name'] ?? null) !== 'array') {
+                continue;
+            }
+            if (count($member['params']) !== 2 || $member['params'][0]['name'] !== 'string') {
+                return ['name' => 'array', 'params' => []];
+            }
+            $mapMember ??= $member;
+        }
+
+        return $mapMember ?? ['name' => 'array', 'params' => []];
+    }
+
+    /**
      * @param  mixed  $data
      * @param  array<string, mixed>  $type
      * @param  Context  $context
      */
     private function matchSimpleType(mixed $data, array $type, Context $context): mixed
     {
-        foreach ($type['params'] as $possibleType) {
+        foreach ([...$this->exactPrimitiveMembers($data, $type['params']), ...$type['params']] as $possibleType) {
             if ($this->isPrimitiveType($possibleType['name']) && ! $this->testPrimitive($data, $possibleType['name'])) {
                 continue;
             }
@@ -310,6 +334,22 @@ final class UnionHandler implements SubscribingHandlerInterface
     }
 
     /**
+     * @param  mixed  $data
+     * @param  array<array-key, mixed>  $members
+     * @return array<array-key, mixed>
+     */
+    private function exactPrimitiveMembers(mixed $data, array $members): array
+    {
+        return array_filter($members, static fn (mixed $member): bool => is_array($member) && match ($member['name'] ?? null) {
+            'int', 'integer' => is_int($data),
+            'float', 'double' => is_float($data),
+            'bool', 'boolean' => is_bool($data),
+            'string' => is_string($data),
+            default => false,
+        });
+    }
+
+    /**
      * @param  array<string, mixed>  $type
      * @return array<string, mixed>
      */
@@ -374,7 +414,7 @@ final class UnionHandler implements SubscribingHandlerInterface
         }
         $json = json_encode($data, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
         $serializer = JSON::createSerializer();
-        foreach ($this->reorderTypes($type)['params'] as $possibleType) {
+        foreach ([...$this->exactPrimitiveMembers($data, $type['params']), ...$this->reorderTypes($type)['params']] as $possibleType) {
 
             $typeToTry = $possibleType['name'];
             if ($typeToTry === 'array') {
