@@ -317,7 +317,7 @@ if ($response->statusCode === 200) {
 
 ### Errors
 
-| Error Type           | Status Code          | Content Type         |
-| -------------------- | -------------------- | -------------------- |
-| Errors\ErrorResponse | 400, 401, 404, 429   | application/hal+json |
-| Errors\APIException  | 4XX, 5XX             | \*/\*                |
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\ErrorResponse    | 400, 401, 404, 410, 429 | application/hal+json    |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |

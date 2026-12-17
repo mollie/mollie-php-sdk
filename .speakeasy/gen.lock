@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 8085559b-db8e-44c9-a067-29cf9df16cc4
 management:
-  docChecksum: 2c8a55a4326e7fccc70282fc1dbddf32
+  docChecksum: 2e36357ff5aa3062eb12e41ddd504744
   docVersion: 1.0.0
   speakeasyVersion: 1.814.5
   generationVersion: 2.973.3
-  releaseVersion: 1.3.3
-  configChecksum: 95ed70a265c49cba589e73edae277277
+  releaseVersion: 1.3.4
+  configChecksum: b22244504036ec5a9186fab856dd32cd
   repoURL: https://github.com/mollie/mollie-php-sdk.git
   installationURL: https://github.com/mollie/mollie-php-sdk.git
   published: true
 persistentEdits:
-  generation_id: 1d630447-cc41-4b74-b1f7-70177f9ccb57
-  pristine_commit_hash: be183241b91bf7570c6ea4c2f8d39096ed4693d5
-  pristine_tree_hash: 8ffaa8ca121cc3c5ed25dc7ee171bb89a0d939de
+  generation_id: 4b1e133a-096d-4412-8696-117ea7dc795b
+  pristine_commit_hash: 8c5790e9b1fb2dae5813bbb0e4780e1eb694dbd2
+  pristine_tree_hash: 7410fc1a449bf1e7710b730407a70df943db0b0a
 features:
   php:
     core: 3.9.31
@@ -4760,8 +4760,8 @@ trackedFiles:
     pristine_git_object: 18d3595dbe9ac047861bdd02f9fddfac234d45ce
   docs/sdks/mandates/README.md:
     id: 5166fb580165
-    last_write_checksum: sha1:99536b87a8a8a5f49930d6020b01698606174427
-    pristine_git_object: c8f650c82a49159314564683fed1d3a849cac12b
+    last_write_checksum: sha1:fa4ed74205bb192b53dadb2cc06ee9af008f76d7
+    pristine_git_object: 4869a1166ca60b9fffb9599aefdf63dfbe3f9841
   docs/sdks/methods/README.md:
     id: 430c1db41d45
     last_write_checksum: sha1:a9fa92a80f4445ccc025d5ea29107c0c307ec22c
@@ -5004,8 +5004,8 @@ trackedFiles:
     pristine_git_object: b86d41fddf85692ef5c5c9bc183339e0080ec698
   src/Mandates.php:
     id: c17a156d124b
-    last_write_checksum: sha1:ab0d5295e1966ae113f17ca1e0d83601b025e702
-    pristine_git_object: 3273ff7594f5612b51704e3419714398a4fe6d5b
+    last_write_checksum: sha1:47a3d02e98da598831539dafc2da2b24a83ad889
+    pristine_git_object: 256034578b42bc76fb3eada3c94d4c6f24613d38
   src/Methods.php:
     id: 43cd3e614d46
     last_write_checksum: sha1:e77b1916065eca27eb0cd9629189fca80071dff8
@@ -9672,8 +9672,8 @@ trackedFiles:
     pristine_git_object: 3e82ff12a72fd18ddeedf6b6bf5d3c5f4e603e80
   src/SDKConfiguration.php:
     id: 9d60ab0bec0b
-    last_write_checksum: sha1:85e396725b1b5df8efc7edf81a46d220953b8558
-    pristine_git_object: 5201494b896a9d0acd515f8a78e44707bd334ebd
+    last_write_checksum: sha1:30ae6f3dc5b0330c3ce0b1bcfefad3c57d61a263
+    pristine_git_object: 88c9bceaf233d56e88947ba158588ac7c5432c0c
   src/SalesInvoices.php:
     id: 93b8c09dc420
     last_write_checksum: sha1:255881d17c818cc4d27989291630b7e703624f19
@@ -15708,131 +15708,4 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Php SDK Changes:
-  * `client->oauth->generate()`:  `error.status[400]` **Added**
-  * `client->oauth->revoke()`:  `error.status[400]` **Added**
-  * `client->balances->get()`:  `error.status[400]` **Added**
-  * `client->balances->getPrimary()`:  `error.status[400]` **Added**
-  * `client->balances->getReport()`:  `error.status[400]` **Added**
-  * `client->settlements->get()`:  `error.status[400]` **Added**
-  * `client->settlements->getOpen()`:  `error.status[400]` **Added**
-  * `client->settlements->getNext()`:  `error.status[400]` **Added**
-  * `client->invoices->get()`:  `error.status[400]` **Added**
-  * `client->permissions->get()`:  `error.status[400]` **Added**
-  * `client->organizations->get()`:  `error.status[400]` **Added**
-  * `client->organizations->getCurrent()`:  `error.status[400]` **Added**
-  * `client->organizations->getPartner()`:  `error.status[400]` **Added**
-  * `client->profiles->create()`:  `error.status[400]` **Added**
-  * `client->profiles->get()`:  `error.status[400]` **Added**
-  * `client->profiles->update()`:  `error.status[400]` **Added**
-  * `client->profiles->delete()`:  `error.status[400]` **Added**
-  * `client->profiles->getCurrent()`:  `error.status[400]` **Added**
-  * `client->onboarding->get()`:  `error.status[400]` **Added**
-  * `client->onboarding->submit()`:  `error.status[400]` **Added**
-  * `client->capabilities->list()`:  `error.status[400]` **Added**
-  * `client->clients->get()`:  `error.status[400]` **Added**
-  * `client->clients->getBillingConfiguration()`:  `error.status[400]` **Added**
-  * `client->client-links->create()`:  `error.status[400]` **Added**
-  * `client->webhooks->create()`:  `error.status[400]` **Added**
-  * `client->webhooks->update()`:  `error.status[400]` **Added**
-  * `client->webhooks->get()`:  `error.status[400]` **Added**
-  * `client->webhooks->delete()`:  `error.status[400]` **Added**
-  * `client->webhooks->test()`:  `error.status[400]` **Added**
-  * `client->balance-transfers->create()`:  `error.status[400]` **Added**
-  * `client->balance-transfers->get()`:  `error.status[400]` **Added**
-  * `client->resell-pricing->list()`:  `error.status[400]` **Added**
-  * `client->resell-pricing->get()`:  `error.status[400]` **Added**
-  * `client->resell-pricing->update()`:  `error.status[400]` **Added**
-  * `client->resell-pricing->delete()`:  `error.status[400]` **Added**
-  * `client->resell-pricing->listSegmentRates()`:  `error.status[400]` **Added**
-  * `client->resell-pricing->updateSegmentRate()`:  `error.status[400]` **Added**
-  * `client->resell-pricing->deleteSegmentRate()`:  `error.status[400]` **Added**
-  * `client->resell-pricing->listSegmentClients()`:  `error.status[400]` **Added**
-  * `client->resell-pricing->listRates()`:  `error.status[400]` **Added**
-  * `client->resell-pricing->updateRate()`:  `error.status[400]` **Added**
-  * `client->resell-pricing->deleteRate()`:  `error.status[400]` **Added**
-  * `client->resell-pricing->listClients()`:  `error.status[400]` **Added**
-  * `client->resell-pricing->listClientRates()`:  `error.status[400]` **Added**
-  * `client->resell-pricing->getClient()`:  `error.status[400]` **Added**
-  * `client->resell-pricing->updateClientSegment()`:  `error.status[400]` **Added**
-  * `client->invoice-templates->list()`:  `error.status[400]` **Added**
-  * `client->invoice-templates->get()`:  `error.status[400]` **Added**
-  * `client->invoice-templates->update()`:  `error.status[400]` **Added**
-  * `client->invoice-templates->delete()`:  `error.status[400]` **Added**
-  * `client->tax-schemes->list()`:  `error.status[400]` **Added**
-  * `client->tax-schemes->get()`:  `error.status[400]` **Added**
-  * `client->tax-schemes->update()`:  `error.status[400]` **Added**
-  * `client->tax-schemes->delete()`:  `error.status[400]` **Added**
-  * `client->payments->create()`:  `error.status[400]` **Added**
-  * `client->payments->list()`:  `error.status[422]` **Added**
-  * `client->payments->get()`:  `error.status[400]` **Added**
-  * `client->payments->update()`:  `error.status[400]` **Added**
-  * `client->payments->cancel()`:  `error.status[400]` **Added**
-  * `client->payments->releaseAuthorization()`:  `error.status[400]` **Added**
-  * `client->unmatched-credit-transfers->get()`:  `error.status[400]` **Added**
-  * `client->unmatched-credit-transfers->match()`:  `error.status[400]` **Added**
-  * `client->unmatched-credit-transfers->return()`:  `error.status[400]` **Added**
-  * `client->checkout-sessions->create()`:  `error.status[400]` **Added**
-  * `client->checkout-sessions->get()`:  `error` **Changed**
-  * `client->methods->list()`:  `error.status[422]` **Added**
-  * `client->methods->all()`:  `error.status[422]` **Added**
-  * `client->methods->get()`:  `error.status[422]` **Added**
-  * `client->methods->enable()`:  `error` **Changed**
-  * `client->methods->disable()`:  `error` **Changed**
-  * `client->methods->enableIssuer()`:  `error` **Changed**
-  * `client->methods->disableIssuer()`:  `error` **Changed**
-  * `client->refunds->create()`:  `error.status[400]` **Added**
-  * `client->refunds->get()`:  `error.status[400]` **Added**
-  * `client->refunds->cancel()`:  `error` **Changed**
-  * `client->refunds->all()`:  `error.status[422]` **Added**
-  * `client->chargebacks->get()`:  `error.status[400]` **Added**
-  * `client->captures->create()`:  `error.status[400]` **Added**
-  * `client->captures->get()`:  `error.status[400]` **Added**
-  * `client->payment-links->create()`:  `error.status[400]` **Added**
-  * `client->payment-links->get()`:  `error.status[400]` **Added**
-  * `client->payment-links->update()`:  `error.status[400]` **Added**
-  * `client->payment-links->delete()`:  `error.status[400]` **Added**
-  * `client->payment-links->listPayments()`:  `error.status[404]` **Added**
-  * `client->terminals->get()`:  `error.status[400]` **Added**
-  * `client->terminals->terminalsRequestPairingCode()`:  `error.status[400]` **Added**
-  * `client->terminals->terminalsGetPairingCode()`:  `error.status[400]` **Added**
-  * `client->terminals->terminalsRevokePairingCode()`:  `error.status[400]` **Added**
-  * `client->disputes->listForPayment()`:  `error.status[403]` **Added**
-  * `client->disputes->list()`:  `error.status[403]` **Added**
-  * `client->disputes->get()`:  `error` **Changed**
-  * `client->disputes->listDefenses()`:  `error.status[403]` **Added**
-  * `client->disputes->getDefense()`:  `error` **Changed**
-  * `client->files->list()`:  `error` **Changed**
-  * `client->files->get()`:  `error` **Changed**
-  * `client->delayed-routing->create()`:  `error.status[400]` **Added**
-  * `client->delayed-routing->list()`:  `error.status[400]` **Added**
-  * `client->delayed-routing->get()`:  `error.status[400]` **Added**
-  * `client->customers->create()`:  `error` **Changed**
-  * `client->customers->get()`:  `error` **Changed**
-  * `client->customers->update()`:  `error.status[400]` **Added**
-  * `client->customers->delete()`:  `error.status[400]` **Added**
-  * `client->customers->createPayment()`:  `error` **Changed**
-  * `client->customers->listPayments()`:  `error` **Changed**
-  * `client->mandates->create()`:  `error` **Changed**
-  * `client->mandates->get()`:  `error` **Changed**
-  * `client->mandates->revoke()`:  `error.status[400]` **Added**
-  * `client->subscriptions->create()`:  `error` **Changed**
-  * `client->subscriptions->get()`:  `error.status[400]` **Added**
-  * `client->subscriptions->update()`:  `error.status[400]` **Added**
-  * `client->subscriptions->cancel()`:  `error` **Changed**
-  * `client->subscriptions->all()`:  `error.status[422]` **Added**
-  * `client->subscriptions->listPayments()`:  `error` **Changed**
-  * `client->sales-invoices->create()`:  `error.status[400]` **Added**
-  * `client->sales-invoices->get()`:  `error.status[400]` **Added**
-  * `client->sales-invoices->update()`:  `error.status[400]` **Added**
-  * `client->sales-invoices->delete()`:  `error.status[400]` **Added**
-  * `client->accounts->getAccount()`:  `error.status[400]` **Added**
-  * `client->accounts->get()`:  `error.status[400]` **Added**
-  * `client->transfers->create()`:  `error.status[400]` **Added**
-  * `client->transfers->get()`:  `error.status[400]` **Added**
-  * `client->verify-payee->create()`:  `error.status[400]` **Added**
-  * `client->draft-transfers->get()`:  `error.status[400]` **Added**
-  * `client->draft-transfers->cancel()`:  `error.status[400]` **Added**
-  * `client->payouts->create()`:  `error.status[400]` **Added**
-  * `client->payouts->list()`:  `error.status[403]` **Added**
-  * `client->payouts->get()`:  `error` **Changed**
-  * `client->payouts->cancel()`:  `error` **Changed**
+  * `client->mandates->revoke()`:  `error.status[410]` **Added**
