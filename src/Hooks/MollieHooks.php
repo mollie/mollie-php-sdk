@@ -23,22 +23,24 @@ use Psr\Http\Message\RequestInterface;
  * real headers/body into it afterwards. That means idempotency-key handling
  * and body-field injection can't safely happen in `beforeRequest()` alone:
  * doing so there would either clobber a caller-supplied idempotency key or
- * operate on an always-empty body. Instead, `beforeRequest()` only tags the
- * request with short-lived internal headers, and an `SDKInitHook`-installed
- * Guzzle middleware (which sees the fully-merged, final request on every
- * real send attempt, including retries) reads those tags, strips them, and
- * performs the actual idempotency-key and global-field logic.
+ * operate on an always-empty body. Instead, `beforeRequest()` resolves the
+ * actual values to apply (it always runs on the SDK instance that made the
+ * call) and tags the request with short-lived internal headers carrying
+ * them. An `SDKInitHook`-installed Guzzle middleware (which sees the
+ * fully-merged, final request on every real send attempt, including
+ * retries) then reads those tags, strips them, and applies the values. The
+ * middleware itself holds no SDK-instance state, so it behaves correctly
+ * even when multiple SDK instances share one Guzzle client and only one of
+ * their middleware objects can occupy the named handler slot at a time.
  */
 class MollieHooks implements BeforeRequestHook, SDKInitHook
 {
     private const FALLBACK_IDEMPOTENCY_KEY_HEADER = 'x-mollie-sdk-fallback-idempotency-key';
 
-    private const OPERATION_ID_HEADER = 'x-mollie-sdk-operation-id';
+    private const GLOBAL_FIELDS_HEADER = 'x-mollie-sdk-global-fields';
 
     /** @var array<string, array<int, string>> */
     private array $globalUsage;
-
-    private ?SDKConfiguration $config = null;
 
     public function __construct()
     {
@@ -59,8 +61,12 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
             $request = $request->withHeader(self::FALLBACK_IDEMPOTENCY_KEY_HEADER, $this->generateIdempotencyKey());
         }
 
-        if ($this->canInjectGlobalFields($context)) {
-            $request = $request->withHeader(self::OPERATION_ID_HEADER, $context->operationID);
+        $fieldsToInject = $this->resolveGlobalFieldsToInject($context);
+        if (! empty($fieldsToInject)) {
+            // Resolved here (not in the middleware) so the correct values are
+            // used even if a shared Guzzle client's middleware slot currently
+            // belongs to a different SDK instance.
+            $request = $request->withHeader(self::GLOBAL_FIELDS_HEADER, (string) json_encode($fieldsToInject));
         }
 
         return $request;
@@ -68,8 +74,6 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
 
     public function sdkInit(SDKConfiguration $config): SDKConfiguration
     {
-        $this->config = $config;
-
         $config->defaultClient = $this->wrapClientWithMiddleware(
             $config->defaultClient ?? $config->client ?? new GuzzleClient(['timeout' => 60])
         );
@@ -145,13 +149,29 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
         return $request->withHeader('user-agent', $userAgent);
     }
 
-    private function canInjectGlobalFields(BeforeRequestContext $context): bool
+    /**
+     * Resolves which global fields (e.g. profileId, testmode) apply to this
+     * specific operation and SDK instance, using the context's own config
+     * rather than any state captured on this hook object.
+     *
+     * @return array<string, mixed>
+     */
+    private function resolveGlobalFieldsToInject(BeforeRequestContext $context): array
     {
-        if (empty($this->globalUsage)) {
-            return false;
+        if (empty($this->globalUsage) || ! $this->hasAccessTokenSecurity($context->config)) {
+            return [];
         }
 
-        return $this->hasAccessTokenSecurity($context->config);
+        $globals = $this->flattenGlobals($context->config);
+
+        $fieldsToInject = [];
+        foreach ($this->globalUsage as $field => $operations) {
+            if (in_array($context->operationID, $operations, true) && array_key_exists($field, $globals)) {
+                $fieldsToInject[$field] = $globals[$field];
+            }
+        }
+
+        return $fieldsToInject;
     }
 
     /**
@@ -204,7 +224,7 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
         }
 
         // Remove stale finalizers from a shared Guzzle client before adding this one;
-        // otherwise an older SDK instance can inject its global fields into requests.
+        // otherwise repeated builds on the same client accumulate dead middleware.
         $handlerStack->remove('mollie-request-finalizer');
         $handlerStack->push($this->middleware(), 'mollie-request-finalizer');
         $clientConfig['handler'] = $handlerStack;
@@ -253,23 +273,15 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
 
     private function finalizeGlobalFieldInjection(RequestInterface $request): RequestInterface
     {
-        $operationId = $request->getHeaderLine(self::OPERATION_ID_HEADER);
-        $request = $request->withoutHeader(self::OPERATION_ID_HEADER);
+        $encodedFields = $request->getHeaderLine(self::GLOBAL_FIELDS_HEADER);
+        $request = $request->withoutHeader(self::GLOBAL_FIELDS_HEADER);
 
-        if ($operationId === '' || $this->config === null) {
+        if ($encodedFields === '') {
             return $request;
         }
 
-        $globals = $this->flattenGlobals($this->config);
-
-        $fieldsToInject = [];
-        foreach ($this->globalUsage as $field => $operations) {
-            if (in_array($operationId, $operations, true) && array_key_exists($field, $globals)) {
-                $fieldsToInject[$field] = $globals[$field];
-            }
-        }
-
-        if (empty($fieldsToInject)) {
+        $fieldsToInject = json_decode($encodedFields, true);
+        if (! is_array($fieldsToInject) || empty($fieldsToInject)) {
             return $request;
         }
 
