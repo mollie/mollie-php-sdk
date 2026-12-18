@@ -6,11 +6,6 @@
       "Mollie\\Api\\": "src/"
     }
   },
-  "autoload-dev": {
-    "psr-4": {
-      "Mollie\\Api\\Tests\\": "Tests/"
-    }
-  },
   "license": "MIT",
   "require": {
     "php": ">=8.2",
