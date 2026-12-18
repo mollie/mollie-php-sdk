@@ -28,10 +28,7 @@
     "optimize-autoloader": true,
     "classmap-authoritative": true,
     "sort-packages": true,
-    "process-timeout": 60,
-    "platform": {
-      "php": "8.3.38"
-    }
+    "process-timeout": 60
   },
   "scripts": {
     "test": [
