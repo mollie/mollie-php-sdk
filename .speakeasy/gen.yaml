@@ -44,8 +44,8 @@ php:
   defaultErrorName: APIException
   enableOpenEnums: true
   fixFlags:
-    encodePathParams: false
-    preserveEmptyObjects: false
+    encodePathParams: true
+    preserveEmptyObjects: true
   flattenGlobalSecurity: true
   forwardCompatibleEnumsByDefault: false
   imports:
