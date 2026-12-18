@@ -203,6 +203,9 @@ class MollieHooks implements BeforeRequestHook, SDKInitHook
             $handlerStack = HandlerStack::create($handlerStack);
         }
 
+        // Remove stale finalizers from a shared Guzzle client before adding this one;
+        // otherwise an older SDK instance can inject its global fields into requests.
+        $handlerStack->remove('mollie-request-finalizer');
         $handlerStack->push($this->middleware(), 'mollie-request-finalizer');
         $clientConfig['handler'] = $handlerStack;
 
