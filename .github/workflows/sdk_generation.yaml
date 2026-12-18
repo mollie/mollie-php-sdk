@@ -41,8 +41,6 @@ jobs:
       force: ${{ github.event.inputs.force }}
       mode: direct
       set_version: ${{ github.event.inputs.set_version }}
-      environment: |
-        COMPOSER_IGNORE_PLATFORM_REQS=php
     secrets:
       github_access_token: ${{ secrets.GITHUB_TOKEN }}
       packagist_token: ${{ secrets.PACKAGIST_TOKEN }}
