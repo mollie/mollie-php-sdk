@@ -14,7 +14,7 @@ targets:
         sourceRevisionDigest: sha256:c58e01a28cb6dba180a25456e1f8b77763ed98fbb51ea29159ab135bfd8975dc
         sourceBlobDigest: sha256:0cf5e023851175179bc56390f89b602251bba4fa93efbfff43c2b183583e0342
         codeSamplesNamespace: mollie-api-php-code-samples
-        codeSamplesRevisionDigest: sha256:21da3e999d3e2dc2f50031be50e1c36e4311268828bdfee70c869798269a979f
+        codeSamplesRevisionDigest: sha256:e6ff9ebb4964a80ad1472d5e2044be88cabf26994ef1636897ab80113bbbef58
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
