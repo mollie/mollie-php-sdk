@@ -12,7 +12,9 @@ use Mollie\Api\Utils\SpeakeasyMetadata;
 class ListBalanceTransactionsRequest
 {
     /**
-     * Provide the ID of the related balance.
+     * Provide the ID of the related balance, or the alias `primary` to refer to
+     *
+     * the organization's primary balance.
      *
      * @var string $balanceId
      */

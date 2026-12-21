@@ -1,22 +1,22 @@
 lockVersion: 2.0.0
 id: 8085559b-db8e-44c9-a067-29cf9df16cc4
 management:
-  docChecksum: 2e36357ff5aa3062eb12e41ddd504744
+  docChecksum: b5f27a5dd9a39b540adb429fee8f3aff
   docVersion: 1.0.0
-  speakeasyVersion: 1.814.6
-  generationVersion: 2.973.6
-  releaseVersion: 1.3.7
-  configChecksum: a5c6f45e465d86cfb81d396492d56304
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
+  releaseVersion: 1.3.8
+  configChecksum: d713550740404daa4e23532616ad6429
   repoURL: https://github.com/mollie/mollie-php-sdk.git
   installationURL: https://github.com/mollie/mollie-php-sdk.git
   published: true
 persistentEdits:
-  generation_id: f1f3ad8a-4594-40a6-bcc6-b91d816f8f7e
-  pristine_commit_hash: 668b01ea5e4b8e3cbf50bce10378ee785ce6b3f1
-  pristine_tree_hash: 3d4f66449df85e530dbcf52da6e95774347f73d2
+  generation_id: 0e3e1151-0874-4993-b234-0d7cb5308b0b
+  pristine_commit_hash: 7d3f3eefd366fe2b7dec1067a09780c8ac8c0101
+  pristine_tree_hash: a7ea0766c2dc225d7a09bc0c622684fad8f3f148
 features:
   php:
-    core: 3.10.1
+    core: 3.10.2
     deprecations: 2.81.1
     flattening: 2.81.2
     globalSecurity: 2.81.12
@@ -44,8 +44,8 @@ trackedFiles:
     pristine_git_object: 24269610bc3288906c634c48f0045db01f07b532
   composer.json:
     id: 3957b91a0d84
-    last_write_checksum: sha1:c8c2982704a9bd0f37fedddaf5b03be35bfd6373
-    pristine_git_object: bd49286e2ebe8cbce53e2d49d75bc912b7ab4d3e
+    last_write_checksum: sha1:c42ddf6ad954792e2b6d56e58091fb5262c545d4
+    pristine_git_object: addebda395471bdfa24ed8b87b7f9b11c518b71c
   docs/Models/Components/AccountCurrency.md:
     id: 8ebd6f8e431f
     last_write_checksum: sha1:d5c30b30782d550ee5aae0a6f688448fd184e8e4
@@ -904,8 +904,8 @@ trackedFiles:
     pristine_git_object: 90eeae30be318abb3fae1eab4c2af0495c905ef8
   docs/Models/Components/EntityWebhookEventType.md:
     id: ba1ab944f60f
-    last_write_checksum: sha1:3c8eeac1421e5b7ec7547909c7a02897ac60d2c5
-    pristine_git_object: 6739579240dd7b0e5cc3781e58d7460ad0dd891d
+    last_write_checksum: sha1:e200fe18dfd4450e2a862732ca4c5e694c416673
+    pristine_git_object: a1725b0ceb2a2e635dd33e0abdc459f78a0d9fe2
   docs/Models/Components/EntityWebhookLinks.md:
     id: 4d7dd6f75bd5
     last_write_checksum: sha1:45b31d943f6f55e99a2f0c95867cd0af0ed700c2
@@ -2624,8 +2624,8 @@ trackedFiles:
     pristine_git_object: 5c8f9dd86caaa7b4381b54899c4eef909f02b736
   docs/Models/Components/WebhookEventTypes.md:
     id: 8f114a99ea2d
-    last_write_checksum: sha1:4f6d0c3d9d87107f68391fdaacfc76e9cfec27e4
-    pristine_git_object: 8573cd283cd6fd482c5929121af4dd547f8bbf3c
+    last_write_checksum: sha1:0fbebd04d18b0d11aa38f8157beeddb30d859017
+    pristine_git_object: 2a9fbf7e5095781fd5dec0cbb89fe0d33c4313c1
   docs/Models/Components/WebhookStatus.md:
     id: 2af02c3db301
     last_write_checksum: sha1:81a4236b339d2efb1a41675e0660bc17e20aefee
@@ -3060,8 +3060,8 @@ trackedFiles:
     pristine_git_object: d44235ffad58b1ce80e0050c68d1517bf564c972
   docs/Models/Operations/GetBalanceReportRequest.md:
     id: cff228321702
-    last_write_checksum: sha1:bf4b9f5b0caab8a4f9b4bc7b857ca274f7f5e4e0
-    pristine_git_object: 2eb4e6b1c5b2a79d97704890a6889727431c5ca3
+    last_write_checksum: sha1:1fc3fcd96d6784d7f40aa5b7f4d39291b23d932b
+    pristine_git_object: d9efc330acdcb421c1f858726caa6d82c287343c
   docs/Models/Operations/GetBalanceReportResponse.md:
     id: 99207d72661e
     last_write_checksum: sha1:e228b2e044f5440ae999f7ef6cb6904f1399034b
@@ -3596,8 +3596,8 @@ trackedFiles:
     pristine_git_object: 07df32b16a902a2ae41619489f04bd90f04556ef
   docs/Models/Operations/ListBalanceTransactionsRequest.md:
     id: d658f9a7a4d3
-    last_write_checksum: sha1:2578fc41dc6f666a9051ae925773ea251bd33c78
-    pristine_git_object: 5ea2e3d151b07d8d86f17c3b4635220723869e07
+    last_write_checksum: sha1:5b4eb1f9878c0ae482917ecb10eec798f0898a20
+    pristine_git_object: 8ed1f14400171a7616e4743ef77d4997dd4a4178
   docs/Models/Operations/ListBalanceTransactionsResponse.md:
     id: 747398cfda2a
     last_write_checksum: sha1:7f5f787474338616b5b74704ee8a9ffb8245b2f9
@@ -5860,8 +5860,8 @@ trackedFiles:
     pristine_git_object: b407b346e97fa81a3e0b04c5cffa9dedad23f225
   src/Models/Components/EntityWebhookEventType.php:
     id: 6d548410aebd
-    last_write_checksum: sha1:17648e101dde78166b3713a263b5bc910d1e86d2
-    pristine_git_object: e7d7741c0adb2199e86641d5e659dcf050784ebc
+    last_write_checksum: sha1:a79a769d1f8aa3b0204370d82873169ed3db3bc5
+    pristine_git_object: 2cac698037525afb3edff3ccf940bced0559ffa9
   src/Models/Components/EntityWebhookLinks.php:
     id: f32814c52a5f
     last_write_checksum: sha1:9761e8ecd32e265b77ce78578f696261e597c164
@@ -7560,8 +7560,8 @@ trackedFiles:
     pristine_git_object: 272efcac897282606b1b3044cc25fc785f393df3
   src/Models/Components/WebhookEventTypes.php:
     id: d5739ddd108b
-    last_write_checksum: sha1:33c1f32c9a94126f6a91b208c63d2754a3616f44
-    pristine_git_object: 37abdc26079d811a4ee6fe2b0eec6851524dd1e6
+    last_write_checksum: sha1:e1d8adeb81db3978c85231452be5ca0864a72e75
+    pristine_git_object: 2385e0e519db6a65971e5da5e626c255500a4c31
   src/Models/Components/WebhookStatus.php:
     id: b13ff2653dff
     last_write_checksum: sha1:6a185240419dfed5f48516bf76c4baa65ca9ccd6
@@ -7996,8 +7996,8 @@ trackedFiles:
     pristine_git_object: 6ce33e98ef5300f9d2d39adddcd3debb336ac2b4
   src/Models/Operations/GetBalanceReportRequest.php:
     id: 700f8f56b1df
-    last_write_checksum: sha1:211e15dea7d166f7be8c772a14f73110702baceb
-    pristine_git_object: 36e95ca518d7263b4277c20fd255ccbe69ae01ca
+    last_write_checksum: sha1:f780bf3a8e933e2918b51cb86a3e7a33cc9981c9
+    pristine_git_object: 18a3c0de41cb6c7b79d2bc3c44bf453cdfbc9ba7
   src/Models/Operations/GetBalanceReportResponse.php:
     id: 47adf52badf0
     last_write_checksum: sha1:078984303c312a0d4d06c77bc0b2096abb82d7ce
@@ -8532,8 +8532,8 @@ trackedFiles:
     pristine_git_object: 49c5fb0178cbfbd2ea34d15d9edbaceac39bb611
   src/Models/Operations/ListBalanceTransactionsRequest.php:
     id: e851867c72d3
-    last_write_checksum: sha1:48647e75a8ca63cbafc11818e9f59cec925cdbf2
-    pristine_git_object: afc6cb9575eed1abd8e7bbd6af76c162277edb5d
+    last_write_checksum: sha1:4379fd09511da9f6c9bc81eb556936d1ca8ca5db
+    pristine_git_object: 13e4028bf9b0c8c34e9dc9c9e94b0526a819d62d
   src/Models/Operations/ListBalanceTransactionsResponse.php:
     id: e8a6414674b2
     last_write_checksum: sha1:791c8476f83d8ca5fe855e5b35af42c7a3b728ba
@@ -9672,8 +9672,8 @@ trackedFiles:
     pristine_git_object: 3e82ff12a72fd18ddeedf6b6bf5d3c5f4e603e80
   src/SDKConfiguration.php:
     id: 9d60ab0bec0b
-    last_write_checksum: sha1:7b10cda68295928f23e7301f1568428e849651a1
-    pristine_git_object: cf464e1318bc7ec4ba3611ae16af16e79d311df0
+    last_write_checksum: sha1:fc260f3597ef068cdd3cf2ba2a09fab7f072c780
+    pristine_git_object: e456a5548344450b07890b8898a7664db65d3486
   src/SalesInvoices.php:
     id: 93b8c09dc420
     last_write_checksum: sha1:255881d17c818cc4d27989291630b7e703624f19
@@ -15714,3 +15714,4 @@ examples:
         "400":
           application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
 examplesVersion: 1.0.2
+releaseNotes: "## Php SDK Changes:\n* `client->webhooks->create()`: \n  *  `request.body->eventTypes->union(Array<webhook-event-types>)[]` **Changed**\n  *  `response.eventTypes[]` **Changed** (Breaking ⚠️)\n* `client->webhooks->list()`: \n  *  `request->eventTypes` **Changed**\n  *  `response.Embedded->webhooks[]->eventTypes[]` **Changed** (Breaking ⚠️)\n* `client->webhooks->update()`: \n  *  `request->body->eventTypes->union(Array<webhook-event-types>)[]` **Changed**\n  *  `response.eventTypes[]` **Changed** (Breaking ⚠️)\n* `client->webhooks->get()`:  `response.eventTypes[]` **Changed** (Breaking ⚠️)\n* `client->webhook-events->get()`:  `response.type` **Changed**\n"

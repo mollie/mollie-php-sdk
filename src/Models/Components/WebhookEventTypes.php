@@ -55,6 +55,9 @@ enum WebhookEventTypes: string
     case BusinessAccountDraftTransferCreated = 'business-account-draft-transfer.created';
     case BusinessAccountDraftTransferApproved = 'business-account-draft-transfer.approved';
     case BusinessAccountDraftTransferDeclined = 'business-account-draft-transfer.declined';
+    case BusinessAccountDraftTransferRequested = 'business-account-draft-transfer.requested';
+    case BusinessAccountDraftTransferExecuted = 'business-account-draft-transfer.executed';
+    case BusinessAccountDraftTransferFailed = 'business-account-draft-transfer.failed';
     case BusinessAccountCreated = 'business-account.created';
     case UnmatchedCreditTransferReceived = 'unmatched-credit-transfer.received';
     case UnmatchedCreditTransferMatched = 'unmatched-credit-transfer.matched';
