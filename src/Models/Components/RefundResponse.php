@@ -111,6 +111,19 @@ class RefundResponse
     public ?RefundResponseExternalReference $externalReference = null;
 
     /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+     *
+     * in the response of Get refund when the `embed` parameter was used; never present on other refund
+     * operations.
+     *
+     * @var ?\Mollie\Api\Models\Components\RefundResponseEmbedded $embedded
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('_embedded')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\RefundResponseEmbedded|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?RefundResponseEmbedded $embedded = null;
+
+    /**
      * The identifier referring to the settlement this refund was settled with. This field is omitted if the refund is not settled (yet).
      *
      * @var ?string $settlementId
@@ -149,11 +162,12 @@ class RefundResponse
      * @param  ?string  $description
      * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @param  ?\Mollie\Api\Models\Components\RefundResponseExternalReference  $externalReference
+     * @param  ?\Mollie\Api\Models\Components\RefundResponseEmbedded  $embedded
      * @param  ?string  $settlementId
      * @param  ?array<\Mollie\Api\Models\Components\RefundResponseRoutingReversal>  $routingReversals
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode|string $mode, Amount $amount, string $paymentId, RefundResponseStatus|string $status, string $createdAt, RefundResponseLinks $links, ?string $description = null, string|float|array|\stdClass|null $metadata = null, ?RefundResponseExternalReference $externalReference = null, ?string $settlementId = null, ?array $routingReversals = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, Amount $amount, string $paymentId, RefundResponseStatus|string $status, string $createdAt, RefundResponseLinks $links, ?string $description = null, string|float|array|\stdClass|null $metadata = null, ?RefundResponseExternalReference $externalReference = null, ?RefundResponseEmbedded $embedded = null, ?string $settlementId = null, ?array $routingReversals = null)
     {
         $this->resource = $resource;
         $this->id = $id;
@@ -166,6 +180,7 @@ class RefundResponse
         $this->description = $description;
         $this->metadata = $metadata;
         $this->externalReference = $externalReference;
+        $this->embedded = $embedded;
         $this->settlementId = $settlementId;
         $this->routingReversals = $routingReversals;
     }

@@ -66,6 +66,19 @@ class EntityChargeback
     public EntityChargebackLinks $links;
 
     /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+     *
+     * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+     * chargebacks.
+     *
+     * @var ?\Mollie\Api\Models\Components\EntityChargebackEmbedded $embedded
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('_embedded')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\EntityChargebackEmbedded|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?EntityChargebackEmbedded $embedded = null;
+
+    /**
      * Reason for the chargeback as given by the bank. Only available for chargebacks of SEPA Direct Debit payments.
      *
      * @var ?\Mollie\Api\Models\Components\EntityChargebackReason $reason
@@ -104,12 +117,13 @@ class EntityChargeback
      * @param  string  $paymentId
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\EntityChargebackLinks  $links
+     * @param  ?\Mollie\Api\Models\Components\EntityChargebackEmbedded  $embedded
      * @param  ?\Mollie\Api\Models\Components\EntityChargebackReason  $reason
      * @param  ?string  $settlementId
      * @param  ?string  $reversedAt
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Amount $amount, string $paymentId, string $createdAt, EntityChargebackLinks $links, ?EntityChargebackReason $reason = null, ?string $settlementId = null, ?string $reversedAt = null)
+    public function __construct(string $resource, string $id, Amount $amount, string $paymentId, string $createdAt, EntityChargebackLinks $links, ?EntityChargebackEmbedded $embedded = null, ?EntityChargebackReason $reason = null, ?string $settlementId = null, ?string $reversedAt = null)
     {
         $this->resource = $resource;
         $this->id = $id;
@@ -117,6 +131,7 @@ class EntityChargeback
         $this->paymentId = $paymentId;
         $this->createdAt = $createdAt;
         $this->links = $links;
+        $this->embedded = $embedded;
         $this->reason = $reason;
         $this->settlementId = $settlementId;
         $this->reversedAt = $reversedAt;

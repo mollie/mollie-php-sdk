@@ -66,6 +66,19 @@ class ListSettlementChargebackResponse
     public ListSettlementChargebackResponseLinks $links;
 
     /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+     *
+     * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+     * chargebacks.
+     *
+     * @var ?\Mollie\Api\Models\Components\ListSettlementChargebackResponseEmbedded $embedded
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('_embedded')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ListSettlementChargebackResponseEmbedded|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?ListSettlementChargebackResponseEmbedded $embedded = null;
+
+    /**
      * Whether this entity was created in live mode or in test mode. Settlements are always in live mode.
      *
      * @var \Mollie\Api\Models\Components\SettlementMode|string|null $mode
@@ -126,6 +139,7 @@ class ListSettlementChargebackResponse
      * @param  string  $paymentId
      * @param  string  $createdAt
      * @param  \Mollie\Api\Models\Components\ListSettlementChargebackResponseLinks  $links
+     * @param  ?\Mollie\Api\Models\Components\ListSettlementChargebackResponseEmbedded  $embedded
      * @param  \Mollie\Api\Models\Components\SettlementMode|string|null  $mode
      * @param  ?\Mollie\Api\Models\Components\ListSettlementChargebackResponseReason  $reason
      * @param  ?string  $settlementId
@@ -133,7 +147,7 @@ class ListSettlementChargebackResponse
      * @param  ?\Mollie\Api\Models\Components\ListSettlementChargebackResponseSettlementAmount  $settlementAmount
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Amount $amount, string $paymentId, string $createdAt, ListSettlementChargebackResponseLinks $links, SettlementMode|string|null $mode = null, ?ListSettlementChargebackResponseReason $reason = null, ?string $settlementId = null, ?string $reversedAt = null, ?ListSettlementChargebackResponseSettlementAmount $settlementAmount = null)
+    public function __construct(string $resource, string $id, Amount $amount, string $paymentId, string $createdAt, ListSettlementChargebackResponseLinks $links, ?ListSettlementChargebackResponseEmbedded $embedded = null, SettlementMode|string|null $mode = null, ?ListSettlementChargebackResponseReason $reason = null, ?string $settlementId = null, ?string $reversedAt = null, ?ListSettlementChargebackResponseSettlementAmount $settlementAmount = null)
     {
         $this->resource = $resource;
         $this->id = $id;
@@ -141,6 +155,7 @@ class ListSettlementChargebackResponse
         $this->paymentId = $paymentId;
         $this->createdAt = $createdAt;
         $this->links = $links;
+        $this->embedded = $embedded;
         $this->mode = $mode;
         $this->reason = $reason;
         $this->settlementId = $settlementId;

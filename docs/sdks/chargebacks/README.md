@@ -192,7 +192,7 @@ $response = $sdk->chargebacks->get(
     request: $request
 );
 
-if ($response->entityChargebackEmbedded !== null) {
+if ($response->entityChargeback !== null) {
     // handle response
 }
 ```
@@ -229,7 +229,7 @@ $response = $sdk->chargebacks->get(
     request: $request
 );
 
-if ($response->entityChargebackEmbedded !== null) {
+if ($response->entityChargeback !== null) {
     // handle response
 }
 ```

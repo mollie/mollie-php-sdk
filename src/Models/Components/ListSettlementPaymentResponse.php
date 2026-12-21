@@ -174,6 +174,19 @@ class ListSettlementPaymentResponse
     public ?PaymentAddress $shippingAddress = null;
 
     /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+     *
+     * in the response of Get payment when the `embed` parameter was used; never present on the responses of
+     * Create, Update, or Cancel payment.
+     *
+     * @var ?\Mollie\Api\Models\Components\ListSettlementPaymentResponseEmbedded $embedded
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('_embedded')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ListSettlementPaymentResponseEmbedded|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?ListSettlementPaymentResponseEmbedded $embedded = null;
+
+    /**
      *
      * @var ?\Mollie\Api\Models\Components\ListSettlementPaymentResponseSettlementAmount $settlementAmount
      */
@@ -572,6 +585,7 @@ class ListSettlementPaymentResponse
      * @param  ?\Mollie\Api\Models\Components\ListSettlementPaymentResponseAmountChargedBack  $amountChargedBack
      * @param  ?\Mollie\Api\Models\Components\ListSettlementPaymentResponseBillingAddress  $billingAddress
      * @param  ?\Mollie\Api\Models\Components\PaymentAddress  $shippingAddress
+     * @param  ?\Mollie\Api\Models\Components\ListSettlementPaymentResponseEmbedded  $embedded
      * @param  ?\Mollie\Api\Models\Components\ListSettlementPaymentResponseSettlementAmount  $settlementAmount
      * @param  ?string  $redirectUrl
      * @param  ?string  $cancelUrl
@@ -603,7 +617,7 @@ class ListSettlementPaymentResponse
      * @param  ?string  $failedAt
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, SettlementMode|string $mode, string $description, Amount $amount, SequenceTypeResponse|string $sequenceType, string $profileId, SettlementPaymentStatus|string $status, string $createdAt, ListSettlementPaymentResponseLinks $links, ?ListSettlementPaymentResponseAmountRefunded $amountRefunded = null, ?ListSettlementPaymentResponseAmountRemaining $amountRemaining = null, ?ListSettlementPaymentResponseAmountCaptured $amountCaptured = null, ?ListSettlementPaymentResponseAmountChargedBack $amountChargedBack = null, ?ListSettlementPaymentResponseBillingAddress $billingAddress = null, ?PaymentAddress $shippingAddress = null, ?ListSettlementPaymentResponseSettlementAmount $settlementAmount = null, ?string $redirectUrl = null, ?string $cancelUrl = null, ?string $webhookUrl = null, ?array $lines = null, LocaleResponse|string|null $locale = null, ?string $countryCode = null, MethodResponse|string|null $method = null, ?string $restrictPaymentMethodsToCountry = null, string|float|array|\stdClass|null $metadata = null, CaptureModeResponse|string|null $captureMode = null, ?string $captureDelay = null, ?string $captureBefore = null, ?ListSettlementPaymentResponseApplicationFee $applicationFee = null, ?array $routing = null, ?string $subscriptionId = null, ?string $mandateId = null, ?string $customerId = null, ?string $settlementId = null, ?string $orderId = null, ?StatusReason $statusReason = null, ?bool $isCancelable = null, ?PaymentDetails $details = null, ?string $authorizedAt = null, ?string $paidAt = null, ?string $canceledAt = null, ?string $expiresAt = null, ?string $expiredAt = null, ?string $failedAt = null)
+    public function __construct(string $resource, string $id, SettlementMode|string $mode, string $description, Amount $amount, SequenceTypeResponse|string $sequenceType, string $profileId, SettlementPaymentStatus|string $status, string $createdAt, ListSettlementPaymentResponseLinks $links, ?ListSettlementPaymentResponseAmountRefunded $amountRefunded = null, ?ListSettlementPaymentResponseAmountRemaining $amountRemaining = null, ?ListSettlementPaymentResponseAmountCaptured $amountCaptured = null, ?ListSettlementPaymentResponseAmountChargedBack $amountChargedBack = null, ?ListSettlementPaymentResponseBillingAddress $billingAddress = null, ?PaymentAddress $shippingAddress = null, ?ListSettlementPaymentResponseEmbedded $embedded = null, ?ListSettlementPaymentResponseSettlementAmount $settlementAmount = null, ?string $redirectUrl = null, ?string $cancelUrl = null, ?string $webhookUrl = null, ?array $lines = null, LocaleResponse|string|null $locale = null, ?string $countryCode = null, MethodResponse|string|null $method = null, ?string $restrictPaymentMethodsToCountry = null, string|float|array|\stdClass|null $metadata = null, CaptureModeResponse|string|null $captureMode = null, ?string $captureDelay = null, ?string $captureBefore = null, ?ListSettlementPaymentResponseApplicationFee $applicationFee = null, ?array $routing = null, ?string $subscriptionId = null, ?string $mandateId = null, ?string $customerId = null, ?string $settlementId = null, ?string $orderId = null, ?StatusReason $statusReason = null, ?bool $isCancelable = null, ?PaymentDetails $details = null, ?string $authorizedAt = null, ?string $paidAt = null, ?string $canceledAt = null, ?string $expiresAt = null, ?string $expiredAt = null, ?string $failedAt = null)
     {
         $this->resource = $resource;
         $this->id = $id;
@@ -621,6 +635,7 @@ class ListSettlementPaymentResponse
         $this->amountChargedBack = $amountChargedBack;
         $this->billingAddress = $billingAddress;
         $this->shippingAddress = $shippingAddress;
+        $this->embedded = $embedded;
         $this->settlementAmount = $settlementAmount;
         $this->redirectUrl = $redirectUrl;
         $this->cancelUrl = $cancelUrl;

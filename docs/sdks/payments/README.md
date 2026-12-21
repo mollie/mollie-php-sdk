@@ -2324,7 +2324,7 @@ $response = $sdk->payments->get(
     request: $request
 );
 
-if ($response->paymentResponseEmbedded !== null) {
+if ($response->paymentResponse !== null) {
     // handle response
 }
 ```
@@ -2360,7 +2360,7 @@ $response = $sdk->payments->get(
     request: $request
 );
 
-if ($response->paymentResponseEmbedded !== null) {
+if ($response->paymentResponse !== null) {
     // handle response
 }
 ```
@@ -2396,7 +2396,7 @@ $response = $sdk->payments->get(
     request: $request
 );
 
-if ($response->paymentResponseEmbedded !== null) {
+if ($response->paymentResponse !== null) {
     // handle response
 }
 ```

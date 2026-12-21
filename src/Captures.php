@@ -235,12 +235,12 @@ class Captures
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Mollie\Api\Models\Components\CaptureResponseEmbedded', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Mollie\Api\Models\Components\CaptureResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\GetCaptureResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
                     rawResponse: $httpResponse,
-                    captureResponseEmbedded: $obj);
+                    captureResponse: $obj);
 
                 return $response;
             } else {

@@ -9,162 +9,29 @@ declare(strict_types=1);
 namespace Mollie\Api\Models\Components;
 
 
+/**
+ * CaptureResponseEmbedded - An object with the embedded resources you requested via the `embed` query string parameter. Only present
+ *
+ * in the response of Get capture when the `embed` parameter was used; never present on other capture
+ * operations.
+ */
 class CaptureResponseEmbedded
 {
     /**
-     * Indicates the response contains a capture object. Will always contain the string `capture` for this endpoint.
      *
-     * @var string $resource
+     * @var ?\Mollie\Api\Models\Components\PaymentResponseCore $payment
      */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('resource')]
-    public string $resource;
-
-    /**
-     * The identifier uniquely referring to this capture. Example: `cpt_mNepDkEtco6ah3QNPUGYH`.
-     *
-     * @var string $id
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('id')]
-    public string $id;
-
-    /**
-     * Whether this entity was created in live mode or in test mode.
-     *
-     * @var \Mollie\Api\Models\Components\Mode|string $mode
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Mode')]
-    public Mode|string $mode;
-
-    /**
-     *
-     * @var \Mollie\Api\Models\Components\CaptureResponseEmbeddedStatus|string $status
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\CaptureResponseEmbeddedStatus')]
-    public CaptureResponseEmbeddedStatus|string $status;
-
-    /**
-     * The unique identifier of the payment this capture was created for. For example: `tr_5B8cwPMGnU6qLbRvo7qEZo`.
-     *
-     * The full payment object can be retrieved via the payment URL in the `_links` object.
-     *
-     * @var string $paymentId
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('paymentId')]
-    public string $paymentId;
-
-    /**
-     * The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-     *
-     * @var string $createdAt
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('createdAt')]
-    public string $createdAt;
-
-    /**
-     * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
-     *
-     * @var \Mollie\Api\Models\Components\CaptureResponseEmbeddedLinks $links
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('_links')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\CaptureResponseEmbeddedLinks')]
-    public CaptureResponseEmbeddedLinks $links;
-
-    /**
-     * The description of the capture.
-     *
-     * @var ?string $description
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('description')]
+    #[\Speakeasy\Serializer\Annotation\SerializedName('payment')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\PaymentResponseCore|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?string $description = null;
+    public ?PaymentResponseCore $payment = null;
 
     /**
-     * In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.
-     *
-     * @var ?\Mollie\Api\Models\Components\AmountNullable $amount
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('amount')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\AmountNullable|null')]
-    public ?AmountNullable $amount;
-
-    /**
-     * An object with the embedded resources you requested via the `embed` query string parameter. Only present
-     *
-     * when the `embed` parameter was used.
-     *
-     * @var ?\Mollie\Api\Models\Components\CaptureResponseEmbeddedEmbedded $embedded
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('_embedded')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\CaptureResponseEmbeddedEmbedded|null')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?CaptureResponseEmbeddedEmbedded $embedded = null;
-
-    /**
-     * Provide any data you like, for example a string or a JSON object. We will save the data alongside the entity. Whenever
-     *
-     * you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB.
-     *
-     * @var string|float|array<string, mixed>|array<string>|\stdClass|null $metadata
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('metadata')]
-    #[\Speakeasy\Serializer\Annotation\Type('string|float|array<string, mixed>|array<string>|null')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public string|float|array|\stdClass|null $metadata = null;
-
-    /**
-     * The unique identifier of the shipment that triggered the creation of this capture, if applicable. For example:
-     *
-     * `shp_gNapNy9qQTUFZYnCrCF7J`.
-     *
-     * @var ?string $shipmentId
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('shipmentId')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?string $shipmentId = null;
-
-    /**
-     * The identifier referring to the settlement this capture was settled with. For example, `stl_BkEjN2eBb`. This field
-     *
-     * is omitted if the capture is not settled (yet).
-     *
-     * @var ?string $settlementId
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('settlementId')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?string $settlementId = null;
-
-    /**
-     * @param  string  $resource
-     * @param  string  $id
-     * @param  \Mollie\Api\Models\Components\Mode|string  $mode
-     * @param  \Mollie\Api\Models\Components\CaptureResponseEmbeddedStatus|string  $status
-     * @param  string  $paymentId
-     * @param  string  $createdAt
-     * @param  \Mollie\Api\Models\Components\CaptureResponseEmbeddedLinks  $links
-     * @param  ?string  $description
-     * @param  ?\Mollie\Api\Models\Components\AmountNullable  $amount
-     * @param  ?\Mollie\Api\Models\Components\CaptureResponseEmbeddedEmbedded  $embedded
-     * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
-     * @param  ?string  $shipmentId
-     * @param  ?string  $settlementId
+     * @param  ?\Mollie\Api\Models\Components\PaymentResponseCore  $payment
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode|string $mode, CaptureResponseEmbeddedStatus|string $status, string $paymentId, string $createdAt, CaptureResponseEmbeddedLinks $links, ?string $description = null, ?AmountNullable $amount = null, ?CaptureResponseEmbeddedEmbedded $embedded = null, string|float|array|\stdClass|null $metadata = null, ?string $shipmentId = null, ?string $settlementId = null)
+    public function __construct(?PaymentResponseCore $payment = null)
     {
-        $this->resource = $resource;
-        $this->id = $id;
-        $this->mode = $mode;
-        $this->status = $status;
-        $this->paymentId = $paymentId;
-        $this->createdAt = $createdAt;
-        $this->links = $links;
-        $this->description = $description;
-        $this->amount = $amount;
-        $this->embedded = $embedded;
-        $this->metadata = $metadata;
-        $this->shipmentId = $shipmentId;
-        $this->settlementId = $settlementId;
+        $this->payment = $payment;
     }
 }

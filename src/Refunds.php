@@ -329,12 +329,12 @@ class Refunds
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Mollie\Api\Models\Components\RefundResponseEmbedded', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Mollie\Api\Models\Components\RefundResponse', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\GetRefundResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
                     rawResponse: $httpResponse,
-                    refundResponseEmbedded: $obj);
+                    refundResponse: $obj);
 
                 return $response;
             } else {

@@ -114,6 +114,19 @@ class ListSettlementRefundResponse
     public ?ListSettlementRefundResponseExternalReference $externalReference = null;
 
     /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+     *
+     * in the response of Get refund when the `embed` parameter was used; never present on other refund
+     * operations.
+     *
+     * @var ?\Mollie\Api\Models\Components\ListSettlementRefundResponseEmbedded $embedded
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('_embedded')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ListSettlementRefundResponseEmbedded|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?ListSettlementRefundResponseEmbedded $embedded = null;
+
+    /**
      * The identifier referring to the settlement this refund was settled with. This field is omitted if the refund is not settled (yet).
      *
      * @var ?string $settlementId
@@ -166,12 +179,13 @@ class ListSettlementRefundResponse
      * @param  ?string  $description
      * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @param  ?\Mollie\Api\Models\Components\ListSettlementRefundResponseExternalReference  $externalReference
+     * @param  ?\Mollie\Api\Models\Components\ListSettlementRefundResponseEmbedded  $embedded
      * @param  ?string  $settlementId
      * @param  ?array<\Mollie\Api\Models\Components\ListSettlementRefundResponseRoutingReversal>  $routingReversals
      * @param  ?\Mollie\Api\Models\Components\ListSettlementRefundResponseSettlementAmount  $settlementAmount
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, SettlementMode|string $mode, Amount $amount, string $paymentId, SettlementRefundStatus|string $status, string $createdAt, ListSettlementRefundResponseLinks $links, ?string $description = null, string|float|array|\stdClass|null $metadata = null, ?ListSettlementRefundResponseExternalReference $externalReference = null, ?string $settlementId = null, ?array $routingReversals = null, ?ListSettlementRefundResponseSettlementAmount $settlementAmount = null)
+    public function __construct(string $resource, string $id, SettlementMode|string $mode, Amount $amount, string $paymentId, SettlementRefundStatus|string $status, string $createdAt, ListSettlementRefundResponseLinks $links, ?string $description = null, string|float|array|\stdClass|null $metadata = null, ?ListSettlementRefundResponseExternalReference $externalReference = null, ?ListSettlementRefundResponseEmbedded $embedded = null, ?string $settlementId = null, ?array $routingReversals = null, ?ListSettlementRefundResponseSettlementAmount $settlementAmount = null)
     {
         $this->resource = $resource;
         $this->id = $id;
@@ -184,6 +198,7 @@ class ListSettlementRefundResponse
         $this->description = $description;
         $this->metadata = $metadata;
         $this->externalReference = $externalReference;
+        $this->embedded = $embedded;
         $this->settlementId = $settlementId;
         $this->routingReversals = $routingReversals;
         $this->settlementAmount = $settlementAmount;

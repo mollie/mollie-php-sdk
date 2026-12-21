@@ -35,22 +35,22 @@ class GetPaymentResponse
     /**
      * The payment object.
      *
-     * @var ?\Mollie\Api\Models\Components\PaymentResponseEmbedded $paymentResponseEmbedded
+     * @var ?\Mollie\Api\Models\Components\PaymentResponse $paymentResponse
      */
-    public ?Components\PaymentResponseEmbedded $paymentResponseEmbedded = null;
+    public ?Components\PaymentResponse $paymentResponse = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\Mollie\Api\Models\Components\PaymentResponseEmbedded  $paymentResponseEmbedded
+     * @param  ?\Mollie\Api\Models\Components\PaymentResponse  $paymentResponse
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\PaymentResponseEmbedded $paymentResponseEmbedded = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\PaymentResponse $paymentResponse = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;
         $this->rawResponse = $rawResponse;
-        $this->paymentResponseEmbedded = $paymentResponseEmbedded;
+        $this->paymentResponse = $paymentResponse;
     }
 }

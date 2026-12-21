@@ -90,6 +90,19 @@ class ListCaptureResponse
     public ?AmountNullable $amount;
 
     /**
+     * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+     *
+     * in the response of Get capture when the `embed` parameter was used; never present on other capture
+     * operations.
+     *
+     * @var ?\Mollie\Api\Models\Components\ListCaptureResponseEmbedded $embedded
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('_embedded')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\ListCaptureResponseEmbedded|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?ListCaptureResponseEmbedded $embedded = null;
+
+    /**
      * Provide any data you like, for example a string or a JSON object. We will save the data alongside the entity. Whenever
      *
      * you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB.
@@ -133,12 +146,13 @@ class ListCaptureResponse
      * @param  \Mollie\Api\Models\Components\ListCaptureResponseLinks  $links
      * @param  ?string  $description
      * @param  ?\Mollie\Api\Models\Components\AmountNullable  $amount
+     * @param  ?\Mollie\Api\Models\Components\ListCaptureResponseEmbedded  $embedded
      * @param  string|float|array<string, mixed>|array<string>|\stdClass|null  $metadata
      * @param  ?string  $shipmentId
      * @param  ?string  $settlementId
      * @phpstan-pure
      */
-    public function __construct(string $resource, string $id, Mode|string $mode, ListCaptureResponseStatus|string $status, string $paymentId, string $createdAt, ListCaptureResponseLinks $links, ?string $description = null, ?AmountNullable $amount = null, string|float|array|\stdClass|null $metadata = null, ?string $shipmentId = null, ?string $settlementId = null)
+    public function __construct(string $resource, string $id, Mode|string $mode, ListCaptureResponseStatus|string $status, string $paymentId, string $createdAt, ListCaptureResponseLinks $links, ?string $description = null, ?AmountNullable $amount = null, ?ListCaptureResponseEmbedded $embedded = null, string|float|array|\stdClass|null $metadata = null, ?string $shipmentId = null, ?string $settlementId = null)
     {
         $this->resource = $resource;
         $this->id = $id;
@@ -149,6 +163,7 @@ class ListCaptureResponse
         $this->links = $links;
         $this->description = $description;
         $this->amount = $amount;
+        $this->embedded = $embedded;
         $this->metadata = $metadata;
         $this->shipmentId = $shipmentId;
         $this->settlementId = $settlementId;

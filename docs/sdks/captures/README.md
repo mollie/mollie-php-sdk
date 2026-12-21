@@ -267,7 +267,7 @@ $response = $sdk->captures->get(
     request: $request
 );
 
-if ($response->captureResponseEmbedded !== null) {
+if ($response->captureResponse !== null) {
     // handle response
 }
 ```
@@ -304,7 +304,7 @@ $response = $sdk->captures->get(
     request: $request
 );
 
-if ($response->captureResponseEmbedded !== null) {
+if ($response->captureResponse !== null) {
     // handle response
 }
 ```

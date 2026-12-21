@@ -35,22 +35,22 @@ class GetRefundResponse
     /**
      * The payment object.
      *
-     * @var ?\Mollie\Api\Models\Components\RefundResponseEmbedded $refundResponseEmbedded
+     * @var ?\Mollie\Api\Models\Components\RefundResponse $refundResponse
      */
-    public ?Components\RefundResponseEmbedded $refundResponseEmbedded = null;
+    public ?Components\RefundResponse $refundResponse = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?\Mollie\Api\Models\Components\RefundResponseEmbedded  $refundResponseEmbedded
+     * @param  ?\Mollie\Api\Models\Components\RefundResponse  $refundResponse
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\RefundResponseEmbedded $refundResponseEmbedded = null)
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\RefundResponse $refundResponse = null)
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;
         $this->rawResponse = $rawResponse;
-        $this->refundResponseEmbedded = $refundResponseEmbedded;
+        $this->refundResponse = $refundResponse;
     }
 }
