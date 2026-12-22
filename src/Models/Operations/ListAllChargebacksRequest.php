@@ -23,6 +23,16 @@ class ListAllChargebacksRequest
     public ?string $from = null;
 
     /**
+     * This endpoint allows you to embed additional information via the
+     *
+     * `embed` query string parameter.
+     *
+     * @var ?\Mollie\Api\Models\Operations\ListAllChargebacksEmbed $embed
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=embed')]
+    public ?ListAllChargebacksEmbed $embed = null;
+
+    /**
      * Used for setting the direction of the result set. Defaults to descending order, meaning the results are ordered from
      *
      * newest to oldest.
@@ -94,17 +104,8 @@ class ListAllChargebacksRequest
     public ?int $limit = null;
 
     /**
-     * This endpoint allows you to embed additional information via the
-     *
-     * `embed` query string parameter.
-     *
-     * @var ?string $embed
-     */
-    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=embed')]
-    public ?string $embed = null;
-
-    /**
      * @param  ?string  $from
+     * @param  ?\Mollie\Api\Models\Operations\ListAllChargebacksEmbed  $embed
      * @param  ?\Mollie\Api\Models\Components\Sorting  $sort
      * @param  ?string  $profileId
      * @param  ?bool  $testmode
@@ -112,12 +113,12 @@ class ListAllChargebacksRequest
      * @param  ?string  $xClientSignature
      * @param  ?string  $xClientSignedAt
      * @param  ?int  $limit
-     * @param  ?string  $embed
      * @phpstan-pure
      */
-    public function __construct(?string $from = null, ?Components\Sorting $sort = null, ?string $profileId = null, ?bool $testmode = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?int $limit = null, ?string $embed = null)
+    public function __construct(?string $from = null, ?ListAllChargebacksEmbed $embed = null, ?Components\Sorting $sort = null, ?string $profileId = null, ?bool $testmode = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?int $limit = null)
     {
         $this->from = $from;
+        $this->embed = $embed;
         $this->sort = $sort;
         $this->profileId = $profileId;
         $this->testmode = $testmode;
@@ -125,6 +126,5 @@ class ListAllChargebacksRequest
         $this->xClientSignature = $xClientSignature;
         $this->xClientSignedAt = $xClientSignedAt;
         $this->limit = $limit;
-        $this->embed = $embed;
     }
 }

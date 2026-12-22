@@ -33,6 +33,16 @@ class ListAllRefundsRequest
     public ?Components\Sorting $sort = null;
 
     /**
+     * This endpoint allows embedding related API items by appending the following values via the `embed` query string
+     *
+     * parameter.
+     *
+     * @var ?\Mollie\Api\Models\Operations\ListAllRefundsEmbed $embed
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=embed')]
+    public ?ListAllRefundsEmbed $embed = null;
+
+    /**
      * The identifier referring to the [profile](get-profile) you wish to
      *
      * retrieve the resources for.
@@ -91,37 +101,27 @@ class ListAllRefundsRequest
     public ?int $limit = null;
 
     /**
-     * This endpoint allows embedding related API items by appending the following values via the `embed` query string
-     *
-     * parameter.
-     *
-     * @var ?string $embed
-     */
-    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=embed')]
-    public ?string $embed = null;
-
-    /**
      * @param  ?string  $from
      * @param  ?\Mollie\Api\Models\Components\Sorting  $sort
+     * @param  ?\Mollie\Api\Models\Operations\ListAllRefundsEmbed  $embed
      * @param  ?string  $profileId
      * @param  ?bool  $testmode
      * @param  ?string  $idempotencyKey
      * @param  ?string  $xClientSignature
      * @param  ?string  $xClientSignedAt
      * @param  ?int  $limit
-     * @param  ?string  $embed
      * @phpstan-pure
      */
-    public function __construct(?string $from = null, ?Components\Sorting $sort = null, ?string $profileId = null, ?bool $testmode = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?int $limit = null, ?string $embed = null)
+    public function __construct(?string $from = null, ?Components\Sorting $sort = null, ?ListAllRefundsEmbed $embed = null, ?string $profileId = null, ?bool $testmode = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?int $limit = null)
     {
         $this->from = $from;
         $this->sort = $sort;
+        $this->embed = $embed;
         $this->profileId = $profileId;
         $this->testmode = $testmode;
         $this->idempotencyKey = $idempotencyKey;
         $this->xClientSignature = $xClientSignature;
         $this->xClientSignedAt = $xClientSignedAt;
         $this->limit = $limit;
-        $this->embed = $embed;
     }
 }

@@ -39,6 +39,7 @@ $request = new Operations\ListChargebacksRequest(
     paymentId: 'tr_5B8cwPMGnU',
     from: 'chb_xFzwUN4ci8HAmSGUACS4J',
     limit: 50,
+    embed: Operations\ListChargebacksEmbed::Payment,
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
     xClientSignedAt: '2025-01-01T12:00:00Z',
@@ -80,6 +81,7 @@ $request = new Operations\ListChargebacksRequest(
     paymentId: 'tr_5B8cwPMGnU',
     from: 'chb_xFzwUN4ci8HAmSGUACS4J',
     limit: 50,
+    embed: Operations\ListChargebacksEmbed::Payment,
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
     xClientSignedAt: '2025-01-01T12:00:00Z',
@@ -121,6 +123,7 @@ $request = new Operations\ListChargebacksRequest(
     paymentId: 'tr_5B8cwPMGnU',
     from: 'chb_xFzwUN4ci8HAmSGUACS4J',
     limit: 50,
+    embed: Operations\ListChargebacksEmbed::Payment,
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
     xClientSignedAt: '2025-01-01T12:00:00Z',
@@ -183,6 +186,7 @@ $sdk = Api\Client::builder()
 $request = new Operations\GetChargebackRequest(
     paymentId: 'tr_5B8cwPMGnU',
     chargebackId: 'chb_xFzwUN4ci8HAmSGUACS4J',
+    embed: Operations\GetChargebackEmbed::Payment,
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
     xClientSignedAt: '2025-01-01T12:00:00Z',
@@ -220,6 +224,7 @@ $sdk = Api\Client::builder()
 $request = new Operations\GetChargebackRequest(
     paymentId: 'tr_5B8cwPMGnU',
     chargebackId: 'chb_xFzwUN4ci8HAmSGUACS4J',
+    embed: Operations\GetChargebackEmbed::Payment,
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
     xClientSignedAt: '2025-01-01T12:00:00Z',
@@ -282,6 +287,7 @@ $sdk = Api\Client::builder()
 $request = new Operations\ListAllChargebacksRequest(
     from: 'chb_xFzwUN4ci8HAmSGUACS4J',
     limit: 50,
+    embed: Operations\ListAllChargebacksEmbed::Payment,
     sort: Components\Sorting::Desc,
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
@@ -324,6 +330,7 @@ $sdk = Api\Client::builder()
 $request = new Operations\ListAllChargebacksRequest(
     from: 'chb_xFzwUN4ci8HAmSGUACS4J',
     limit: 50,
+    embed: Operations\ListAllChargebacksEmbed::Payment,
     sort: Components\Sorting::Desc,
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
@@ -366,6 +373,7 @@ $sdk = Api\Client::builder()
 $request = new Operations\ListAllChargebacksRequest(
     from: 'chb_xFzwUN4ci8HAmSGUACS4J',
     limit: 50,
+    embed: Operations\ListAllChargebacksEmbed::Payment,
     sort: Components\Sorting::Desc,
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',

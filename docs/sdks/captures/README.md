@@ -154,6 +154,7 @@ $request = new Operations\ListCapturesRequest(
     paymentId: 'tr_5B8cwPMGnU',
     from: 'cpt_vytxeTZskVKR7C7WgdSP3d',
     limit: 50,
+    embed: Operations\ListCapturesEmbed::Payment,
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
     xClientSignedAt: '2025-01-01T12:00:00Z',
@@ -195,6 +196,7 @@ $request = new Operations\ListCapturesRequest(
     paymentId: 'tr_5B8cwPMGnU',
     from: 'cpt_vytxeTZskVKR7C7WgdSP3d',
     limit: 50,
+    embed: Operations\ListCapturesEmbed::Payment,
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
     xClientSignedAt: '2025-01-01T12:00:00Z',
@@ -258,6 +260,7 @@ $sdk = Api\Client::builder()
 $request = new Operations\GetCaptureRequest(
     paymentId: 'tr_5B8cwPMGnU',
     captureId: 'cpt_vytxeTZskVKR7C7WgdSP3d',
+    embed: Operations\GetCaptureEmbed::Payment,
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
     xClientSignedAt: '2025-01-01T12:00:00Z',
@@ -295,6 +298,7 @@ $sdk = Api\Client::builder()
 $request = new Operations\GetCaptureRequest(
     paymentId: 'tr_5B8cwPMGnU',
     captureId: 'cpt_vytxeTZskVKR7C7WgdSP3d',
+    embed: Operations\GetCaptureEmbed::Payment,
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
     xClientSignedAt: '2025-01-01T12:00:00Z',

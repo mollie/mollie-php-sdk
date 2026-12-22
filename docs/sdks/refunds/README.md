@@ -176,6 +176,7 @@ $request = new Operations\ListRefundsRequest(
     paymentId: 'tr_5B8cwPMGnU',
     from: 're_5B8cwPMGnU',
     limit: 50,
+    embed: Operations\ListRefundsEmbed::Payment,
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
     xClientSignedAt: '2025-01-01T12:00:00Z',
@@ -238,6 +239,7 @@ $sdk = Api\Client::builder()
 $request = new Operations\GetRefundRequest(
     paymentId: 'tr_5B8cwPMGnU',
     refundId: 're_5B8cwPMGnU',
+    embed: Operations\GetRefundEmbed::Payment,
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
     xClientSignedAt: '2025-01-01T12:00:00Z',
@@ -364,6 +366,7 @@ $request = new Operations\ListAllRefundsRequest(
     from: 're_5B8cwPMGnU',
     limit: 50,
     sort: Components\Sorting::Desc,
+    embed: Operations\ListAllRefundsEmbed::Payment,
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
     xClientSignedAt: '2025-01-01T12:00:00Z',

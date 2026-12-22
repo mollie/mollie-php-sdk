@@ -3914,7 +3914,8 @@ paths:
           schema:
             $ref: '#/components/schemas/chargebackToken'
         - $ref: '#/components/parameters/list-limit'
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: This endpoint allows you to embed additional information via the `embed` query string parameter.
           schema:
             type: string
@@ -18803,7 +18804,8 @@ paths:
           schema:
             $ref: '#/components/schemas/refundToken'
         - $ref: '#/components/parameters/list-limit'
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: |-
             This endpoint allows embedding related API items by appending the following values via the `embed` query string
             parameter.
@@ -18961,7 +18963,8 @@ paths:
             - refunds.read
       description: Retrieve a single payment refund by its ID and the ID of its parent payment.
       parameters:
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: |-
             This endpoint allows embedding related API items by appending the following values via the `embed` query string
             parameter.
@@ -19170,7 +19173,8 @@ paths:
             $ref: '#/components/schemas/refundToken'
         - $ref: '#/components/parameters/list-limit'
         - $ref: '#/components/parameters/list-sort'
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: |-
             This endpoint allows embedding related API items by appending the following values via the `embed` query string
             parameter.
@@ -19347,7 +19351,8 @@ paths:
           schema:
             $ref: '#/components/schemas/chargebackToken'
         - $ref: '#/components/parameters/list-limit'
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: This endpoint allows you to embed additional information via the `embed` query string parameter.
           schema:
             type: string
@@ -19589,12 +19594,11 @@ paths:
             - payments.read
       description: Retrieve a single payment chargeback by its ID and the ID of its parent payment.
       parameters:
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: This endpoint allows you to embed additional information via the `embed` query string parameter.
           schema:
-            type:
-              - string
-              - 'null'
+            type: string
             enum:
               - payment
             x-enumDescriptions:
@@ -19746,7 +19750,8 @@ paths:
           schema:
             $ref: '#/components/schemas/chargebackToken'
         - $ref: '#/components/parameters/list-limit'
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: |-
             This endpoint allows you to embed additional information via the
             `embed` query string parameter.
@@ -20255,7 +20260,8 @@ paths:
           schema:
             $ref: '#/components/schemas/captureToken'
         - $ref: '#/components/parameters/list-limit'
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: |-
             This endpoint allows you to embed additional resources via the
             `embed` query string parameter.
@@ -20452,7 +20458,8 @@ paths:
         Retrieve a single payment capture by its ID and the ID of its parent
         payment.
       parameters:
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: |-
             This endpoint allows you to embed additional resources via the
             `embed` query string parameter.

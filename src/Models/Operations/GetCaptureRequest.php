@@ -28,6 +28,16 @@ class GetCaptureRequest
     public string $captureId;
 
     /**
+     * This endpoint allows you to embed additional resources via the
+     *
+     * `embed` query string parameter.
+     *
+     * @var ?\Mollie\Api\Models\Operations\GetCaptureEmbed $embed
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=embed')]
+    public ?GetCaptureEmbed $embed = null;
+
+    /**
      * Most API credentials are specifically created for either live mode or test mode. In those cases the `testmode` query
      *
      * parameter must not be sent. For organization-level credentials such as OAuth access tokens, you can enable test mode by
@@ -65,33 +75,23 @@ class GetCaptureRequest
     public ?string $xClientSignedAt = null;
 
     /**
-     * This endpoint allows you to embed additional resources via the
-     *
-     * `embed` query string parameter.
-     *
-     * @var ?string $embed
-     */
-    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=embed')]
-    public ?string $embed = null;
-
-    /**
      * @param  string  $paymentId
      * @param  string  $captureId
+     * @param  ?\Mollie\Api\Models\Operations\GetCaptureEmbed  $embed
      * @param  ?bool  $testmode
      * @param  ?string  $idempotencyKey
      * @param  ?string  $xClientSignature
      * @param  ?string  $xClientSignedAt
-     * @param  ?string  $embed
      * @phpstan-pure
      */
-    public function __construct(string $paymentId, string $captureId, ?bool $testmode = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?string $embed = null)
+    public function __construct(string $paymentId, string $captureId, ?GetCaptureEmbed $embed = null, ?bool $testmode = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null)
     {
         $this->paymentId = $paymentId;
         $this->captureId = $captureId;
+        $this->embed = $embed;
         $this->testmode = $testmode;
         $this->idempotencyKey = $idempotencyKey;
         $this->xClientSignature = $xClientSignature;
         $this->xClientSignedAt = $xClientSignedAt;
-        $this->embed = $embed;
     }
 }
