@@ -56,10 +56,10 @@ class ListEntityWebhook
     /**
      * The events types that are subscribed.
      *
-     * @var array<\Mollie\Api\Models\Components\WebhookEventTypes> $eventTypes
+     * @var array<\Mollie\Api\Models\Components\WebhookEventTypesResponse|string> $eventTypes
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('eventTypes')]
-    #[\Speakeasy\Serializer\Annotation\Type('array<\Mollie\Api\Models\Components\WebhookEventTypes>')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Mollie\Api\Models\Components\WebhookEventTypesResponse>')]
     public array $eventTypes;
 
     /**
@@ -103,7 +103,7 @@ class ListEntityWebhook
      * @param  string  $url
      * @param  string  $createdAt
      * @param  string  $name
-     * @param  array<\Mollie\Api\Models\Components\WebhookEventTypes>  $eventTypes
+     * @param  array<\Mollie\Api\Models\Components\WebhookEventTypesResponse|string>  $eventTypes
      * @param  \Mollie\Api\Models\Components\WebhookStatus|string  $status
      * @param  \Mollie\Api\Models\Components\Mode|string  $mode
      * @param  \Mollie\Api\Models\Components\ListEntityWebhookLinks  $links
