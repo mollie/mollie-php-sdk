@@ -33,11 +33,12 @@ class EntityChargebackCoreLinks
     /**
      * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
      *
-     * @var \Mollie\Api\Models\Components\Url $documentation
+     * @var ?\Mollie\Api\Models\Components\Url $documentation
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('documentation')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Url')]
-    public Url $documentation;
+    #[\Speakeasy\Serializer\Annotation\Type('\Mollie\Api\Models\Components\Url|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?Url $documentation = null;
 
     /**
      * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
@@ -52,11 +53,11 @@ class EntityChargebackCoreLinks
     /**
      * @param  \Mollie\Api\Models\Components\Url  $self
      * @param  \Mollie\Api\Models\Components\Url  $payment
-     * @param  \Mollie\Api\Models\Components\Url  $documentation
+     * @param  ?\Mollie\Api\Models\Components\Url  $documentation
      * @param  ?\Mollie\Api\Models\Components\UrlNullable  $settlement
      * @phpstan-pure
      */
-    public function __construct(Url $self, Url $payment, Url $documentation, ?UrlNullable $settlement = null)
+    public function __construct(Url $self, Url $payment, ?Url $documentation = null, ?UrlNullable $settlement = null)
     {
         $this->self = $self;
         $this->payment = $payment;
