@@ -69,10 +69,10 @@ class ListMethodsRequest
      *
      * to check if they are available on the shoppers device, hence the need to indicate your support.
      *
-     * @var ?\Mollie\Api\Models\Components\MethodIncludeWalletsParameter $includeWallets
+     * @var ?array<\Mollie\Api\Models\Components\MethodIncludeWalletsParameter> $includeWallets
      */
-    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=includeWallets')]
-    public ?Components\MethodIncludeWalletsParameter $includeWallets = null;
+    #[SpeakeasyMetadata('queryParam:style=form,explode=false,name=includeWallets')]
+    public ?array $includeWallets = null;
 
     /**
      * A comma-separated list of the line categories you support in your checkout.
@@ -80,10 +80,10 @@ class ListMethodsRequest
      *
      * Example: `/v2/methods?orderLineCategories=eco,meal`
      *
-     * @var ?\Mollie\Api\Models\Components\LineCategories $orderLineCategories
+     * @var ?array<\Mollie\Api\Models\Components\LineCategories> $orderLineCategories
      */
-    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=orderLineCategories')]
-    public ?Components\LineCategories $orderLineCategories = null;
+    #[SpeakeasyMetadata('queryParam:style=form,explode=false,name=orderLineCategories')]
+    public ?array $orderLineCategories = null;
 
     /**
      * The identifier referring to the [profile](get-profile) you wish to
@@ -160,8 +160,8 @@ class ListMethodsRequest
      * @param  ?\Mollie\Api\Models\Components\Amount  $amount
      * @param  ?\Mollie\Api\Models\Components\MethodResourceParameter  $resource
      * @param  ?string  $billingCountry
-     * @param  ?\Mollie\Api\Models\Components\MethodIncludeWalletsParameter  $includeWallets
-     * @param  ?\Mollie\Api\Models\Components\LineCategories  $orderLineCategories
+     * @param  ?array<\Mollie\Api\Models\Components\MethodIncludeWalletsParameter>  $includeWallets
+     * @param  ?array<\Mollie\Api\Models\Components\LineCategories>  $orderLineCategories
      * @param  ?string  $profileId
      * @param  ?bool  $testmode
      * @param  ?string  $idempotencyKey
@@ -171,7 +171,7 @@ class ListMethodsRequest
      * @param  ?string  $include
      * @phpstan-pure
      */
-    public function __construct(?Components\SequenceType $sequenceType = null, ?Components\Amount $amount = null, ?Components\MethodResourceParameter $resource = null, ?string $billingCountry = null, ?Components\MethodIncludeWalletsParameter $includeWallets = null, ?Components\LineCategories $orderLineCategories = null, ?string $profileId = null, ?bool $testmode = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?Components\Locale $locale = null, ?string $include = null)
+    public function __construct(?Components\SequenceType $sequenceType = null, ?Components\Amount $amount = null, ?Components\MethodResourceParameter $resource = null, ?string $billingCountry = null, ?array $includeWallets = null, ?array $orderLineCategories = null, ?string $profileId = null, ?bool $testmode = null, ?string $idempotencyKey = null, ?string $xClientSignature = null, ?string $xClientSignedAt = null, ?Components\Locale $locale = null, ?string $include = null)
     {
         $this->sequenceType = $sequenceType;
         $this->amount = $amount;

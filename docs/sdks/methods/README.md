@@ -64,8 +64,12 @@ $request = new Operations\ListMethodsRequest(
         value: '10.00',
     ),
     billingCountry: 'DE',
-    includeWallets: Components\MethodIncludeWalletsParameter::Applepay,
-    orderLineCategories: Components\LineCategories::Eco,
+    includeWallets: [
+        Components\MethodIncludeWalletsParameter::Applepay,
+    ],
+    orderLineCategories: [
+        Components\LineCategories::Eco,
+    ],
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
     xClientSignedAt: '2025-01-01T12:00:00Z',
@@ -109,8 +113,12 @@ $request = new Operations\ListMethodsRequest(
         value: '10.00',
     ),
     billingCountry: 'DE',
-    includeWallets: Components\MethodIncludeWalletsParameter::Applepay,
-    orderLineCategories: Components\LineCategories::Eco,
+    includeWallets: [
+        Components\MethodIncludeWalletsParameter::Applepay,
+    ],
+    orderLineCategories: [
+        Components\LineCategories::Eco,
+    ],
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
     xClientSignedAt: '2025-01-01T12:00:00Z',
@@ -154,8 +162,12 @@ $request = new Operations\ListMethodsRequest(
         value: '10.00',
     ),
     billingCountry: 'DE',
-    includeWallets: Components\MethodIncludeWalletsParameter::Applepay,
-    orderLineCategories: Components\LineCategories::Eco,
+    includeWallets: [
+        Components\MethodIncludeWalletsParameter::Applepay,
+    ],
+    orderLineCategories: [
+        Components\LineCategories::Eco,
+    ],
     idempotencyKey: '123e4567-e89b-12d3-a456-426',
     xClientSignature: 'MEUCIQDx8sJvK3z...',
     xClientSignedAt: '2025-01-01T12:00:00Z',

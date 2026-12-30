@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 8085559b-db8e-44c9-a067-29cf9df16cc4
 management:
-  docChecksum: 9db9635df262c51f70fc5193332ebe89
+  docChecksum: 8f5aa097e5146205acfaa83c27e9af6a
   docVersion: 1.0.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 1.4.3
-  configChecksum: 53f38c4dec50b2ce18d4c57a917e51ae
+  releaseVersion: 1.4.4
+  configChecksum: a7a4fd23ed23809c129746fa198bcac5
   repoURL: https://github.com/mollie/mollie-php-sdk.git
   installationURL: https://github.com/mollie/mollie-php-sdk.git
   published: true
 persistentEdits:
-  generation_id: 6f174009-993b-44e4-9482-5b18c9952c3e
-  pristine_commit_hash: 5f1263e7c72521fa34316cb4c9dc58b8cfe1695d
-  pristine_tree_hash: 454b4fe0f40e1e60423860661341cb52b3392c31
+  generation_id: 7e66019e-4d98-4790-9beb-4904a522e7c1
+  pristine_commit_hash: 30856a9fad10b177a31ddda3c000c76d7af8ed1a
+  pristine_tree_hash: 4786ed5ad6fede9255dede05ce587576d8da9a0f
 features:
   php:
     core: 3.10.2
@@ -3972,8 +3972,8 @@ trackedFiles:
     pristine_git_object: 7199cb22874551f68f29031f7b42cc751ec16bd9
   docs/Models/Operations/ListMethodsRequest.md:
     id: a4be89ad6ddc
-    last_write_checksum: sha1:5818e0eb2f5f0786d245e6e06c79ead0fa48dfed
-    pristine_git_object: a21f52c9c7645617ebf1ded3e290e77002744307
+    last_write_checksum: sha1:e57760199347cf623c158c994a2780b355b05b47
+    pristine_git_object: 91c2dc056ff8f4db267e5baa9116c1123b24b989
   docs/Models/Operations/ListMethodsResponse.md:
     id: aa7e23ae99fb
     last_write_checksum: sha1:16d43659a6f29a91240097d62ba1c5fbaf5e5362
@@ -4836,8 +4836,8 @@ trackedFiles:
     pristine_git_object: 4869a1166ca60b9fffb9599aefdf63dfbe3f9841
   docs/sdks/methods/README.md:
     id: 430c1db41d45
-    last_write_checksum: sha1:a9fa92a80f4445ccc025d5ea29107c0c307ec22c
-    pristine_git_object: bcb0cf1b087ca6a673246a4663e5a12bcd69990d
+    last_write_checksum: sha1:c3c4e03029ffa4d718e8355a9cddecbf4a1e133a
+    pristine_git_object: b77cac7e4a9ba19b4ea25b2b628f3724efbb7593
   docs/sdks/oauth/README.md:
     id: 80ad2c1a7b62
     last_write_checksum: sha1:848f12b171cdae8274eed88396d6d113d9764175
@@ -8980,8 +8980,8 @@ trackedFiles:
     pristine_git_object: 5361c76c8578b4dade0bc165b3417ad0865d070b
   src/Models/Operations/ListMethodsRequest.php:
     id: 8fbe501c52f8
-    last_write_checksum: sha1:1b542168f4ba68e7375cbcb33a3ef7605b3d4098
-    pristine_git_object: 9a572ec116ea6bed74368f4261dcded53a76c9cf
+    last_write_checksum: sha1:46b21dd9019d34760531046d2a6d89ae20cd9592
+    pristine_git_object: a08b55d87cc31c241ace287dbcd901ded2927631
   src/Models/Operations/ListMethodsResponse.php:
     id: a9d2a3606e4d
     last_write_checksum: sha1:ebc54455b67ba6303ae43485e0968e7acab3df03
@@ -9816,8 +9816,8 @@ trackedFiles:
     pristine_git_object: 3e82ff12a72fd18ddeedf6b6bf5d3c5f4e603e80
   src/SDKConfiguration.php:
     id: 9d60ab0bec0b
-    last_write_checksum: sha1:2238d1b14993c883c00c4f935109136dcedeb42a
-    pristine_git_object: ae9840cff1dba0b59641cd13ced38204e10d0b3b
+    last_write_checksum: sha1:9cfcd5078fbb16f36165a30bab7622a2cd165346
+    pristine_git_object: 0a3dd60ab8781b117d0048f40ec79f110b14782f
   src/SalesInvoices.php:
     id: 93b8c09dc420
     last_write_checksum: sha1:255881d17c818cc4d27989291630b7e703624f19
@@ -12085,8 +12085,8 @@ examples:
           locale: "en_US"
           amount: {"currency": "EUR", "value": "10.00"}
           billingCountry: "DE"
-          includeWallets: "applepay"
-          orderLineCategories: "eco"
+          includeWallets: ["applepay"]
+          orderLineCategories: ["eco"]
         header:
           idempotency-key: "123e4567-e89b-12d3-a456-426"
           X-Client-Signature: "MEUCIQDx8sJvK3z..."
@@ -12101,8 +12101,8 @@ examples:
           locale: "en_US"
           amount: {"currency": "EUR", "value": "10.00"}
           billingCountry: "DE"
-          includeWallets: "applepay"
-          orderLineCategories: "eco"
+          includeWallets: ["applepay"]
+          orderLineCategories: ["eco"]
         header:
           idempotency-key: "123e4567-e89b-12d3-a456-426"
           X-Client-Signature: "MEUCIQDx8sJvK3z..."
@@ -12117,8 +12117,8 @@ examples:
           locale: "en_US"
           amount: {"currency": "EUR", "value": "10.00"}
           billingCountry: "DE"
-          includeWallets: "applepay"
-          orderLineCategories: "eco"
+          includeWallets: ["applepay"]
+          orderLineCategories: ["eco"]
         header:
           idempotency-key: "123e4567-e89b-12d3-a456-426"
           X-Client-Signature: "MEUCIQDx8sJvK3z..."
@@ -12133,8 +12133,8 @@ examples:
           locale: "en_US"
           amount: {"currency": "EUR", "value": "10.00"}
           billingCountry: "DE"
-          includeWallets: "applepay"
-          orderLineCategories: "eco"
+          includeWallets: ["applepay"]
+          orderLineCategories: ["eco"]
         header:
           idempotency-key: "123e4567-e89b-12d3-a456-426"
           X-Client-Signature: "MEUCIQDx8sJvK3z..."
@@ -15895,19 +15895,4 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Php SDK Changes:
-  * `client->settlements->listPayments()`:  `response.Embedded->payments[]->Embedded` **Changed**
-  * `client->webhook-events->get()`:  `response.Embedded->entity` **Changed**
-  * `client->payments->create()`:  `response.Embedded` **Changed**
-  * `client->payments->list()`:  `response.Embedded->payments[]->Embedded` **Changed**
-  * `client->payments->get()`:  `response.Embedded` **Changed**
-  * `client->payments->update()`:  `response.Embedded` **Changed**
-  * `client->payments->cancel()`:  `response.Embedded` **Changed**
-  * `client->refunds->create()`:  `response.Links->documentation` **Changed**
-  * `client->refunds->get()`:  `response.Links->documentation` **Changed**
-  * `client->chargebacks->get()`:  `response.Links->documentation` **Changed**
-  * `client->captures->create()`:  `response.Links->documentation` **Changed**
-  * `client->captures->get()`:  `response.Links->documentation` **Changed**
-  * `client->payment-links->listPayments()`:  `response.Embedded->payments[]->Embedded` **Changed**
-  * `client->customers->createPayment()`:  `response.Embedded` **Changed**
-  * `client->customers->listPayments()`:  `response.Embedded->payments[]->Embedded` **Changed**
-  * `client->subscriptions->listPayments()`:  `response.Embedded->payments[]->Embedded` **Changed**
+  * `client->methods->list()`:  `request` **Changed** (Breaking ⚠️)
